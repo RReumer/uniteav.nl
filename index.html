@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Licht en geluid huren, drive-in show en DJ | UNITE AV – Overijssel</title>
+  <meta name="description" content="UNITE AV verhuurt licht en geluid en verzorgt drive-in shows, DJ's en complete eventtechniek voor particulier en zakelijk. Vanuit Kampen door heel Nederland, het meest in Overijssel.">
+  <link rel="canonical" href="https://uniteav.nl/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#16C9E0">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="UNITE AV">
+  <meta property="og:title" content="UNITE AV | Licht, geluid, drive-in show en DJ">
+  <meta property="og:description" content="Licht en geluid huren of een complete drive-in show met DJ. Voor particulier en zakelijk, door heel Nederland.">
+  <meta property="og:url" content="https://uniteav.nl/">
+  <meta property="og:image" content="https://uniteav.nl/fotos/klus-1.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://uniteav.nl/#bedrijf",
+    "name": "UNITE AV",
+    "description": "Verhuur van licht en geluid, drive-in shows, DJ's en technici voor particulier en zakelijk.",
+    "url": "https://uniteav.nl/",
+    "logo": "https://uniteav.nl/logo-zwart.svg",
+    "image": ["https://uniteav.nl/fotos/klus-1.jpg", "https://uniteav.nl/fotos/dienst-show.jpg", "https://uniteav.nl/fotos/case-2.jpg"],
+    "email": "info@uniteav.nl",
+    "telephone": "+31624418139",
+    "priceRange": "€€",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Schelp 24",
+      "postalCode": "8271 KP",
+      "addressLocality": "IJsselmuiden",
+      "addressCountry": "NL"
+    },
+    "areaServed": [{"@type": "State", "name": "Overijssel"}, {"@type": "State", "name": "Flevoland"}, {"@type": "State", "name": "Gelderland"}, {"@type": "Country", "name": "Nederland"}],
+    "vatID": "NL002410169B80",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "7" },
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Geluid huren" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Licht huren" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Drive-in show" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "DJ boeken" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Freelance licht- en geluidstechnicus" } }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Kan ik alleen apparatuur huren, zonder technicus?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ja. Je kunt losse licht- en geluidsapparatuur huren en zelf ophalen, of laten bezorgen en opbouwen. Wil je het helemaal uit handen geven, dan regelen we ook de bediening." } },
+      { "@type": "Question", "name": "In welke regio zijn jullie actief?",
+        "acceptedAnswer": { "@type": "Answer", "text": "We zitten in Kampen en werken door heel Nederland. Het meeste werk doen we in Overijssel en de regio's eromheen. Reiskosten staan altijd vooraf in je offerte." } },
+      { "@type": "Question", "name": "Wat kost een drive-in show of DJ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Dat hangt af van de duur, de locatie en hoeveel licht en geluid je wilt. Je krijgt altijd vooraf een duidelijke offerte, zonder verrassingen achteraf." } },
+      { "@type": "Question", "name": "Hoe ver van tevoren moet ik boeken?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Hoe eerder hoe beter, zeker voor zaterdagen in het hoogseizoen. Last minute kan soms ook: bel even, dan kijken we wat er nog kan." } },
+      { "@type": "Question", "name": "Doen jullie ook zakelijke events?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Zeker. Van bedrijfsfeesten en borrels tot presentaties, congressen en personeelsfeesten. We leveren de apparatuur en desgewenst een technicus die alles bedient." } }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --cyan: #16C9E0;
+      --cyan-deep: #0B8FA1;   /* cyaan voor tekst op wit (beter leesbaar) */
+      --tint: #F5F7F8;        /* lichtgrijs vlak (huisstijl) */
+      --black: #000000;
+      --ink: #14181B;         /* koppen en tekst */
+      --grey: #5C6670;
+      --line: #DCE3E6;
+      --white: #FFFFFF;
+      --r: 10px;
+      --shadow: 0 18px 40px -22px rgba(9, 60, 70, .35);
+      --nav-h: 76px;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-padding-top: var(--nav-h); scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 18px; line-height: 1.6; color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .wrap { width: min(var(--max), 100% - 48px); margin-inline: auto; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 16px; top: 16px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; }
+
+    h1, h2, .big { font-family: "Arial Black", Arial, Helvetica, sans-serif; font-weight: 900; letter-spacing: -0.025em; color: var(--ink); }
+    h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.05; margin-bottom: 18px; }
+    .intro { color: var(--grey); max-width: 34em; font-size: 19px; }
+    section { padding: clamp(80px, 10vw, 128px) 0; }
+
+    /* ---------- Knoppen ---------- */
+    .btn { display: inline-block; padding: 16px 28px; border-radius: 999px; font-size: 16px; font-weight: bold; text-decoration: none; border: 2px solid var(--cyan); background: var(--cyan); color: var(--black); cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+    .btn:hover { background: #3fd6ea; border-color: #3fd6ea; transform: translateY(-1px); }
+    .btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+    .btn.ghost:hover { border-color: var(--cyan); background: var(--tint); }
+
+    /* ---------- Navigatie ---------- */
+    .nav { position: fixed; inset: 0 0 auto 0; height: var(--nav-h); z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); transition: box-shadow .3s; }
+    .nav.solid { box-shadow: 0 1px 0 var(--line); }
+    .nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo img { height: 24px; width: auto; }
+    .nav ul { display: flex; gap: 34px; list-style: none; align-items: center; }
+    .nav ul a { text-decoration: none; font-size: 16px; color: var(--grey); transition: color .2s; }
+    .nav ul a:hover { color: var(--ink); }
+    .nav ul .btn { color: var(--black); padding: 11px 20px; font-size: 15px; }
+    .menu { display: none; background: none; border: 0; font: inherit; font-weight: bold; cursor: pointer; padding: 8px 0; color: var(--ink); }
+
+    /* ---------- Foto-vakken ----------
+       Toont de foto uit de map "fotos". Ontbreekt die nog, dan zie je een licht vlak. */
+    .ph { position: relative; overflow: hidden; border-radius: var(--r); background: linear-gradient(135deg, #DDF4F7, #F2FBFC); }
+    .ph::before { content: "Foto volgt"; position: absolute; inset: 0; display: grid; place-items: center; color: #7FA9B0; font-size: 14px; }
+    .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: calc(var(--nav-h) + clamp(32px, 5vw, 72px)) 0 clamp(72px, 9vw, 120px);
+      background: radial-gradient(ellipse 55% 70% at 100% 0%, var(--tint), transparent 70%); }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+    .hero h1 { font-size: clamp(42px, 5.4vw, 76px); line-height: 1.02; margin-bottom: 26px; min-height: 3.06em; }
+    .typed { white-space: nowrap; color: var(--ink); }
+    .caret { display: inline-block; width: .07em; height: .82em; margin-left: .06em; background: var(--cyan); vertical-align: -0.04em; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-text > p { color: var(--grey); max-width: 30em; margin-bottom: 34px; font-size: 19px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 40px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .facts dt { font-size: 13px; color: var(--grey); margin-bottom: 2px; }
+    .facts dd { font-size: 16px; font-weight: bold; color: var(--ink); white-space: nowrap; }
+
+    /* Collage van klussen */
+    .collage { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr 0.55fr; gap: 14px; height: clamp(440px, 46vw, 600px); }
+    .collage .ph:nth-child(1) { grid-row: 1 / 3; }
+    .collage .ph:nth-child(2) { grid-row: 1 / 2; margin-top: 36px; }
+    .collage .ph:nth-child(3) { grid-row: 2 / 4; }
+    .collage .ph:nth-child(4) { grid-row: 3 / 4; grid-column: 1; }
+
+    /* ---------- Diensten ---------- */
+    .head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 48px; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .tile { display: flex; flex-direction: column; background: var(--white); border-radius: 14px; border: 1px solid var(--line); overflow: hidden; text-decoration: none; transition: box-shadow .3s, border-color .3s; }
+    .tile:hover { box-shadow: var(--shadow); border-color: transparent; }
+    .tile:hover .ph img { transform: scale(1.04); }
+    .tile .ph { border-radius: 0; aspect-ratio: 4 / 3; }
+    .tile .body { padding: 26px 26px 28px; display: flex; flex-direction: column; flex: 1; }
+    .tile h3 { font-size: 23px; margin-bottom: 8px; color: var(--ink); }
+    .tile p { color: var(--grey); font-size: 16px; margin-bottom: 18px; }
+    .tile .more { margin-top: auto; align-self: flex-start; font-size: 15px; font-weight: bold; color: var(--ink); padding-bottom: 3px; border-bottom: 2px solid var(--cyan); }
+
+    /* ---------- Show-band ---------- */
+    .showband { padding: 0; }
+    .panel { position: relative; overflow: hidden; border-radius: 20px; background: #000; color: #fff; padding: clamp(40px, 6vw, 80px);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .panel::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 90% at 85% 100%, rgba(22,201,224,.32), transparent 70%); pointer-events: none; }
+    .panel > * { position: relative; }
+    .panel .big { color: #fff; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; margin-bottom: 18px; }
+    .panel p { color: rgba(255,255,255,.75); max-width: 28em; margin-bottom: 30px; }
+    #eq { width: 100%; height: 240px; display: block; }
+
+    /* ---------- Over ---------- */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+    .about-img { position: relative; }
+    .about-img .ph { aspect-ratio: 5 / 6; }
+    .stat { text-decoration: none; position: absolute; right: -22px; bottom: 32px; background: var(--cyan); color: var(--black); border-radius: var(--r); padding: 20px 24px; box-shadow: var(--shadow); max-width: 230px; }
+    .stat strong { display: block; font-family: "Arial Black", Arial, sans-serif; font-size: 22px; line-height: 1.1; margin-bottom: 4px; }
+    .stat span { font-size: 14px; }
+    .about p { color: var(--grey); margin-bottom: 18px; max-width: 32em; }
+    .about p.lede { color: var(--ink); font-size: 20px; }
+    .points { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin: 30px 0 34px; }
+    .points li { padding-left: 18px; position: relative; font-size: 16px; }
+    .points li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+
+    /* ---------- Vragen ---------- */
+    .faqwrap { background: var(--tint); }
+    .faq-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
+    .faq-grid .intro a { color: var(--ink); font-weight: bold; }
+    .faq details { background: var(--white); border-radius: 12px; margin-bottom: 12px; transition: box-shadow .2s; }
+    .faq details[open] { box-shadow: var(--shadow); }
+    .faq summary { cursor: pointer; list-style: none; padding: 22px 60px 22px 24px; position: relative; font-weight: bold; font-size: 18px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: ""; position: absolute; right: 22px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%;
+      background: var(--tint) linear-gradient(var(--ink), var(--ink)) center/10px 2px no-repeat; transition: background-color .2s; }
+    .faq summary::before { content: ""; position: absolute; right: 32px; top: 50%; width: 2px; height: 10px; margin-top: -5px; background: var(--ink); z-index: 1; transition: transform .25s; }
+    .faq details[open] summary::before { transform: scaleY(0); }
+    .faq details[open] summary::after { background-color: var(--cyan); }
+    .faq details p { color: var(--grey); padding: 0 24px 22px; font-size: 17px; }
+
+    /* ---------- Contact ---------- */
+    .contact { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
+    .direct { margin-top: 34px; display: grid; gap: 12px; }
+    .direct a, .direct div { display: block; padding: 18px 22px; border-radius: 12px; border: 1px solid var(--line); text-decoration: none; transition: border-color .2s, background .2s; }
+    .direct a:hover { border-color: var(--cyan); background: var(--tint); }
+    .direct small { display: block; font-size: 14px; color: var(--grey); }
+    .direct strong { font-size: 19px; }
+    form { background: var(--white); border-radius: 16px; padding: clamp(26px, 4vw, 44px); box-shadow: 0 1px 0 var(--line), var(--shadow); border: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px 22px; }
+    form h3 { grid-column: 1 / -1; font-size: 24px; }
+    .field { display: grid; gap: 6px; }
+    .field.full, form .btn, form .note { grid-column: 1 / -1; }
+    .field label { font-size: 15px; font-weight: bold; }
+    .field input, .field select, .field textarea { font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; background: #FAFCFC; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(22,201,224,.25); background: #fff; }
+    .field textarea { min-height: 120px; resize: vertical; }
+    form .btn { justify-self: start; }
+    form .note { font-size: 14px; color: var(--grey); }
+
+    /* ---------- Footer ---------- */
+    footer { background: #F3F6F7; color: var(--grey); padding: 64px 0 32px; font-size: 15px; border-top: 1px solid var(--line); }
+    .foot { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .foot img { height: 46px; width: auto; margin-bottom: 18px; }
+    .foot h4 { color: var(--ink); font-size: 15px; margin-bottom: 12px; }
+    .foot ul { list-style: none; display: grid; gap: 6px; }
+    .foot a { text-decoration: none; }
+    .foot a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; }
+    .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; }
+
+    /* ---------- Assortiment ---------- */
+    .gear-sec { background: var(--tint); }
+    .gear { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .g { background: var(--white); border-radius: 14px; padding: 14px 14px 26px; }
+    .g .ph { aspect-ratio: 16 / 10; margin-bottom: 20px; background: linear-gradient(135deg, #D5F1F5, #EEF9FB); }
+    .g h3, .g p { padding: 0 12px; }
+    .g h3 { font-size: 22px; margin-bottom: 6px; }
+    .g p { color: var(--grey); font-size: 16px; }
+
+    /* ---------- Klussen ---------- */
+    .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .case .ph { aspect-ratio: 4 / 5; margin-bottom: 18px; }
+    .case:hover .ph img { transform: scale(1.04); }
+    .case .kind { display: inline-block; font-size: 13px; font-weight: bold; color: var(--cyan-deep); margin-bottom: 6px; }
+    .case h3 { font-size: 22px; margin-bottom: 6px; }
+    .case p { color: var(--grey); font-size: 16px; }
+
+    /* ---------- Contactpersoon ---------- */
+    .person { margin-top: 32px; display: grid; grid-template-columns: 72px 1fr; gap: 6px 18px; align-items: center; padding: 22px; border-radius: 14px; background: var(--tint); }
+    .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--cyan); }
+    .avatar::before { content: "R"; color: var(--black); font-weight: bold; font-size: 26px; }
+    .person strong { display: block; font-size: 18px; }
+    .person span { font-size: 14px; color: var(--grey); }
+    .person p { grid-column: 1 / -1; margin-top: 10px; font-size: 17px; color: var(--ink); }
+    .direct { margin-top: 12px; }
+
+    /* ---------- Freelance ---------- */
+    .freelance { background: var(--tint); }
+    .fl { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+    .fl .lede { font-size: 20px; color: var(--ink); margin-bottom: 14px; max-width: 32em; }
+    .fl > div > p { color: var(--grey); max-width: 32em; }
+    .disc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 32px 0 34px; }
+    .disc div { background: var(--white); border-radius: 12px; padding: 18px 20px; border-left: 4px solid var(--cyan); }
+    .disc h3 { font-size: 18px; margin-bottom: 4px; }
+    .disc p { font-size: 15px; color: var(--grey); }
+    .fl-img { aspect-ratio: 4 / 5; background: linear-gradient(135deg, #D5F1F5, #EEF9FB); }
+
+    /* ---------- Werkgebied ---------- */
+    .area-grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+    .area-list { list-style: none; margin: 32px 0 20px; border-top: 1px solid var(--line); }
+    .area-list li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+    .area-list strong { font-size: 17px; }
+    .area-list span { font-size: 15px; color: var(--grey); }
+    .note { font-size: 14px; color: var(--grey); margin-bottom: 28px; }
+    .map { background: var(--tint); border-radius: 20px; padding: 12px; }
+    .reach { width: 100%; height: auto; display: block; font-family: Arial, Helvetica, sans-serif; }
+    .reach .ring { fill: none; stroke: #C9D3D8; stroke-width: 1.2; }
+    .reach .ring.in { stroke: var(--cyan); stroke-width: 2; }
+    .reach .rl { font-size: 12px; fill: #7D8A92; letter-spacing: .05em; }
+    .reach .pl circle { fill: var(--ink); }
+    .reach .pl text { font-size: 14px; fill: var(--ink); font-weight: bold; }
+    .reach .pl tspan { font-weight: normal; fill: #7D8A92; font-size: 12px; }
+    .reach .home { fill: var(--cyan); }
+    .reach .hl { font-size: 18px; font-weight: bold; fill: var(--ink); }
+    .reach .pulse { fill: none; stroke: var(--cyan); stroke-width: 2; transform-origin: 360px 360px; animation: ping 2.4s ease-out infinite; }
+    @keyframes ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(3.2); opacity: 0; } }
+
+    /* Rustig verschijnen */
+    .fade { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .fade.in { opacity: 1; transform: none; }
+
+    /* ---------- Tablet ---------- */
+    @media (max-width: 980px) {
+      .hero .wrap, .panel, .about, .faq-grid, .contact, .fl, .area-grid { grid-template-columns: 1fr; }
+      .fl-img { aspect-ratio: 4 / 3; }
+      .hero h1 { min-height: 0; }
+      .tiles, .gear, .cases { grid-template-columns: 1fr 1fr; }
+        .stat { right: 12px; }
+      .about-img .ph { aspect-ratio: 4 / 3; }
+      .foot { grid-template-columns: 1fr 1fr; }
+      .foot > div:first-child { grid-column: 1 / -1; }
+    }
+    /* ---------- Mobiel ---------- */
+    @media (max-width: 680px) {
+      body { font-size: 17px; }
+      .wrap { width: min(var(--max), 100% - 40px); }
+      .menu { display: block; }
+      .nav ul { display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 24px; background: var(--white); box-shadow: 0 1px 0 var(--line); }
+      .nav.open ul { display: flex; }
+      .nav ul a { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+      .nav ul .btn { margin-top: 16px; text-align: center; border-bottom: 2px solid var(--cyan); }
+      .collage { height: 420px; gap: 10px; }
+      .collage .ph:nth-child(2) { margin-top: 24px; }
+      .tiles, .points, form, .gear, .cases, .disc { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+      .case .ph { aspect-ratio: 4 / 3; }
+      .panel { border-radius: 0; margin: 0 -20px; }
+      #eq { height: 160px; }
+      .foot { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade { opacity: 1; transform: none; transition: none; }
+      .caret, .reach .pulse { animation: none; }
+      .ph img, .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#diensten">Naar de inhoud</a>
+
+  <!-- ================= NAVIGATIE ================= -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a href="#top" class="nav-logo" aria-label="UNITE AV, naar boven"><img src="logo-zwart-kort.svg" alt="UNITE AV" width="148" height="24"></a>
+      <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuList">Menu</button>
+      <ul id="menuList">
+        <li><a href="#diensten">Diensten</a></li>
+        <li><a href="#klussen">Klussen</a></li>
+        <li><a href="#werkgebied">Werkgebied</a></li>
+        <li><a href="#freelance">Freelance</a></li>
+        <li><a href="#over">Over</a></li>
+        <li><a href="#vragen">Vragen</a></li>
+        <li><a href="#contact" class="btn">Offerte aanvragen</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO =================
+         Collage: zet foto's in de map "fotos" als klus-1.jpg t/m klus-4.jpg -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>Licht en geluid voor je<br><span class="typed" id="typed">feest</span><span class="caret" aria-hidden="true"></span></h1>
+          <p>Drive-in shows, DJ's en licht en geluid huren. Wij regelen de techniek, jij geniet van je feest. Door heel Nederland, het meest in Overijssel.</p>
+          <div class="actions">
+            <a class="btn" href="#contact">Offerte aanvragen</a>
+            <a class="btn ghost" href="#diensten">Bekijk diensten</a>
+          </div>
+          <dl class="facts"><div><dt>Voor</dt><dd>Particulier en zakelijk</dd></div><div><dt>Werkgebied</dt><dd>Heel Nederland</dd></div><div><dt>Service</dt><dd>Van offerte tot afbouw</dd></div></dl>
+        </div>
+
+        <div class="collage">
+          <div class="ph"><img src="fotos/klus-1.jpg" alt="DJ-booth tussen verlichte lichtzuilen bij een drive-in show van UNITE AV" onerror="this.remove()"></div>
+          <div class="ph"><img src="fotos/klus-2.jpg" alt="Pioneer DJ-set met een cyaan verlichte lichtzuil" onerror="this.remove()"></div>
+          <div class="ph"><img src="fotos/klus-3.jpg" alt="DJ-booth van truss met speakers en versterkerrack" onerror="this.remove()"></div>
+          <div class="ph"><img src="fotos/klus-4.jpg" alt="Verlichte lichtzuil naast een DJ-booth op een podium" onerror="this.remove()"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DIENSTEN ================= -->
+    <section id="diensten">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>Wat we voor je doen</h2>
+            <p class="intro">Alles uit handen geven of zelf aan de slag met goede apparatuur.</p>
+          </div>
+          <a class="btn ghost" href="#contact">Vraag advies</a>
+        </div>
+        <div class="tiles">
+          <a class="tile" href="#contact">
+            <div class="ph"><img src="fotos/dienst-show.jpg" alt="DJ-booth op een podium tussen twee verlichte lichtzuilen" loading="lazy" onerror="this.remove()"></div>
+            <div class="body">
+              <h3>Drive-in show en DJ</h3>
+              <p>DJ, geluid en licht in één. We bouwen op, draaien de avond en bouwen weer af.</p>
+              <span class="more">Offerte aanvragen</span>
+            </div>
+          </a>
+          <a class="tile" href="#contact">
+            <div class="ph"><img src="fotos/dienst-verhuur.jpg" alt="Speaker en subwoofer opgebouwd voor een feest" loading="lazy" onerror="this.remove()"></div>
+            <div class="body">
+              <h3>Licht en geluid huren</h3>
+              <p>Speakers, mengtafels, microfoons, feestverlichting en effecten. Zelf ophalen of laten bezorgen en opbouwen.</p>
+              <span class="more">Offerte aanvragen</span>
+            </div>
+          </a>
+          <a class="tile" href="#contact">
+            <div class="ph"><img src="fotos/dienst-techniek.jpg" alt="Monitorspeaker en versterkers bij een DJ-booth" loading="lazy" onerror="this.remove()"></div>
+            <div class="body">
+              <h3>Techniek voor events</h3>
+              <p>Presentaties, congressen en bedrijfsevents. Wij leveren de apparatuur en een technicus die alles bedient.</p>
+              <span class="more">Offerte aanvragen</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ASSORTIMENT ================= -->
+    <section class="gear-sec">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>Wat je bij ons huurt</h2>
+            <p class="intro">Van één speaker tot een complete set met licht, geluid en effecten. Alles getest en klaar voor gebruik.</p>
+          </div>
+        </div>
+        <div class="gear">
+          <div class="g">
+            <div class="ph"><img src="fotos/huur-geluid.jpg" alt="Speakers en versterkers opgebouwd bij een DJ-booth" loading="lazy" onerror="this.remove()"></div>
+            <h3>Geluid</h3>
+            <p>Speakers, subwoofers, mengtafels, draadloze microfoons en monitoring.</p>
+          </div>
+          <div class="g">
+            <div class="ph"><img src="fotos/huur-licht.jpg" alt="Lichtshow met discobal en spots op een feest" loading="lazy" onerror="this.remove()"></div>
+            <h3>Licht</h3>
+            <p>Accu LED-pars, LED pixel tubes, moving heads en lichtsturing. Op accu en draadloos, dus snel opgebouwd.</p>
+          </div>
+          <div class="g">
+            <div class="ph"><img src="fotos/huur-dj.jpg" alt="Pioneer DJ-spelers en mixer in een flightcase" loading="lazy" onerror="this.remove()"></div>
+            <h3>DJ-sets en effecten</h3>
+            <p>DJ-spelers en mixer, DJ-booth, rook en haze, truss, bekabeling en stroom.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHOW ================= -->
+    <section class="showband" aria-label="Show">
+      <div class="wrap">
+        <div class="panel">
+          <div>
+            <p class="big">Werklicht uit.<br>Dansvloer aan.</p>
+            <p>Als het feest begint, draait alles om de dansvloer. Licht dat meebeweegt op de muziek, geluid dat iedereen meeneemt en een DJ die voelt wat de zaal wil. Jij geniet, wij staan achter de knoppen.</p>
+            <a class="btn" href="#contact">Plan je show</a>
+          </div>
+          <canvas id="eq" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KLUSSEN ================= -->
+    <section id="klussen">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>Recente klussen</h2>
+            <p class="intro">Van tuinfeest tot bedrijfsfeest. Een paar klussen waar we trots op zijn.</p>
+          </div>
+        </div>
+        <div class="cases">
+          <article class="case">
+            <div class="ph"><img src="fotos/case-1.jpg" alt="DJ-booth met speakers en ballonnen klaar voor een afterparty" loading="lazy" onerror="this.remove()"></div>
+            <span class="kind">Drive-in show</span>
+            <h3>Afterparty</h3>
+            <p>Complete set met DJ-booth, speakers en subs, helemaal in de stijl van het feest.</p>
+          </article>
+          <article class="case">
+            <div class="ph"><img src="fotos/case-2.jpg" alt="Dansvloer met gobo-projecties en een DJ-booth op het toneel" loading="lazy" onerror="this.remove()"></div>
+            <span class="kind">Licht, geluid en DJ</span>
+            <h3>Party op het toneel</h3>
+            <p>DJ-booth op het toneel, met gobo's op de dansvloer, een discobal en een volledige geluidsset.</p>
+          </article>
+          <article class="case">
+            <div class="ph"><img src="fotos/case-3.jpg" alt="Hand aan de mixer van een gehuurde DJ-set met Pioneer-spelers" loading="lazy" onerror="this.remove()"></div>
+            <span class="kind">Verhuur</span>
+            <h3>DJ-set verhuur</h3>
+            <p>Complete DJ-set met spelers en mixer, gehuurd voor een feestavond in Steenwijk.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WERKGEBIED ================= -->
+    <section id="werkgebied" class="area">
+      <div class="wrap area-grid">
+        <div>
+          <h2>Vanuit Kampen door heel Nederland</h2>
+          <p class="intro">Het meeste werk doen we in Overijssel en de regio's eromheen. Maar voor een goed feest rijden we net zo makkelijk naar Utrecht, Groningen of verder.</p>
+          <ul class="area-list">
+            <li><strong>Overijssel</strong><span>Zwolle, Kampen, Deventer, Ommen, Hardenberg, Almelo, Enschede</span></li>
+            <li><strong>Flevoland en Gelderland</strong><span>Dronten, Lelystad, Emmeloord, Harderwijk, Apeldoorn, Arnhem</span></li>
+            <li><strong>En verder</strong><span>Drenthe, Friesland, Utrecht, Noord-Holland en Groningen</span></li>
+          </ul>
+          <p class="note">Afstanden zijn hemelsbreed vanaf Kampen; de kaart is niet op schaal. Reiskosten staan altijd vooraf in je offerte.</p>
+          <a class="btn" href="#contact">Vraag een offerte aan</a>
+        </div>
+        <div class="map">
+<svg class="reach" viewBox="0 0 720 720" role="img" aria-labelledby="reachTitle"><title id="reachTitle">Werkgebied van UNITE AV: vanuit Kampen door heel Nederland, met afstanden tot plaatsen tot 100 km</title>
+<defs><radialGradient id="rg"><stop offset="0" stop-color="#16C9E0" stop-opacity=".16"/><stop offset="1" stop-color="#16C9E0" stop-opacity="0"/></radialGradient></defs>
+<circle cx="360" cy="360" r="150" fill="url(#rg)"/>
+<circle class="ring" cx="360" cy="360" r="300.0"/>
+<text class="rl" x="360" y="52.0" text-anchor="middle">100 km</text>
+<circle class="ring" cx="360" cy="360" r="212.1"/>
+<text class="rl" x="360" y="139.9" text-anchor="middle">50 km</text>
+<circle class="ring in" cx="360" cy="360" r="150.0"/>
+<text class="rl" x="360" y="202.0" text-anchor="middle">25 km</text>
+<g class="pl"><circle cx="459.2" cy="396.2" r="4.5"/><text x="449.2" y="400.2" text-anchor="end">Zwolle <tspan>12 km</tspan></text></g>
+<g class="pl"><circle cx="475.7" cy="265.7" r="4.5"/><text x="485.7" y="269.7" text-anchor="start">Meppel <tspan>25 km</tspan></text></g>
+<g class="pl"><circle cx="437.9" cy="217.2" r="4.5"/><text x="447.9" y="221.2" text-anchor="start">Steenwijk <tspan>29 km</tspan></text></g>
+<g class="pl"><circle cx="286.9" cy="245.4" r="4.5"/><text x="276.9" y="249.4" text-anchor="end">Emmeloord <tspan>21 km</tspan></text></g>
+<g class="pl"><circle cx="197.1" cy="382.2" r="4.5"/><text x="187.1" y="386.2" text-anchor="end">Lelystad <tspan>30 km</tspan></text></g>
+<g class="pl"><circle cx="253.8" cy="488.2" r="4.5"/><text x="243.8" y="492.2" text-anchor="end">Harderwijk <tspan>31 km</tspan></text></g>
+<g class="pl"><circle cx="379.3" cy="545.0" r="4.5"/><text x="389.3" y="549.0" text-anchor="start">Apeldoorn <tspan>38 km</tspan></text></g>
+<g class="pl"><circle cx="443.9" cy="523.4" r="4.5"/><text x="453.9" y="527.4" text-anchor="start">Deventer <tspan>37 km</tspan></text></g>
+<g class="pl"><circle cx="567.6" cy="350.0" r="4.5"/><text x="577.6" y="354.0" text-anchor="start">Hardenberg <tspan>48 km</tspan></text></g>
+<g class="pl"><circle cx="564.9" cy="448.8" r="4.5"/><text x="574.9" y="452.8" text-anchor="start">Almelo <tspan>55 km</tspan></text></g>
+<g class="pl"><circle cx="588.7" cy="487.5" r="4.5"/><text x="598.7" y="491.5" text-anchor="start">Enschede <tspan>76 km</tspan></text></g>
+<g class="pl"><circle cx="364.2" cy="158.7" r="4.5"/><text x="354.2" y="162.7" text-anchor="end">Heerenveen <tspan>45 km</tspan></text></g>
+<g class="pl"><circle cx="523.7" cy="180.0" r="4.5"/><text x="533.7" y="184.0" text-anchor="start">Assen <tspan>66 km</tspan></text></g>
+<g class="pl"><circle cx="503.4" cy="121.2" r="4.5"/><text x="513.4" y="125.2" text-anchor="start">Groningen <tspan>86 km</tspan></text></g>
+<g class="pl"><circle cx="219.0" cy="536.6" r="4.5"/><text x="229.0" y="540.6" text-anchor="start">Amersfoort <tspan>57 km</tspan></text></g>
+<g class="pl"><circle cx="174.0" cy="539.7" r="4.5"/><text x="164.0" y="543.7" text-anchor="end">Utrecht <tspan>74 km</tspan></text></g>
+<g class="pl"><circle cx="117.8" cy="434.1" r="4.5"/><text x="127.8" y="438.1" text-anchor="start">Amsterdam <tspan>71 km</tspan></text></g>
+<g class="pl"><circle cx="356.9" cy="598.8" r="4.5"/><text x="366.9" y="602.8" text-anchor="start">Arnhem <tspan>63 km</tspan></text></g>
+<g class="pl"><circle cx="535.8" cy="379.4" r="4.5"/><text x="545.8" y="383.4" text-anchor="start">Ommen <tspan>35 km</tspan></text></g>
+<circle class="pulse" cx="360" cy="360" r="9"/><circle class="home" cx="360" cy="360" r="9"/><text class="hl" x="360" y="340" text-anchor="middle">Kampen</text></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FREELANCE ================= -->
+    <section class="freelance" id="freelance">
+      <div class="wrap fl">
+        <div>
+          <h2>Freelance</h2>
+          <p class="lede">Extra technicus nodig? Ik werk ook als freelancer voor verhuurbedrijven, theaters en productiebedrijven.</p>
+          <p>Voor een losse dag of een hele productie. Ik sluit aan bij jouw team en werkwijze, en zorg dat de show staat.</p>
+          <div class="disc">
+            <div><h3>Licht</h3><p>Opbouwen, programmeren en bedienen.</p></div>
+            <div><h3>Geluid</h3><p>Opbouwen, mixen en bedienen.</p></div>
+            <div><h3>Opbouw en afbouw</h3><p>Extra handen bij laden, lossen, op- en afbouwen.</p></div>
+            <div><h3>Theater</h3><p>Ondersteuning van gezelschappen tijdens de voorstelling.</p></div>
+          </div>
+          <a class="btn" href="#contact" data-wat="Freelance technicus">Freelancer inhuren</a>
+        </div>
+        <div class="ph fl-img"><img src="fotos/freelance.jpg" alt="Toneel met spots, discobal en DJ-booth, opgebouwd door UNITE AV" loading="lazy" onerror="this.remove()"></div>
+      </div>
+    </section>
+
+    <!-- ================= OVER ================= -->
+    <section id="over">
+      <div class="wrap about">
+        <div class="about-img">
+          <div class="ph"><img src="fotos/over.jpg" alt="Remco van UNITE AV achter de lichttafel tijdens een voorstelling" loading="lazy" onerror="this.remove()"></div>
+          <a class="stat" href="https://www.google.com/maps/search/?api=1&amp;query=UNITE+AV+IJsselmuiden" target="_blank" rel="noopener"><strong>★ 5,0 op Google</strong><span>Lees de reviews van klanten</span></a>
+        </div>
+        <div>
+          <h2>Eén aanspreekpunt, van offerte tot afbouw</h2>
+          <p class="lede">UNITE AV (voorheen R-Event Services) is jouw partner voor licht en geluid, vanuit Kampen door heel Nederland.</p>
+          <p>Of het nu gaat om een drive-in show, een DJ, losse verhuur of de techniek voor je bedrijfsevent: we denken mee, bereiden alles goed voor en zijn op tijd. Je hebt direct contact met degene die het werk ook doet.</p>
+          <ul class="points">
+            <li>Duidelijke offerte vooraf</li>
+            <li>Apparatuur getest en op tijd</li>
+            <li>Particulier en zakelijk</li>
+            <li>Eigen apparatuur, goed onderhouden</li>
+          </ul>
+          <a class="btn" href="#contact">Kennismaken</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VRAGEN ================= -->
+    <section class="faqwrap" id="vragen">
+      <div class="wrap faq-grid">
+        <div>
+          <h2>Veelgestelde vragen</h2>
+          <p class="intro">Staat je vraag er niet tussen? Bel of app naar <a href="tel:+31624418139">06 2441 8139</a>.</p>
+        </div>
+        <div class="faq">
+          <details open><summary>Kan ik alleen apparatuur huren, zonder technicus?</summary><p>Ja. Je kunt losse licht- en geluidsapparatuur huren en zelf ophalen, of laten bezorgen en opbouwen. Wil je het helemaal uit handen geven, dan regelen we ook de bediening.</p></details>
+          <details><summary>In welke regio zijn jullie actief?</summary><p>We zitten in Kampen en werken door heel Nederland. Het meeste werk doen we in Overijssel en de regio's eromheen. Reiskosten staan altijd vooraf in je offerte.</p></details>
+          <details><summary>Wat kost een drive-in show of DJ?</summary><p>Dat hangt af van de duur, de locatie en hoeveel licht en geluid je wilt. Je krijgt altijd vooraf een duidelijke offerte, zonder verrassingen achteraf.</p></details>
+          <details><summary>Hoe ver van tevoren moet ik boeken?</summary><p>Hoe eerder hoe beter, zeker voor zaterdagen in het hoogseizoen. Last minute kan soms ook: bel even, dan kijken we wat er nog kan.</p></details>
+          <details><summary>Doen jullie ook zakelijke events?</summary><p>Zeker. Van bedrijfsfeesten en borrels tot presentaties, congressen en personeelsfeesten. We leveren de apparatuur en desgewenst een technicus die alles bedient.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact">
+      <div class="wrap contact">
+        <div>
+          <h2>Iets te vieren of te regelen?</h2>
+          <p class="intro">Vraag vrijblijvend een offerte aan. Je hoort snel van me.</p>
+          <div class="person">
+            <div class="avatar ph"><img src="fotos/remco.jpg" alt="Remco, eigenaar van UNITE AV" onerror="this.remove()"></div>
+            <div>
+              <strong>Remco</strong>
+              <span>Eigenaar UNITE AV</span>
+            </div>
+            <p>"Vertel me wat je wilt organiseren. Ik denk mee en maak een voorstel dat past bij je feest en je budget."</p>
+          </div>
+          <div class="direct">
+            <a href="tel:+31624418139"><small>Bellen of WhatsApp</small><strong>06 2441 8139</strong></a>
+            <a href="mailto:info@uniteav.nl"><small>E-mail</small><strong>info@uniteav.nl</strong></a>
+          </div>
+        </div>
+
+        <!-- Het formulier opent het mailprogramma met de aanvraag al ingevuld -->
+        <form id="quoteForm">
+          <h3>Offerte aanvragen</h3>
+          <div class="field"><label for="f-naam">Naam</label><input id="f-naam" name="naam" required autocomplete="name"></div>
+          <div class="field"><label for="f-tel">Telefoon</label><input id="f-tel" name="telefoon" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="f-wat">Ik zoek</label>
+            <select id="f-wat" name="wat"><option>Drive-in show met DJ</option><option>Licht en geluid huren</option><option>Alleen geluid</option><option>Alleen licht</option><option>Techniek voor een event</option><option>Freelance technicus</option><option>Weet ik nog niet</option></select></div>
+          <div class="field"><label for="f-datum">Datum</label><input id="f-datum" name="datum" type="date"></div>
+          <div class="field full"><label for="f-plaats">Plaats en soort event</label><input id="f-plaats" name="plaats" placeholder="Bijv. bruiloft in Kampen"></div>
+          <div class="field full"><label for="f-bericht">Vertel meer</label><textarea id="f-bericht" name="bericht" placeholder="Aantal gasten, binnen of buiten, tijden, wensen"></textarea></div>
+          <button class="btn" type="submit">Aanvraag versturen</button>
+          <p class="note">Je mailprogramma opent met je aanvraag al ingevuld.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <img src="logo-zwart.svg" alt="UNITE AV, licht, geluid, techniek" width="210" height="46">
+          <p>Licht en geluid huren, drive-in shows, DJ's en technici. Voor particulier en zakelijk, vanuit Kampen door heel Nederland.</p>
+        </div>
+        <div><h4>Diensten</h4><ul><li><a href="#diensten">Drive-in show en DJ</a></li><li><a href="#diensten">Licht en geluid huren</a></li><li><a href="#diensten">Techniek voor events</a></li><li><a href="#freelance">Freelance</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="tel:+31624418139">06 2441 8139</a></li><li><a href="mailto:info@uniteav.nl">info@uniteav.nl</a></li><li>Schelp 24<br>8271 KP IJsselmuiden</li></ul></div>
+        <div><h4>Gegevens</h4><ul><li>KvK 75213974</li><li>Btw NL002410169B80</li><li>Voorheen R-Event Services</li></ul></div>
+      </div>
+      <div class="foot-bottom"><span>&copy; <span id="year">2026</span> UNITE AV</span><span>Licht, geluid en techniek</span></div>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Menu ---------- */
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('solid', window.scrollY > 8);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+    const btn = document.getElementById('menuBtn');
+    btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Sluiten' : 'Menu'; });
+    document.querySelectorAll('#menuList a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); btn.textContent = 'Menu'; }));
+
+    /* ---------- Rustig verschijnen ---------- */
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+      document.querySelectorAll('main section:not(.hero) .wrap').forEach(b => { b.classList.add('fade'); io.observe(b); });
+    }
+
+    /* ---------- Typende kop ---------- */
+    const words = ['feest', 'bruiloft', 'bedrijfsfeest', 'verjaardag', 'tuinfeest', 'event'];
+    const typed = document.getElementById('typed');
+    if (!reduce) {
+      let w = 0, i = words[0].length, deleting = true;
+      const tick = () => {
+        if (deleting) { i--; if (i <= 0) { deleting = false; w = (w + 1) % words.length; } } else { i++; }
+        typed.textContent = words[w].slice(0, Math.max(0, i));
+        let wait = deleting ? 45 : 85;
+        if (!deleting && i >= words[w].length) { deleting = true; wait = 2200; }
+        setTimeout(tick, wait);
+      };
+      setTimeout(tick, 2400);
+    }
+
+    /* Animaties alleen draaien als ze in beeld zijn */
+    const visible = new Map();
+    const vio = new IntersectionObserver(es => es.forEach(e => visible.set(e.target, e.isIntersecting)));
+
+    /* ---------- Live equalizer ---------- */
+    const eq = document.getElementById('eq'), ctx = eq.getContext('2d');
+    vio.observe(eq);
+    const BARS = 32; const peaks = new Array(BARS).fill(0);
+    const sizeEq = () => { const r = eq.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; eq.width = r.width * dpr; eq.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    sizeEq(); window.addEventListener('resize', () => { sizeEq(); drawEq(performance.now()); });
+    const drawEq = t => {
+      const w = eq.clientWidth, h = eq.clientHeight, gap = 4, bw = (w - gap * (BARS - 1)) / BARS, seg = 7;
+      ctx.clearRect(0, 0, w, h);
+      const beat = Math.pow(Math.max(0, Math.sin(t * 0.0066)), 8);       // ongeveer 126 bpm
+      for (let i = 0; i < BARS; i++) {
+        const f = i / BARS;
+        let v = 0.55 * (1 - f) * (0.6 + 0.4 * beat)                      // laag
+              + 0.25 * (0.5 + 0.5 * Math.sin(t * 0.004 + i * 0.9))       // midden
+              + 0.18 * (0.5 + 0.5 * Math.sin(t * 0.011 + i * 2.3)) * f;  // hoog
+        v = Math.min(1, Math.max(0.04, v + 0.1 * Math.sin(t * 0.017 + i * 5.1)));
+        const n = Math.floor(v * h / seg);
+        for (let s2 = 0; s2 < n; s2++) {
+          ctx.fillStyle = s2 * seg > h * 0.78 ? '#fff' : '#16C9E0';
+          ctx.fillRect(i * (bw + gap), h - (s2 + 1) * seg + 2, bw, seg - 2);
+        }
+        peaks[i] = Math.max(n * seg, peaks[i] - 1.2);
+        ctx.fillStyle = 'rgba(255,255,255,.85)';
+        ctx.fillRect(i * (bw + gap), h - peaks[i] - 4, bw, 2);
+      }
+    };
+
+
+    const loop = t => { if (visible.get(eq)) drawEq(t); requestAnimationFrame(loop); };
+    if (reduce) drawEq(2000); else requestAnimationFrame(loop);
+
+    /* Knoppen met data-wat vullen het formulier alvast in */
+    document.querySelectorAll('[data-wat]').forEach(b => b.addEventListener('click', () => { document.getElementById('f-wat').value = b.dataset.wat; }));
+
+    /* ---------- Offerteformulier: zet alles in een e-mail ---------- */
+    document.getElementById('quoteForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const datum = f.get('datum') ? new Date(f.get('datum')).toLocaleDateString('nl-NL') : '';
+      const body = `Naam: ${f.get('naam')}\nTelefoon: ${f.get('telefoon')}\nIk zoek: ${f.get('wat')}\nDatum: ${datum}\nPlaats en soort event: ${f.get('plaats')}\n\n${f.get('bericht')}`;
+      const subject = `Offerteaanvraag: ${f.get('wat')}${datum ? ' op ' + datum : ''}`;
+      window.location.href = `mailto:info@uniteav.nl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+  </script>
+</body>
+</html>

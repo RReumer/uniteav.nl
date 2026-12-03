@@ -1,0 +1,89 @@
+<svg
+   viewBox="3 72 296 48"
+   version="1.1"
+   id="svg1"
+  
+  
+  
+  
+   xmlns="http://www.w3.org/2000/svg"
+  >
+  
+  
+  <g
+    
+    
+     id="layer1"
+     style="display:inline">
+    <g
+       id="g22"
+       transform="matrix(1.7060261,0,0,1.7060261,-115.70953,-82.89828)"
+       style="display:inline;stroke-width:0.999985;stroke-dasharray:none">
+      <g
+         id="g30"
+         transform="translate(0,1.0974206)"
+         style="stroke-width:0.999985;stroke-dasharray:none">
+        <g
+           id="g18"
+           transform="translate(0.49501718)"
+           style="stroke-width:0.999985;stroke-dasharray:none">
+          <path
+             style="font-size:35.2778px;font-family:Arial,Helvetica,sans-serif;fill:#000000;fill-opacity:1;stroke-width:0.999985;stroke-dasharray:none"
+             d="m 141.19277,91.002573 h 23.71949 v 6.23563 h -7.95816 v 19.016937 h -7.80315 V 97.238203 h -7.95818 z"
+             id="path4" />
+          <path
+             style="font-size:35.2778px;font-family:Arial,Helvetica,sans-serif;fill:#000000;fill-opacity:1;stroke-width:0.999985;stroke-dasharray:none"
+             d="m 129.54834,91.002573 h 7.82038 v 25.252567 h -7.82038 z"
+             id="path3" />
+          <path
+             style="font-size:35.2778px;font-family:Arial,Helvetica,sans-serif;fill:#000000;fill-opacity:1;stroke-width:0.999985;stroke-dasharray:none"
+             d="m 99.90328,91.002573 h 7.28638 l 9.50847,13.969877 V 91.002573 h 7.35528 v 25.252567 h -7.35528 l -9.45679,-13.86652 v 13.86652 h -7.33806 z"
+             id="path2" />
+          <path
+             style="font-size:35.2778px;font-family:Arial,Helvetica,sans-serif;fill:#000000;fill-opacity:1;stroke-width:0.999985;stroke-dasharray:none"
+             d="m 86.898032,91.002573 h 7.785928 v 15.055077 q 0,2.23931 -0.70625,4.23747 -0.68902,1.98093 -2.18763,3.47955 -1.4814,1.48139 -3.11783,2.08428 -2.273758,0.84405 -5.460478,0.84405 -1.84312,0 -4.03076,-0.25838 -2.17041,-0.25838 -3.63458,-1.0163 -1.46417,-0.77515 -2.68718,-2.18764 -1.20578,-1.41249 -1.65364,-2.91111 -0.72347,-2.41157 -0.72347,-4.27192 V 91.002573 h 7.78592 v 15.416817 q 0,2.06705 1.13688,3.23839 1.15411,1.15411 3.18671,1.15411 2.01539,0 3.15227,-1.13689 1.15411,-1.1541 1.15411,-3.25561 z"
+             id="text1" />
+          <g
+             id="g2"
+             style="fill:#000000;fill-opacity:1;stroke-width:0.999985;stroke-dasharray:none"
+             transform="translate(-12.26822,18.204455)">
+            <rect
+               style="display:inline;fill:#000000;fill-opacity:1;stroke-width:0.999985;stroke-dasharray:none"
+               id="rect9-3"
+               width="20.911203"
+               height="5.3896322"
+               x="180.69484"
+               y="72.797737" />
+            <rect
+               style="display:inline;fill:#000000;fill-opacity:1;stroke-width:0.999985;stroke-dasharray:none"
+               id="rect1"
+               width="20.911203"
+               height="5.3896322"
+               x="180.69484"
+               y="92.66114" />
+            <rect
+               style="display:inline;fill:#16c9e0;fill-opacity:1;stroke-width:0.999985;stroke-dasharray:none"
+               id="rect2"
+               width="20.911203"
+               height="5.3896322"
+               x="180.69484"
+               y="82.729439" />
+          </g>
+          <text
+             xml:space="preserve"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:35.2777px;font-family:Arial,Helvetica,sans-serif;writing-mode:lr-tb;direction:ltr;fill:#16c9e0;fill-opacity:1;stroke-width:0.999985;stroke-dasharray:none"
+             x="196.6152"
+             y="116.25665"
+             id="text17"><tspan
+              
+               id="tspan17"
+               style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial,Helvetica,sans-serif;fill:#16c9e0;fill-opacity:1;stroke-width:0.999985;stroke-dasharray:none"
+               x="196.6152"
+               y="116.25665"
+               dx="0 -5.1348753">AV</tspan></text>
+        </g>
+        
+      </g>
+    </g>
+  </g>
+</svg>
