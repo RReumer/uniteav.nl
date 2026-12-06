@@ -333,3 +333,7 @@ footer { margin-top: clamp(56px, 7vw, 96px); background: #111418; color: rgba(25
   .add .lbl { font-size: 13px; }
   .filters { margin-inline: -16px; padding-inline: 16px; }
 }
+.keys.k3 { grid-template-columns: repeat(3, 1fr); }
+.keys.k4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1080px) { .keys.k4 { grid-template-columns: repeat(2, 1fr); } .keys.k4 .key:nth-child(3) { border-left: 0; } .keys.k4 .key:nth-child(n+3) { border-top: 1px solid #EDF0F2; } .keys.k3 .key:nth-child(4) { border-left: 0; } .keys.k3 .key { border-top: 0; } .keys.k3 .key + .key { border-left: 1px solid #EDF0F2; } }
+@media (max-width: 560px) { .keys.k3 { grid-template-columns: 1fr; } .keys.k3 .key + .key { border-left: 0; border-top: 1px solid #EDF0F2; } }

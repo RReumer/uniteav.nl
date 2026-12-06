@@ -57,6 +57,8 @@
     "mainEntity": [
       { "@type": "Question", "name": "Kan ik alleen apparatuur huren, zonder technicus?",
         "acceptedAnswer": { "@type": "Answer", "text": "Ja. Je kunt losse licht- en geluidsapparatuur huren en zelf ophalen, of laten bezorgen en opbouwen. Wil je het helemaal uit handen geven, dan regelen we ook de bediening." } },
+      { "@type": "Question", "name": "Welke apparatuur kan ik huren?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Accu pars, pixel tubes, speakers, Pioneer CDJ, XDJ en DJM, een DJ-booth, rigging en kabels. Bekijk alles in de verhuurcatalogus op uniteav.nl/verhuur, met per product de specs en een productblad." } },
       { "@type": "Question", "name": "Kan ik een DJ-set huren?",
         "acceptedAnswer": { "@type": "Answer", "text": "Ja. We verhuren complete DJ-sets met Pioneer-spelers en mixer, los of met DJ-booth, speakers en licht. Ophalen, laten bezorgen of laten opbouwen." } },
       { "@type": "Question", "name": "In welke regio zijn jullie actief?",
@@ -537,8 +539,9 @@
     .reach.nl { overflow: visible; }
 
     /* Portret rustiger */
-    .about { grid-template-columns: 5fr 7fr; }
+    @media (min-width: 981px) { .about { grid-template-columns: 5fr 7fr; } }
     .about-img { width: 100%; max-width: 340px; justify-self: center; }
+    @media (max-width: 980px) { .about-img { max-width: 360px; } .stat { right: -8px; bottom: 20px; padding: 16px 18px; } }
     .about-img .ph { aspect-ratio: 4 / 5; }
     .about-img .ph img { filter: saturate(.8) contrast(.97); }
 
@@ -566,7 +569,71 @@
     .socials a:hover { border-color: var(--cyan); background: rgba(22,201,224,.1); }
     .socials svg { width: 18px; height: 18px; fill: #fff; }
     .foot-bottom { align-items: center; }
-  </style>
+  
+    /* ---------- FAQ: vraag-kaart ---------- */
+    .faq-grid > div:first-child { position: sticky; top: 110px; }
+    .ask { margin-top: 30px; max-width: 400px; background: var(--ink); color: #fff; border-radius: 20px; padding: 26px; position: relative; overflow: hidden; }
+    .ask::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); box-shadow: 0 0 18px 3px rgba(22,201,224,.4); }
+    .ask-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .ask-av { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #2a2f35; flex: none; box-shadow: 0 0 0 2px rgba(22,201,224,.7); }
+    .ask-av img { width: 100%; height: 100%; object-fit: cover; }
+    .ask-top strong { display: block; font-size: 19px; }
+    .ask-top span { font-size: 14px; color: rgba(255,255,255,.6); }
+    .ask p { color: rgba(255,255,255,.75); font-size: 16px; margin-bottom: 20px; }
+    .ask-btns { display: flex; gap: 10px; }
+    .ask-b { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 14px; border-radius: 999px; background: var(--cyan); color: #000; font-weight: bold; font-size: 15px; text-decoration: none; transition: transform .2s, background .2s; }
+    .ask-b svg { width: 18px; height: 18px; fill: currentColor; }
+    .ask-b:hover { transform: translateY(-1px); background: #3fd6ea; }
+    .ask-b.alt { background: rgba(255,255,255,.08); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+    .ask-b.alt svg { fill: #25D366; }
+    .ask-b.alt:hover { background: rgba(255,255,255,.14); }
+    .ask-b:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .ask-review { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 15px; color: var(--grey); text-decoration: none; }
+    .ask-review strong { color: var(--ink); text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .ask-review .st { color: #F5B400; font-size: 18px; }
+
+    /* ---------- FAQ: accordeon ---------- */
+    .faq details { border: 1px solid transparent; border-radius: 16px; position: relative; overflow: hidden; transition: box-shadow .25s, border-color .25s; }
+    .faq details::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--cyan); transform: scaleY(0); transition: transform .3s; }
+    .faq details[open]::before { transform: scaleY(1); }
+    .faq details:hover { border-color: var(--line); }
+    .faq summary { padding: 24px 68px 24px 28px; font-size: 19px; line-height: 1.35; }
+    .faq summary::after { width: 30px; height: 30px; margin-top: -15px; right: 24px; background-color: var(--tint); background-size: 12px 2px; }
+    .faq summary::before { right: 38px; height: 12px; margin-top: -6px; }
+    .faq details[open] summary::after { background-color: var(--cyan); }
+    .faq details p { padding: 0 28px 26px; }
+    .faq details p a { color: var(--ink); font-weight: bold; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    @supports (interpolate-size: allow-keywords) {
+      .faq { interpolate-size: allow-keywords; }
+      .faq details::details-content { height: 0; overflow: hidden; transition: height .35s ease, content-visibility .35s allow-discrete; }
+      .faq details[open]::details-content { height: auto; }
+    }
+
+    /* ---------- Contact: één lijst ---------- */
+    .clist { margin-top: 30px; background: var(--white); border-radius: 18px; box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 10px 30px -20px rgba(16,24,40,.25); overflow: hidden; }
+    .crow { display: flex; align-items: center; gap: 16px; padding: 16px 20px; text-decoration: none; color: var(--ink); transition: background .2s; }
+    .crow + .crow { border-top: 1px solid #EDF0F2; }
+    .crow:hover { background: #F7F9FA; }
+    .crow .ci { width: 42px; height: 42px; border-radius: 50%; background: var(--tint); display: grid; place-items: center; flex: none; }
+    .crow .ci svg { width: 20px; height: 20px; fill: var(--ink); }
+    .crow.tel .ci { background: var(--ink); } .crow.tel .ci svg { fill: var(--cyan); }
+    .crow.wa .ci svg { fill: #25D366; }
+    .crow .ct { flex: 1; min-width: 0; }
+    .crow small { display: block; font-size: 13px; color: var(--grey); }
+    .crow strong { font-size: 18px; }
+    .crow .ca { color: var(--grey); transition: transform .2s, color .2s; }
+    .crow:hover .ca { transform: translateX(3px); color: var(--ink); }
+    @media (max-width: 980px) { .faq-grid > div:first-child { position: static; } .ask { max-width: none; } }
+    @media (max-width: 560px) { .faq summary { font-size: 17px; padding: 20px 60px 20px 22px; } .faq details p { padding: 0 22px 22px; } .ask { padding: 22px; } }
+
+    /* Mobiel menu: links als blok, nette scheidingslijnen */
+    @media (max-width: 980px) {
+      .nav ul li { display: block; }
+      .nav ul a:not(.btn) { display: block; padding: 16px 0; font-size: 18px; border-bottom: 1px solid var(--line); }
+      .nav.open ul a:not(.btn) { color: var(--ink); }
+      .nav ul .btn { display: flex; justify-content: center; margin-top: 20px; border-bottom: 0; }
+    }
+</style>
 </head>
 <body>
   <a class="skip" href="#diensten">Naar de inhoud</a>
@@ -853,15 +920,23 @@
       <div class="wrap faq-grid">
         <div>
           <h2>Veelgestelde vragen</h2>
-          <p class="intro">Staat je vraag er niet tussen? Bel of app, dan krijg je mij direct aan de lijn.</p>
-          <div class="callbtns">
-            <a class="call" href="tel:+31624418139"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><small>Bel direct</small><strong>06 2441 8139</strong></span></a>
-            <a class="call wa" href="https://wa.me/31624418139" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.19-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.22 3.73c1.57.68 2.19.74 2.98.62a2.5 2.5 0 0 0 1.67-1.18 2.1 2.1 0 0 0 .14-1.18c-.06-.1-.23-.16-.48-.28z"/></svg><span><small>Stuur een appje</small><strong>WhatsApp</strong></span></a>
-            <a class="call wa" href="https://g.page/r/CSC8c7Vvbc8NEBM/review" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#F5B400"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg><span><small>Al eens met ons gewerkt?</small><strong>Schrijf een review</strong></span></a>
+          <p class="intro">De vragen die we het vaakst krijgen. Staat de jouwe er niet tussen? Vraag het gewoon.</p>
+          <div class="ask">
+            <div class="ask-top">
+              <div class="ask-av"><img src="fotos/remco.jpg" alt="" width="56" height="56" loading="lazy" onerror="this.remove()"></div>
+              <div><strong>Vraag het Remco</strong><span>Eigenaar en technicus</span></div>
+            </div>
+            <p>Bel of app, dan krijg je mij direct aan de lijn. Geen callcenter, gewoon degene die het werk doet.</p>
+            <div class="ask-btns">
+              <a class="ask-b" href="tel:+31624418139"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Bellen</a>
+              <a class="ask-b alt" href="https://wa.me/31624418139" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.19-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.22 3.73c1.57.68 2.19.74 2.98.62a2.5 2.5 0 0 0 1.67-1.18 2.1 2.1 0 0 0 .14-1.18c-.06-.1-.23-.16-.48-.28z"/></svg>WhatsApp</a>
+            </div>
           </div>
+          <a class="ask-review" href="https://g.page/r/CSC8c7Vvbc8NEBM/review" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★</span>Al eens met ons gewerkt? <strong>Schrijf een review</strong></a>
         </div>
         <div class="faq">
           <details open><summary>Kan ik alleen apparatuur huren, zonder technicus?</summary><p>Ja. Je kunt losse licht- en geluidsapparatuur huren en zelf ophalen, of laten bezorgen en opbouwen. Wil je het helemaal uit handen geven, dan regelen we ook de bediening.</p></details>
+          <details><summary>Welke apparatuur kan ik huren?</summary><p>Accu pars, pixel tubes, speakers, Pioneer CDJ, XDJ en DJM, een DJ-booth, rigging en kabels. Bekijk alles in de <a href="/verhuur/">verhuurcatalogus</a>, met per product de specs en een productblad.</p></details>
           <details><summary>Kan ik een DJ-set huren?</summary><p>Ja. We verhuren complete DJ-sets met Pioneer-spelers en mixer, los of met DJ-booth, speakers en licht. Ophalen, laten bezorgen of laten opbouwen.</p></details>
           <details><summary>In welke regio zijn jullie actief?</summary><p>We zitten in Kampen en werken door heel Nederland. Het meeste werk doen we in Overijssel en de regio's eromheen.</p></details>
           <details><summary>Wat kost een drive-in show of DJ?</summary><p>Dat hangt af van de duur, de locatie en hoeveel licht en geluid je wilt. Je krijgt altijd vooraf een duidelijke offerte, zonder verrassingen achteraf.</p></details>
@@ -885,11 +960,7 @@
             </div>
             <p>Al meer dan 10 jaar verzorg ik licht en geluid: bij bruiloften, bedrijfsfeesten, openingen en in het theater. Licht, geluid en techniek zijn mijn vak. Vertel me wat je wilt organiseren, dan denk ik mee over een opzet die past bij je evenement en budget.</p>
           </div>
-          <div class="direct">
-            <a href="tel:+31624418139"><small>Bellen of WhatsApp</small><strong>06 2441 8139</strong></a>
-            <a href="mailto:info@uniteav.nl"><small>E-mail</small><strong>info@uniteav.nl</strong></a>
-            <a class="ig" href="https://www.instagram.com/unite.av/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg><span><small>Volg ons werk</small><strong>@unite.av</strong></span></a>
-          </div>
+          <div class="clist"><a class="crow tel" href="tel:+31624418139"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span class="ct"><small>Bellen</small><strong>06 2441 8139</strong></span><span class="ca" aria-hidden="true">→</span></a><a class="crow wa" href="https://wa.me/31624418139" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.19-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.22 3.73c1.57.68 2.19.74 2.98.62a2.5 2.5 0 0 0 1.67-1.18 2.1 2.1 0 0 0 .14-1.18c-.06-.1-.23-.16-.48-.28z"/></svg></span><span class="ct"><small>WhatsApp</small><strong>Stuur een appje</strong></span><span class="ca" aria-hidden="true">→</span></a><a class="crow mail" href="mailto:info@uniteav.nl"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12l7.6-5zM4 8.6V17h16V8.6l-8 5.3z"/></svg></span><span class="ct"><small>E-mail</small><strong>info@uniteav.nl</strong></span><span class="ca" aria-hidden="true">→</span></a><a class="crow ig" href="https://www.instagram.com/unite.av/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></span><span class="ct"><small>Instagram</small><strong>@unite.av</strong></span><span class="ca" aria-hidden="true">→</span></a></div>
         </div>
 
         <!-- Het formulier opent het mailprogramma met de aanvraag al ingevuld -->
