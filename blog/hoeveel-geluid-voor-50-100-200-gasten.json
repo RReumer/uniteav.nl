@@ -1,0 +1,124 @@
+{
+ "slug": "hoeveel-geluid-voor-50-100-200-gasten",
+ "status": "live",
+ "datum": "2026-12-08",
+ "leestijd": 4,
+ "categorie": "Geluid",
+ "kort": "Geluid per aantal gasten",
+ "title": "Hoeveel geluid heb je nodig voor 50, 100 of 200 gasten? | UNITE AV",
+ "desc": "Hoeveel speakers en subwoofers heb je nodig voor je feest? Een praktische richtlijn voor 50, 100 en 200 gasten, voor speeches, achtergrondmuziek en een volle dansvloer.",
+ "h1": "Hoeveel geluid heb je nodig voor 50, 100 of 200 gasten?",
+ "intro": "Het is zaterdagavond, de zaal is vol en de DJ zet de eerste plaat op. Achterin hoor je bijna niets, vooraan staat het te hard. Met de juiste speakers voorkom je dat. Zo bepaal je wat past bij jouw feest.",
+ "foto": "g-bruiloft.jpg",
+ "foto_alt": "Feestzaal met DJ-booth, speakers en lichtzuilen",
+ "body": [
+  {
+   "t": "p",
+   "x": "De vraag die we het vaakst krijgen: \"Hoeveel speakers heb ik nodig?\" Het eerlijke antwoord is: dat hangt af van drie dingen. Hoeveel gasten er zijn, wat voor muziek er draait en hoe de ruimte eruitziet. Hieronder een richtlijn, zodat je weet waar je ongeveer aan moet denken."
+  },
+  {
+   "t": "h2",
+   "x": "1. Wat moet het geluid doen?"
+  },
+  {
+   "t": "p",
+   "x": "Begin niet bij het aantal gasten, maar bij wat er gebeurt. Er zijn grofweg drie situaties:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Spraak: een speech, ceremonie of presentatie. Verstaanbaarheid is belangrijker dan volume.",
+    "Achtergrondmuziek: tijdens een borrel of diner. Mensen moeten nog gewoon met elkaar kunnen praten.",
+    "Dansvloer: hier wil je druk en laag. Zonder subwoofer klinkt dansmuziek al snel dun."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Bij een feest met een dansvloer heb je dus meer nodig dan bij een receptie met dezelfde hoeveelheid gasten."
+  },
+  {
+   "t": "h2",
+   "x": "2. Richtlijn per aantal gasten"
+  },
+  {
+   "t": "p",
+   "x": "Dit is wat wij meestal adviseren met onze eigen apparatuur. Zie het als richtlijn: een lange, smalle zaal of een tent vraagt soms iets anders dan een vierkante zaal."
+  },
+  {
+   "t": "table",
+   "kop": [
+    "Aantal gasten",
+    "Speeches en achtergrond",
+    "Met dansvloer"
+   ],
+   "rijen": [
+    [
+     "Tot ±50",
+     "[Speakerset 2.1 met mixer](/verhuur/hk-audio-lucas-nano-605-fx/) of 2× [accu speaker](/verhuur/electro-voice-everse-8/)",
+     "Speakerset 2.1 met mixer"
+    ],
+    [
+     "50 tot 150",
+     "2× [actieve speaker 12\"](/verhuur/db-technologies-b-hype-12/)",
+     "2× actieve speaker 12\" + 2× [subwoofer 15\"](/verhuur/db-technologies-sub-615/)"
+    ],
+    [
+     "150 en meer",
+     "Maatwerk",
+     "Maatwerk, vaak met extra speakers verderop in de zaal"
+    ]
+   ],
+   "noot": "Richtlijn binnen. Buiten heb je meestal meer nodig, omdat er geen muren zijn die het geluid terugkaatsen."
+  },
+  {
+   "t": "h2",
+   "x": "3. Let op de ruimte"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Een hoge zaal met harde wanden galmt. Dan helpt het om de speakers iets hoger te zetten en het volume niet op te schroeven.",
+    "Is de zaal lang? Dan hoort achterin niemand de speeches meer. Een extra paar speakers halverwege lost dat op.",
+    "Veel locaties hebben een geluidsbegrenzer. Vraag vooraf naar de maximale geluidssterkte, dan stemmen we de opstelling daarop af."
+   ]
+  },
+  {
+   "t": "tip",
+   "kop": "Tip",
+   "x": "Vergeet de microfoon niet. Bij bijna elk feest wil iemand een speech geven. Een goede microfoon maakt het verschil tussen een speech die iedereen hoort en eentje die verdwijnt in de zaal."
+  },
+  {
+   "t": "h2",
+   "x": "4. Liever iets te veel dan te weinig"
+  },
+  {
+   "t": "p",
+   "x": "Een speaker die op de helft van zijn vermogen draait, klinkt een stuk beter dan een kleinere speaker die op zijn maximum zit. Twijfel je tussen twee opties? Kies dan de grotere. Je hoeft het volume niet open te draaien, maar je hebt wel ruimte over als de dansvloer vol staat."
+  },
+  {
+   "t": "p",
+   "x": "Weet je het niet zeker? Bel of app even. Vertel hoeveel gasten er komen en waar het feest is, dan krijg je een advies op maat en een duidelijke offerte vooraf. Liever alles in één keer geregeld? Kijk dan naar een [drive-in show met DJ](/drive-in-show/)."
+  }
+ ],
+ "faq": [
+  [
+   "Heb ik altijd een subwoofer nodig?",
+   "Niet voor speeches of achtergrondmuziek. Voor een dansvloer wel: zonder subwoofer mist dansmuziek het laag en klinkt het dun."
+  ],
+  [
+   "Kan ik zelf de muziek afspelen?",
+   "Ja. Je sluit je telefoon of laptop aan op de mixer. Wil je dat iemand de avond verzorgt, dan kan dat met een DJ."
+  ],
+  [
+   "Wat als de locatie een geluidsbegrenzer heeft?",
+   "Vraag vooraf naar de maximale geluidssterkte. Dan stemmen we het aantal speakers en de opstelling daarop af."
+  ]
+ ],
+ "rel": [
+  "lucasnano",
+  "everse8",
+  "bhype12",
+  "sub615"
+ ],
+ "cta_kop": "Advies nodig voor jouw feest?"
+}

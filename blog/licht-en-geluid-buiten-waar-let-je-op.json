@@ -1,0 +1,106 @@
+{
+ "slug": "licht-en-geluid-buiten-waar-let-je-op",
+ "status": "live",
+ "datum": "2026-12-08",
+ "leestijd": 4,
+ "categorie": "Buiten",
+ "kort": "Licht en geluid buiten",
+ "title": "Licht en geluid buiten: waar let je op? | UNITE AV",
+ "desc": "Een feest in de tuin, in een tent of op een veld? Waar je op let bij licht en geluid buiten: stroom, regen, kabels, buren en de juiste apparatuur.",
+ "h1": "Licht en geluid buiten: waar let je op?",
+ "intro": "Het tuinfeest is net begonnen als het gaat motregenen en de stop eruit slaat. Buiten werkt licht en geluid anders dan binnen. Hier moet je aan denken voor een feest in de tuin, in een tent of op een veld.",
+ "foto": "g-tent.jpg",
+ "foto_alt": "Truss, licht, geluid en podium in een tent",
+ "body": [
+  {
+   "t": "h2",
+   "x": "1. Stroom"
+  },
+  {
+   "t": "p",
+   "x": "Binnen zit er overal een stopcontact. Buiten niet. Vraag je daarom eerst af waar de stroom vandaan komt en hoeveel er beschikbaar is."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Gebruik geen gewone verlengsnoeren of haspels voor een hele installatie. Professionele [powerCON-kabels en stroomverdelers](/verhuur/kabels-powercon-true1/) zijn ervoor gemaakt en vergrendelen, zodat niets losschiet.",
+    "Verdeel alles over meerdere groepen als dat kan. Zet je speakers, licht en een koffieapparaat op één groep, dan slaat de stop er vroeg of laat uit.",
+    "Geen stroom in de buurt? Accu speakers en accu verlichting draaien zonder stroomkabel."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "2. Regen en vocht"
+  },
+  {
+   "t": "p",
+   "x": "Niet alle apparatuur kan tegen water. Kijk altijd naar de IP-waarde. Apparatuur met IP20 is alleen voor binnen."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Zet speakers en licht onder een overkapping of in de tent, niet in de open lucht.",
+    "Voor accu speakers zijn er regenkappen, zoals bij onze [Electro-Voice Everse 8](/verhuur/electro-voice-everse-8/).",
+    "Leg stroomverdelers nooit in een plas of op natte grond. Zet ze iets hoger of onder een afdakje."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "3. Kabels en looproutes"
+  },
+  {
+   "t": "p",
+   "x": "Buiten lopen gasten overal, ook in het donker. Een kabel over het gras is dan een struikelrisico. Leg kabels langs de randen en dek ze af op plekken waar mensen lopen, bijvoorbeeld met een [kabelbrug](/verhuur/kabelbrug-2-kanalen/)."
+  },
+  {
+   "t": "h2",
+   "x": "4. Geluid en de buren"
+  },
+  {
+   "t": "p",
+   "x": "Buiten draagt geluid ver, zeker ’s avonds. Je hebt meer geluid nodig dan binnen, maar je buren horen ook meer."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Check bij je gemeente of je voor het feest een melding of vergunning nodig hebt, en welke eindtijd voor muziek geldt.",
+    "Richt de speakers van de buren af, richting de dansvloer.",
+    "Laat de buren vooraf even weten dat je een feest geeft. Dat voorkomt een hoop gedoe."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "5. Licht als het donker wordt"
+  },
+  {
+   "t": "p",
+   "x": "Overdag zie je licht nauwelijks, maar zodra het schemert maakt het het feest. Onze draadloze [accu pars](/verhuur/accu-par-rgbwa-uv/) en [pixel tubes](/verhuur/accu-pixel-tube-360/) zijn IP65 en kunnen dus buiten staan, zonder kabels door het gras. Let op: de [flat pars](/verhuur/flat-par-7x18w-rgbwa-uv/) zijn IP20 en alleen voor binnen of in een tent."
+  },
+  {
+   "t": "tip",
+   "kop": "Tip",
+   "x": "Zorg ook voor wat functioneel licht bij de looproutes, het toilet en de bar. Dat is veiliger en gasten vinden makkelijker hun weg."
+  },
+  {
+   "t": "p",
+   "x": "Een feest buiten, in een tent of in een schuur? We denken graag mee over stroom, opstelling en wat je nodig hebt. Vraag vrijblijvend een [offerte](/#contact) aan."
+  }
+ ],
+ "faq": [
+  [
+   "Kan ik licht en geluid gebruiken zonder stroom in de buurt?",
+   "Ja. Accu speakers en accu verlichting werken zonder stroomkabel. Voor grotere installaties is wel een stroomvoorziening nodig."
+  ],
+  [
+   "Heb ik een vergunning nodig voor muziek buiten?",
+   "Dat verschilt per gemeente en per soort feest. Check bij je gemeente of een melding of vergunning nodig is en welke eindtijd geldt."
+  ]
+ ],
+ "rel": [
+  "everse8",
+  "par",
+  "tube",
+  "kabels"
+ ],
+ "cta_kop": "Een feest buiten gepland?"
+}
