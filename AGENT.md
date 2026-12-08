@@ -31,7 +31,8 @@ pip install pillow pypdf --break-system-packages -q   # gen.py importeert deze
 1. `python3 bouw/publiceer.py site`. Print het niets, dan is er niets goedgekeurd: stuur Remco een pushmelding dat het concept nog op zijn akkoord wacht, en stop.
 2. Commit in `site` ("Blog: <titel>") en push naar `main`. Commit de gewijzigde JSON in `bouw` en push.
 3. Wacht ±1 minuut en controleer dat https://uniteav.nl/blog/<slug>/ bereikbaar is (via GitHub API of de browser als die er is).
-4. Pushmelding: "Live: <titel> – https://uniteav.nl/blog/<slug>/".
+4. Werk het Excel-bestand "Website-overzicht" in SharePoint bij (locatie staat in de taakprompt, niet in deze repo): haal het op met de Microsoft 365-connector (read_resource met `?as=file`), voeg met openpyxl een rij toe onderaan de tabel `Paginas` (Soort "Blog", titel, link, datum, Google "Via sitemap"), vergroot het bereik van de tabel met één rij, en upload het terug met `conflictBehavior: replace`.
+5. Pushmelding: "Live: <titel> – https://uniteav.nl/blog/<slug>/".
 
 Commits eindigen met:
 ```
