@@ -11,7 +11,7 @@ OUT = Path('/home/claude/site/verhuur')
 BASE = 'https://uniteav.nl'
 
 # Per product: bron, url, merk/omschrijving, model, categorie en wat erbij past.
-CATS = [('licht','Licht'), ('geluid','Geluid'), ('dj','DJ'), ('rigging','Rigging'), ('kabels','Kabels & stroom')]
+CATS = [('licht','Licht'), ('geluid','Geluid'), ('dj','DJ'), ('rigging','Rigging'), ('kabels','Kabels & stroom'), ('overig','Overig')]
 CATL = dict(CATS)
 P = {
  'par': dict(slug='accu-par-rgbwa-uv', brand='Homeilight HM-12', model='Accu Par 12×18W RGBWA+UV', h1='Accu Par RGBWA+UV', kind='Accu LED-par', cat='licht',
@@ -59,17 +59,17 @@ P = {
      seo_desc='DJ-booth huren in Kampen en omgeving: LiteConsole XPRS V2 in aluminium, binnen een paar minuten opgebouwd zonder gereedschap. Ruimte voor 2 spelers en een mixer. Offerte bij UNITE AV.',
      rel=['cdj2000nxs', 'djm750mk2', 'xdj1000mk2', 'tube']),
  'tussenpaal': dict(slug='speaker-tussenpaal-m20', brand='Innox', model='IVA 07 M20 Pro', h1='Speaker-tussenpaal M20', kind='Speakerpaal', cat='geluid',
-     foto='UAV-T-001 Tussenpaal M20.jpg', pdf=None, foto_noot='Afbeelding fabrikant',
+     foto='UAV-T-001 Tussenpaal M20.jpg', pdf='Productblad - Speaker-tussenpaal M20.pdf', foto_noot='Afbeelding fabrikant',
      seo_desc='Speaker-tussenpaal M20 huren in Kampen en omgeving: Innox IVA 07 met luchtvering, om je top op de subwoofer te zetten. Max. 50 kg. Vraag een offerte aan bij UNITE AV.',
      rel=['sub615', 'bhype12', 'everse8', 'kabels']),
- 'kabelbrug': dict(slug='kabelbrug-2-kanalen', brand='Kabelbescherming', model='Kabelbrug 2 kanalen', h1='Kabelbrug 2 kanalen', kind='Kabelbrug', cat='kabels',
-     foto='UAV-O-001 Kabelbrug.jpg', pdf=None,
+ 'kabelbrug': dict(slug='kabelbrug-2-kanalen', brand='Kabelbescherming', model='Kabelbrug 2 kanalen', h1='Kabelbrug 2 kanalen', kind='Kabelbrug', cat='overig',
+     foto='UAV-O-001 Kabelbrug.jpg', pdf='Productblad - Kabelbrug 2 kanalen.pdf',
      seo_desc='Kabelbrug huren in Kampen en omgeving: 2 kanalen met geel deksel, om kabels veilig over looproutes te leggen. 10 stuks beschikbaar. Vraag een offerte aan bij UNITE AV.',
      rel=['kabels', 'par', 'booth', 'bhype12']),
  'rigging': dict(slug='rigging-hijsband-harpsluiting', brand='Showtec', model='Hijsband en harpsluiting', h1='Rigging: hijsband en harpsluiting', kind='Rigging', cat='rigging',
      foto='UAV-R-002 en 003 Rigging.jpg', pdf='Productblad - Rigging.pdf', stock='4 hijsbanden en 4 harpsluitingen',
      seo_desc='Rigging huren in Kampen en omgeving: zwarte hijsbanden 2 t en harpsluitingen 4,75 t om truss en licht veilig op te hangen. Vraag een offerte aan bij UNITE AV.',
-     rel=['par', 'tube', 'dmx', 'kabels']),
+     rel=['truss', 'windup', 'par', 'mhwash']),
  'kabels': dict(slug='kabels-powercon-true1', brand='powerCON TRUE1 · 2,5 mm²', model='Kabels powerCON TRUE1', h1='Kabels powerCON TRUE1', kind='Stroom- en combikabels', cat='kabels',
      foto='UAV-S Kabels powerCON.jpg', foto_noot='Afbeelding fabrikant', pdf='Productblad - Kabels powerCON TRUE1.pdf', stock='64 kabels op voorraad',
      seo_desc='powerCON TRUE1-stroomkabels en combikabels stroom + DMX huren in Kampen en omgeving. 2,5 mm², vaste lengtes van 1,5 tot 10 m. Vraag een offerte aan bij UNITE AV.',
@@ -90,6 +90,26 @@ P = {
      foto='UAV-L-006 COB Blinder.jpg', foto_noot='Afbeelding fabrikant', pdf='Productblad - COB Blinder 2x100W.pdf',
      seo_desc='Blinder huren in Kampen en omgeving: COB blinder 2×100W in warm en koud wit, voor publieksverlichting en felle flitsen. DMX. Vraag een offerte aan bij UNITE AV.',
      rel=['mhwash', 'flatpar', 'par', 'rigging']),
+ 'truss': dict(slug='prolyte-x30d-driehoek-truss-2m', brand='Prolyte', model='X30D driehoek truss 2 m', h1='Prolyte X30D driehoek truss 2 m', kind='Driehoek truss', cat='rigging',
+     foto='UAV-R-001 Truss X30D.jpg', foto_noot='Afbeelding fabrikant', pdf='Productblad - Prolyte X30D truss.pdf', stock='8 delen (16 m) beschikbaar',
+     seo_desc='Truss huren in Kampen en omgeving: Prolyte X30D driehoek truss, 2 m per deel, 8 delen. Voor een lichtbrug boven de dansvloer of op wind-up statieven. Offerte bij UNITE AV.',
+     rel=['windup', 'adapter', 'rigging', 'par']),
+ 'windup': dict(slug='duratruss-st-3800b-wind-up-statief', brand='DuraTruss', model='ST-3800B wind-up statief', h1='Wind-up statief 3,8 m', kind='Wind-up statief', cat='rigging',
+     foto='UAV-T-002 Wind-up statief.jpg', foto_noot='Afbeelding fabrikant', pdf='Productblad - DuraTruss ST-3800B.pdf',
+     seo_desc='Wind-up statief huren in Kampen en omgeving: DuraTruss ST-3800B tot 3,8 m en 80 kg, met truss-adapter. Samen met truss een lichtbrug zonder plafondpunten. Offerte bij UNITE AV.',
+     rel=['truss', 'adapter', 'par', 'blinder']),
+ 'djstand': dict(slug='prodjuser-dj-stand', brand='ProDJuser', model='DJ Stand', h1='ProDJuser DJ-stand inklapbaar', kind='DJ-meubel', cat='dj',
+     foto='UAV-D-005 DJ-stand.jpg', foto_noot='Afbeelding fabrikant', pdf='Productblad - ProDJuser DJ Stand.pdf',
+     seo_desc='DJ-stand huren in Kampen en omgeving: ProDJuser opvouwbaar DJ-meubel met bovenblad van 137,5 cm voor mixer en twee spelers. Klapt plat in. Offerte bij UNITE AV.',
+     rel=['xdj1000mk2', 'djm750mk2', 'booth', 'tube']),
+ 'statafel': dict(slug='statafel-inklapbaar-zwart', brand='Statafel', model='Statafel inklapbaar', h1='Statafel inklapbaar zwart', kind='Statafel', cat='overig',
+     foto='UAV-O-002 Statafel.jpg', foto_noot='Afbeelding fabrikant', pdf='Productblad - Statafel inklapbaar zwart.pdf',
+     seo_desc='Statafels huren in Kampen en omgeving: inklapbare zwarte statafel, draagkracht tot 75 kg. Handig voor borrels, verjaardagen en feesten. 4 stuks. Offerte bij UNITE AV.',
+     rel=['everse8', 'par', 'tube', 'kabelbrug']),
+ 'adapter': dict(slug='truss-adapter-statief', brand='Truss-adapter', model='Truss-adapter voor statief', h1='Truss-adapter voor statief', kind='Truss-adapter', cat='rigging',
+     foto='UAV-R-004 Truss-adapter.jpg', foto_noot='Afbeelding fabrikant', pdf='Productblad - Truss-adapter voor statief.pdf',
+     seo_desc='Truss-adapter huren in Kampen en omgeving: verstelbare adapter om een truss op een wind-up statief te leggen. Samen een lichtbrug zonder plafondpunten. Offerte bij UNITE AV.',
+     rel=['windup', 'truss', 'rigging', 'par']),
 }
 # Wel in het overzicht, geen eigen pagina
 EXTRA = []
@@ -145,7 +165,7 @@ FOOT = '''<footer>
         <img src="/logo-wit.svg" alt="UNITE AV, licht, geluid, techniek" width="210" height="46">
         <p>Licht, geluid en DJ voor bruiloften, feesten en bedrijfsevents. Drive-in shows, verhuur van licht en geluid en een technicus voor theater en producties. Vanuit Kampen, door heel Nederland.</p>
       </div>
-      <div><h4>Verhuur</h4><ul><li><a href="/verhuur/#licht">Licht</a></li><li><a href="/verhuur/#geluid">Geluid</a></li><li><a href="/verhuur/#dj">DJ</a></li><li><a href="/verhuur/#rigging">Rigging</a></li><li><a href="/verhuur/#kabels">Kabels &amp; stroom</a></li></ul></div>
+      <div><h4>Verhuur</h4><ul><li><a href="/verhuur/#licht">Licht</a></li><li><a href="/verhuur/#geluid">Geluid</a></li><li><a href="/verhuur/#dj">DJ</a></li><li><a href="/verhuur/#rigging">Rigging</a></li><li><a href="/verhuur/#kabels">Kabels &amp; stroom</a></li><li><a href="/verhuur/#overig">Overig</a></li></ul></div>
       <div><h4>Diensten</h4><ul><li><a href="/drive-in-show/">Drive-in show en DJ</a></li><li><a href="/bruiloft-dj/">DJ voor je bruiloft</a></li><li><a href="/bedrijfsevent/">Techniek voor events</a></li><li><a href="/technicus-inhuren/">Technicus inhuren</a></li><li><a href="/licht-en-geluid-huren-kampen/">Licht en geluid in Kampen</a></li><li><a href="/blog/">Tips en blog</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+31624418139">06 2441 8139</a></li><li><a href="mailto:info@uniteav.nl">info@uniteav.nl</a></li><li>Kampen, Overijssel</li><li>KvK 75213974</li></ul></div>
     </div>
