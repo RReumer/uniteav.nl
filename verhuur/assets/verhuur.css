@@ -473,3 +473,12 @@ footer { margin-top: clamp(56px, 7vw, 96px); background: #111418; color: rgba(25
 .bcard .pill .ic { width: 16px; height: 16px; }
 .bcard:hover .pill i { background: var(--cyan); color: #000; transform: translateX(2px); }
 @media (max-width: 980px) { .bhero { grid-template-columns: 1fr; } .bhero figure { min-height: 220px; aspect-ratio: 16 / 9; } }
+
+/* Projecten */
+.feats.f3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .feats.f3 { grid-template-columns: 1fr; } }
+.p-head h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; margin: 14px 0 10px; letter-spacing: -.02em; }
+.p-head .desc { color: var(--grey); font-size: 17px; max-width: 60ch; }
+.p-review { margin: 0; background: var(--white); border-left: 4px solid var(--cyan); border-radius: 18px; padding: 26px 30px; box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 10px 30px -18px rgba(16,24,40,.2); }
+.p-review p { font-size: 19px; line-height: 1.5; margin: 0 0 10px; }
+.p-review cite { font-style: normal; color: var(--grey); font-size: 14px; }
