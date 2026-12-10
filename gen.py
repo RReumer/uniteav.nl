@@ -14,7 +14,7 @@ BASE = 'https://uniteav.nl'
 CATS = [('licht','Licht'), ('geluid','Geluid'), ('dj','DJ'), ('rigging','Rigging'), ('kabels','Kabels & stroom'), ('overig','Overig')]
 CATL = dict(CATS)
 P = {
- 'par': dict(slug='accu-par-rgbwa-uv', brand='Homeilight HM-12', model='Accu Par 12×18W RGBWA+UV', h1='Accu Par RGBWA+UV', kind='Accu LED-par', cat='licht',
+ 'par': dict(inzet=[('hanze-gevel.jpg', 'Gevel van Hanze1898 in Kampen aangelicht', '/projecten/hanze1898-kampen/'), ('hanze-tent.jpg', 'Tent in kerstkleuren bij Hanze1898', '/projecten/hanze1898-kampen/'), ('hanze-spot.jpg', 'Accu Par tussen de beplanting', '/projecten/hanze1898-kampen/')], slug='accu-par-rgbwa-uv', brand='Homeilight HM-12', model='Accu Par 12×18W RGBWA+UV', h1='Accu Par RGBWA+UV', kind='Accu LED-par', cat='licht',
      foto='UAV-L-001 Accu Par.jpg', pdf='Productblad - Accu Par 12x18W RGBWA+UV.pdf',
      seo_desc='Accu LED-par huren in Kampen en omgeving. Draadloos, IP65 en RGBWA+UV: ideaal voor uplighting, podium en gevel. 16 stuks beschikbaar. Vraag een offerte aan bij UNITE AV.',
      rel=['tube', 'dmx', 'kabels', 'rigging']),
@@ -166,7 +166,7 @@ FOOT = '''<footer>
         <p>Licht, geluid en DJ voor bruiloften, feesten en bedrijfsevents. Drive-in shows, verhuur van licht en geluid en een technicus voor theater en producties. Vanuit Kampen, door heel Nederland.</p>
       </div>
       <div><h4>Verhuur</h4><ul><li><a href="/verhuur/#licht">Licht</a></li><li><a href="/verhuur/#geluid">Geluid</a></li><li><a href="/verhuur/#dj">DJ</a></li><li><a href="/verhuur/#rigging">Rigging</a></li><li><a href="/verhuur/#kabels">Kabels &amp; stroom</a></li><li><a href="/verhuur/#overig">Overig</a></li></ul></div>
-      <div><h4>Diensten</h4><ul><li><a href="/drive-in-show/">Drive-in show en DJ</a></li><li><a href="/bruiloft-dj/">DJ voor je bruiloft</a></li><li><a href="/bedrijfsevent/">Techniek voor events</a></li><li><a href="/technicus-inhuren/">Technicus inhuren</a></li><li><a href="/licht-en-geluid-huren-kampen/">Licht en geluid in Kampen</a></li><li><a href="/blog/">Tips en blog</a></li></ul></div>
+      <div><h4>Diensten</h4><ul><li><a href="/drive-in-show/">Drive-in show en DJ</a></li><li><a href="/bruiloft-dj/">DJ voor je bruiloft</a></li><li><a href="/bedrijfsevent/">Techniek voor events</a></li><li><a href="/technicus-inhuren/">Technicus inhuren</a></li><li><a href="/licht-en-geluid-huren-kampen/">Licht en geluid in Kampen</a></li><li><a href="/projecten/">Projecten</a></li><li><a href="/blog/">Tips en blog</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+31624418139">06 2441 8139</a></li><li><a href="mailto:info@uniteav.nl">info@uniteav.nl</a></li><li>Kampen, Overijssel</li><li>KvK 75213974</li></ul></div>
     </div>
     <div class="foot-bottom"><span>&copy; <span id="year">2026</span> UNITE AV</span><span>Specificaties onder voorbehoud</span></div>
@@ -197,7 +197,7 @@ NAV = '''<a class="skip" href="#inhoud">Naar de inhoud</a>
     <ul id="menuList">
       <li><a href="/#diensten">Diensten</a></li>
       <li><a href="/verhuur/"{cur}>Verhuur</a></li>
-      <li><a href="/#klussen">Klussen</a></li>
+      <li><a href="/projecten/">Projecten</a></li>
       <li><a href="/#werkgebied">Werkgebied</a></li>
       <li><a href="/#over">Over</a></li>
       <li><a href="#offerte" class="btn">Offerte aanvragen</a></li>
@@ -359,6 +359,9 @@ def product_page(key):
         for r in rel:
             q = P[r]; make_images(q['slug'], q['foto'])
             cards.append(f'''<a class="card" href="/verhuur/{q['slug']}/"><div class="v"><img src="/verhuur/img/{q['slug']}-600.jpg" width="600" height="600" alt="{attr(q['h1'])}" loading="lazy"></div><div class="b"><small>{html.escape(q['kind'])}</small><strong>{html.escape(q['h1'])}</strong></div></a>''')
+        if p.get('inzet'):
+            gi = ''.join(f'<a href="{l}"><figure><img src="/fotos/{f}" alt="{html.escape(c)}" loading="lazy"><figcaption>{html.escape(c)}</figcaption></figure></a>' for f, c, l in p['inzet'])
+            out.append(f'<section class="sec" id="inzet"><h2>In gebruik</h2><div class="gal">{gi}</div></section>')
         out.append(f'<section class="sec" id="combineer"><h2>Maak de set compleet</h2><div class="rel">{"".join(cards)}</div></section>')
 
     if aantal:

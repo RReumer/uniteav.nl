@@ -6,6 +6,7 @@ Deze branch (`bouw`) bevat de bouwscripts voor het blog van uniteav.nl. De websi
 - `blog/*.json`: één bestand per artikel. `status` is `concept`, `goedgekeurd` of `live`. Alleen `live` komt op de site.
 - `blog.py`: bouwt /blog/, de artikelen en de sitemap. Doelmap via env `UAV_SITE` (een checkout van `main`).
 - `publiceer.py <main-checkout>`: zet `goedgekeurd` → `live` met de datum van vandaag en bouwt opnieuw.
+- `projecten.py`: bouwt /projecten/ en de projectpagina's (eigen klussen). Draai na blog.py, voegt zijn URL's toe aan de sitemap.
 - `gen.py`, `dienst.py`: bouwen de verhuur- en dienstpagina's (niet nodig voor de blog; `blog.py` gebruikt alleen de functies uit `gen.py`).
 
 ## Voorbereiden (elke run)
@@ -47,6 +48,9 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 - Microfoons: UNITE AV heeft alleen bedrade microfoons. Schrijf nooit "draadloze microfoon".
 - Link naar producten met `[label](/verhuur/<slug>/)` en naar diensten (`/drive-in-show/`, `/bruiloft-dj/`, `/bedrijfsevent/`, `/technicus-inhuren/`, `/licht-en-geluid-huren-kampen/`). Alleen producten uit de lijst hieronder.
 - 2 of 3 FAQ-vragen die mensen echt googelen.
+
+## Interne links
+Verwijs waar het past naar een projectpagina, bijv. [Hanze1898 in Kampen](/projecten/hanze1898-kampen/) bij licht buiten of in een tent.
 
 ## Onderwerpen (in deze volgorde)
 1. Drive-in show of DJ: wat is het verschil en wat past bij jouw feest?
