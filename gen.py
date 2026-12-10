@@ -272,10 +272,11 @@ def product_page(key):
     cat = p['cat']; catl = CATL[cat]
 
     ld = [{
-        '@context': 'https://schema.org', '@type': 'Product', 'name': p['h1'], 'sku': d['artikelnummer'],
-        'brand': {'@type': 'Brand', 'name': p['brand'].split(' · ')[0]}, 'model': p['model'], 'category': plain(d['categorie']),
-        'image': [BASE + imgrel], 'description': plain(d['beschrijving']), 'url': url,
-        'isRelatedTo': [{'@type': 'Product', 'name': P[r]['h1'], 'url': f"{BASE}/verhuur/{P[r]['slug']}/"} for r in p['rel'] if r in P]
+        '@context': 'https://schema.org', '@type': 'Service', 'name': p['h1'] + ' huren', 'serviceType': 'Verhuur ' + p['kind'].lower(),
+        'category': plain(d['categorie']), 'image': [BASE + imgrel], 'description': plain(d['beschrijving']), 'url': url,
+        'provider': {'@id': BASE + '/#bedrijf'},
+        'areaServed': [{'@type': 'City', 'name': n} for n in ('Kampen', 'IJsselmuiden', 'Zwolle')],
+        'isRelatedTo': [{'@type': 'Service', 'name': P[r]['h1'] + ' huren', 'url': f"{BASE}/verhuur/{P[r]['slug']}/"} for r in p['rel'] if r in P]
     }, {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/'},
@@ -283,7 +284,6 @@ def product_page(key):
             {'@type': 'ListItem', 'position': 3, 'name': catl, 'item': f"{BASE}/verhuur/#{cat}"},
             {'@type': 'ListItem', 'position': 4, 'name': p['h1'], 'item': url}]
     }]
-    if p['brand'] in ('Draadloze LED-tube', 'Draadloos DMX512'): ld[0].pop('brand')
 
     out = [head(title, desc, url, f"{p['h1']} huren | UNITE AV", BASE + imgrel, preload=imgrel, ld=ld)]
     out.append('<body>\n' + NAV.replace('{cur}', ''))
