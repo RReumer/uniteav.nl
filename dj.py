@@ -99,7 +99,7 @@ def nl_kaart():
             f'{bogen}{flits}{doelen}'
             f'<circle class="nl-puls" cx="{kx}" cy="{ky}" r="7"/><circle class="nl-pin" cx="{kx}" cy="{ky}" r="7"/>'
             f'<text class="nl-txt" x="{kx-16}" y="{ky+5}" text-anchor="end">Kampen</text>'
-            '</svg><figcaption><span>Thuisbasis Kampen</span><span>Te boeken door heel Nederland</span></figcaption></figure>')
+            '</svg></figure>')
 
 def maat(f):
     from PIL import Image
@@ -356,7 +356,7 @@ CSS = '''
 .dj-gespeeld.dj-voor { margin-top: 0; }
 .act .sec > .desc + .feats { margin-top: 18px; }
 .dj-regio { grid-template-columns: 1fr 1.1fr; }
-.dj-kaart { margin: 0; background: var(--act-bg); border-radius: 24px; padding: 26px 26px 20px; position: relative; overflow: hidden; }
+.dj-kaart { margin: 0; background: var(--act-bg); border-radius: 24px; padding: 26px; position: relative; overflow: hidden; }
 .dj-kaart svg { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; }
 .nl-stipje { fill: rgba(255,255,255,.16); }
 .nl-land { fill: url(#nl-stip); }
