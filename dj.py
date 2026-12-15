@@ -210,6 +210,9 @@ d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
 
 CSS = '''
 /* ---------- DJ-acts ---------- */
+/* menu met DJ boeken: niet laten afbreken op middelgrote schermen */
+.nav ul a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) { .nav ul { gap: 18px; } .nav ul a { font-size: 15px; } }
 .dj-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .dj-facts > div { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
 .dj-facts .ic { grid-row: span 2; color: var(--cyan-deep); width: 28px; height: 28px; }
