@@ -18,7 +18,7 @@ ACTS = [
   hero='dj/2sides-sail.jpg', hero_alt='2 SIDES draaien in de verlichte muziektent tijdens Sail Kampen',
   sinds='2022', stijl='Van moombahton tot uptempo', vorm='Duo, back-to-back',
   thema='2-sides', logo='<img src="/fotos/dj/2sides-logo.png" alt="2 SIDES" width="200" height="72">',
-  gespeeld=['Heaven Presents, Kampen', 'Sail, Kampen', 'Kamper Uit, Kampen', 'De Leuke Hanzestad, Kampen', 'Majesteit, Kampen', 'Tentfeest oud en nieuw, IJsselmuiden', 'Tentfeest, Kamperveen', 'Havenplein, Dronten', 'Cultin IIN, Dronten', 'Confetti, Apeldoorn', 'Café de Zwetser, Steenwijk', 'Bootfeest op het water', 'Bruiloft, Wageningen'],
+  gespeeld=['Heaven Presents, Kampen', 'Sail, Kampen', 'Kamper Uit, Kampen', 'De Leuke Hanzestad, Kampen', 'Majesteit, Kampen', 'Hanze 1898, Kampen', 'Abdij 1472, Kampen', 'Fatih, Kampen', 'Barbaars, Kampen', 'Tentfeest oud en nieuw, IJsselmuiden', 'Tentfeest, Kamperveen', 'Havenplein, Dronten', 'Cultin IIN, Dronten', 'De Rede van Dronten', 'Café de Zwetser, Steenwijk', 'Confetti, Apeldoorn', 'Swing, Gouda', 'Coyote, Breda', 'Bootfeest op het water', 'Bruiloft, Wageningen'],
   plaatsen=['Kampen', 'IJsselmuiden', 'Kamperveen', 'Dronten', 'Steenwijk', 'Apeldoorn', 'Wageningen'],
   galerij=[('dj/2sides-hero.jpg', '2 SIDES op het podium voor een volle zaal bij Heaven Presents in Kampen', 'Heaven Presents, Kampen', 'w2 h2'),
            ('dj/2sides-podium.jpg', '2 SIDES achter de Pioneer-spelers onder een rij moving heads op het Havenplein in Dronten', 'Havenplein, Dronten', 'h2'),
@@ -178,10 +178,10 @@ def act_page(a):
     if a['gespeeld']:
         soorten = [('Bruiloften', 'Van de openingsdans tot de laatste plaat'), ('Privéfeesten', 'Thuis, in de tuin of in een zaal'),
                    ('Clubavonden', 'Een volle dansvloer tot sluitingstijd'), ('Verjaardagen', 'Van een klein feest tot een groot jubileum'),
-                   ('Tentfeesten', 'Dorpsfeest, buurtfeest of oud en nieuw'), ('Schoolfeesten', 'Gala, eindfeest of schoolfeest')]
-        kaartjes = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(x)}</span></li>' for t, x in soorten)
+                   ('Afterparty\'s', 'Na het diner, de show of de uitreiking'), ('Tentfeesten', 'Dorpsfeest, buurtfeest of oud en nieuw'), ('Schoolfeesten', 'Gala, eindfeest of schoolfeest')]
+        kaartjes = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(x)}</span></li>' for t, x in soorten) + f'<li class="dj-soort-cta"><a href="#offerte"><strong>Jouw feest?</strong><span>Boek {esc(a["naam"])} →</span></a></li>'
         out.append('<section class="sec"><h2>Gedraaid bij onder andere</h2><p class="desc">Van clubs en festivals tot feesten op het water: hier stonden we de afgelopen jaren achter de draaitafels.</p><ul class="dj-gespeeld">' + ''.join(f'<li>{esc(g)}</li>' for g in a['gespeeld']) + '</ul>'
-                   f'<div class="dj-soorten"><p class="dj-label">En daarnaast</p><h3>Talloze bruiloften, privéfeesten, clubavonden en verjaardagen</h3><p>Elk feest is anders, en dat hoor je terug in onze set. We lezen de zaal, spelen in op het publiek en zorgen dat de dansvloer vol blijft.</p><ul>{kaartjes}</ul></div></section>')
+                   f'<div class="dj-soorten"><p class="dj-label">En daarnaast</p><h3>Talloze bruiloften, privéfeesten, clubavonden, verjaardagen en afterparty\'s</h3><p>Elk feest is anders, en dat hoor je terug in onze set. We lezen de zaal, spelen in op het publiek en zorgen dat de dansvloer vol blijft.</p><ul>{kaartjes}</ul></div></section>')
     if a.get('plaatsen'):
         pl = a['plaatsen']; lijst = ', '.join(pl[:-1]) + ' en ' + pl[-1]
         out.append(f'''<section class="sec dj-regio"><div><h2>DJ-duo uit Kampen, te boeken door heel Nederland</h2>
@@ -345,7 +345,11 @@ CSS = '''
 .dj-soorten .dj-label { margin: 0 0 8px; color: var(--act); }
 .dj-soorten h3 { font: 900 clamp(22px, 2.6vw, 30px)/1.15 "Arial Black", Arial, sans-serif; color: #fff; max-width: 760px; margin: 0; }
 .dj-soorten > p:not(.dj-label) { color: #C9CDD1; font-size: 17px; line-height: 1.6; max-width: 720px; margin: 12px 0 0; }
-.dj-soorten ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.dj-soorten ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.dj-soorten li.dj-soort-cta { padding: 0; background: var(--act); border-color: var(--act); }
+.dj-soort-cta a { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; height: 100%; color: var(--act-on); text-decoration: none; }
+.dj-soorten li.dj-soort-cta span { color: var(--act-on); opacity: .9; font-weight: bold; }
+.dj-soorten li.dj-soort-cta:hover { background: var(--act-deep); }
 .dj-soorten li { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-left: 4px solid var(--act); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; transition: background .3s, transform .3s; }
 .dj-soorten li:hover { background: rgba(255,255,255,.09); transform: translateY(-2px); }
 .dj-soorten li strong { font-size: 17px; }
