@@ -187,8 +187,9 @@ def act_page(a):
 {nl_kaart()}</section>''')
     if a.get('duo_foto'):
         namen = ' en '.join(n for n, _, _ in a['leden'])
-        tekst = ''.join(f'<div class="dj-duo-lid"><strong>{esc(n)}</strong><span>{esc(t)}</span></div>' for n, t, _ in a['leden'])
-        out.append(f'<section class="sec"><h2>Wie zijn {esc(a["naam"])}?</h2><div class="dj-duo"><figure><img src="/fotos/{a["duo_foto"]}"{srcset(a["duo_foto"])} sizes="(max-width: 900px) 100vw, 700px" alt="{esc(namen)} van {esc(a["naam"])}" loading="lazy"></figure><div class="dj-duo-txt">{tekst}</div></div></section>')
+        tekst = ''.join(f'<div class="dj-duo-lid l{i}" tabindex="0"><strong>{esc(n)}</strong><span>{esc(t)}</span></div>' for i, (n, t, _) in enumerate(a['leden'], 1))
+        lagen = ''.join(f'<span class="dj-spot s{i}" aria-hidden="true"></span><span class="dj-hot h{i}" aria-hidden="true"></span><span class="dj-naam n{i}" aria-hidden="true">{esc(n)}</span>' for i, (n, _, _) in enumerate(a['leden'], 1))
+        out.append(f'<section class="sec"><h2>Wie zijn {esc(a["naam"])}?</h2><div class="dj-duo"><figure><img src="/fotos/{a["duo_foto"]}"{srcset(a["duo_foto"])} sizes="(max-width: 900px) 100vw, 700px" alt="{esc(namen)} van {esc(a["naam"])}" loading="lazy">{lagen}</figure><div class="dj-duo-txt">{tekst}</div></div></section>')
     else:
         leden = ''.join(f'<figure class="dj-lid"><img src="/fotos/{f}" alt="{esc(n)} van {esc(a["naam"])}" loading="lazy"><figcaption><strong>{esc(n)}</strong><span>{esc(t)}</span></figcaption></figure>' for n, t, f in a['leden'])
         out.append(f'<section class="sec"><h2>Wie zijn {esc(a["naam"])}?</h2><div class="dj-leden">{leden}</div></section>')
@@ -370,7 +371,21 @@ CSS = '''
 .dj-plaatsen li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--act); }
 @media (prefers-reduced-motion: reduce) { .act-bg { animation: none; } }
 .dj-duo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: stretch; }
-.dj-duo figure { margin: 0; border-radius: 18px; overflow: hidden; background: #111; }
+.dj-duo figure { margin: 0; border-radius: 18px; overflow: hidden; background: #111; position: relative; }
+.dj-spot, .dj-naam { position: absolute; pointer-events: none; opacity: 0; transition: opacity .5s ease, transform .5s ease; }
+.dj-spot { inset: 0; }
+.dj-spot.s1 { background: radial-gradient(ellipse 24% 62% at 33% 52%, rgba(249,65,68,0) 40%, rgba(249,65,68,.13) 72%, rgba(249,65,68,0) 100%), linear-gradient(90deg, rgba(10,10,12,0) 46%, rgba(10,10,12,.45) 64%); }
+.dj-spot.s2 { background: radial-gradient(ellipse 24% 62% at 72% 52%, rgba(249,65,68,0) 40%, rgba(249,65,68,.13) 72%, rgba(249,65,68,0) 100%), linear-gradient(270deg, rgba(10,10,12,0) 46%, rgba(10,10,12,.45) 64%); }
+.dj-hot { position: absolute; top: 0; bottom: 0; width: 48%; cursor: default; }
+.dj-hot.h1 { left: 4%; } .dj-hot.h2 { right: 4%; }
+.dj-naam { bottom: 16px; transform: translateY(8px); background: var(--act); color: var(--act-on); font: 900 15px/1 "Arial Black", Arial, sans-serif; padding: 8px 14px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.dj-naam.n1 { left: 24%; } .dj-naam.n2 { left: 62%; }
+.dj-duo-lid { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; cursor: default; outline: none; }
+.dj-duo:has(.l1:hover, .l1:focus, .h1:hover) .s1, .dj-duo:has(.l1:hover, .l1:focus, .h1:hover) .n1,
+.dj-duo:has(.l2:hover, .l2:focus, .h2:hover) .s2, .dj-duo:has(.l2:hover, .l2:focus, .h2:hover) .n2 { opacity: 1; transform: none; }
+.dj-duo:has(.h1:hover) .l1, .dj-duo-lid.l1:hover, .dj-duo-lid.l1:focus,
+.dj-duo:has(.h2:hover) .l2, .dj-duo-lid.l2:hover, .dj-duo-lid.l2:focus { transform: translateY(-3px); border-color: var(--act); box-shadow: 0 0 0 1px var(--act), 0 14px 34px rgba(249,65,68,.22); }
+@media (prefers-reduced-motion: reduce) { .dj-spot, .dj-naam, .dj-duo-lid { transition: none; } }
 .dj-duo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dj-duo-txt { display: grid; gap: 16px; }
 .dj-duo-lid { background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--act); border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
