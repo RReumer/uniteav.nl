@@ -88,20 +88,18 @@ NL_UIT = [(507.1, 200.6), (184.4, 568.3)]
 
 def nl_kaart():
     kx, ky = NL_K
-    bogen = ''.join(f'<path class="nl-boog" d="M{kx} {ky} Q{cx} {cy} {ex} {ey}"/><circle class="nl-doel" cx="{ex}" cy="{ey}" r="4"/>' for cx, cy, ex, ey in NL_BOGEN)
-    (ox1, oy1), (ox2, oy2) = NL_UIT
-    uit = (f'<path class="nl-uit" d="M{kx} {ky} Q{(kx+ox1)/2} {ky-70} {ox1} {oy1}" marker-end="url(#nl-pijl)"/>'
-           f'<path class="nl-uit" d="M{kx} {ky} Q{kx+60} {(ky+oy2)/2} {ox2} {oy2}" marker-end="url(#nl-pijl)"/>'
-           f'<text class="nl-txt nl-grens" x="{ox1-2}" y="{oy1+30}" text-anchor="end">en over de grens</text>')
-    return (f'<figure class="dj-kaart"><svg viewBox="-20 -20 540 590" role="img" aria-label="Kaart van Nederland: thuisbasis Kampen, optredens door heel Nederland en over de grens">'
-            '<defs><pattern id="nl-stip" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" class="nl-stipje"/></pattern>'
-            '<marker id="nl-pijl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="nl-pijlkop"/></marker></defs>'
+    bogen = ''.join(f'<path class="nl-boog" d="M{kx} {ky} Q{cx} {cy} {ex} {ey}"/>' for cx, cy, ex, ey in NL_BOGEN)
+    flits = ''.join(f'<path class="nl-flits d{i}" pathLength="100" d="M{kx} {ky} Q{cx} {cy} {ex} {ey}"/>' for i, (cx, cy, ex, ey) in enumerate(NL_BOGEN))
+    doelen = ''.join(f'<circle class="nl-doel" cx="{ex}" cy="{ey}" r="3"/>' for cx, cy, ex, ey in NL_BOGEN)
+    return (f'<figure class="dj-kaart"><svg viewBox="-6 4 432 500" role="img" aria-label="Kaart van Nederland met thuisbasis Kampen en optredens door het hele land">'
+            '<defs><pattern id="nl-stip" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" class="nl-stipje"/></pattern>'
+            '<radialGradient id="nl-gloed"><stop offset="0" class="nl-g0"/><stop offset="1" class="nl-g1"/></radialGradient></defs>'
             f'<path class="nl-land" d="{NL_D}"/><path class="nl-rand" d="{NL_D}"/>'
-            f'<circle class="nl-ring" cx="{kx}" cy="{ky}" r="90"/><circle class="nl-ring" cx="{kx}" cy="{ky}" r="180"/><circle class="nl-ring" cx="{kx}" cy="{ky}" r="270"/>'
-            f'{bogen}{uit}'
-            f'<circle class="nl-puls" cx="{kx}" cy="{ky}" r="12"/><circle class="nl-pin" cx="{kx}" cy="{ky}" r="11"/><circle class="nl-pin-in" cx="{kx}" cy="{ky}" r="4"/>'
-            f'<text class="nl-txt nl-thuis" x="{kx-20}" y="{ky-12}" text-anchor="end">Kampen</text><text class="nl-txt nl-sub" x="{kx-20}" y="{ky+6}" text-anchor="end">onze thuisbasis</text>'
-            '</svg><figcaption><span class="l-pin">Thuisbasis Kampen</span><span class="l-boog">Optredens door heel Nederland</span><span class="l-uit">En over de grens</span></figcaption></figure>')
+            f'<circle cx="{kx}" cy="{ky}" r="120" fill="url(#nl-gloed)"/>'
+            f'{bogen}{flits}{doelen}'
+            f'<circle class="nl-puls" cx="{kx}" cy="{ky}" r="7"/><circle class="nl-pin" cx="{kx}" cy="{ky}" r="7"/>'
+            f'<text class="nl-txt" x="{kx-16}" y="{ky+5}" text-anchor="end">Kampen</text>'
+            '</svg><figcaption><span>Thuisbasis Kampen</span><span>Te boeken door heel Nederland</span></figcaption></figure>')
 
 def maat(f):
     from PIL import Image
@@ -358,32 +356,26 @@ CSS = '''
 .dj-gespeeld.dj-voor { margin-top: 0; }
 .act .sec > .desc + .feats { margin-top: 18px; }
 .dj-regio { grid-template-columns: 1fr 1.1fr; }
-.dj-kaart { margin: 0; background: radial-gradient(120% 90% at 60% 35%, #1f2124 0%, var(--act-bg) 70%); border-radius: 24px; padding: 22px 22px 18px; position: relative; overflow: hidden; }
-.dj-kaart svg { width: 100%; height: auto; display: block; }
-.nl-stipje { fill: rgba(255,255,255,.22); }
+.dj-kaart { margin: 0; background: var(--act-bg); border-radius: 24px; padding: 26px 26px 20px; position: relative; overflow: hidden; }
+.dj-kaart svg { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; }
+.nl-stipje { fill: rgba(255,255,255,.16); }
 .nl-land { fill: url(#nl-stip); }
-.nl-rand { fill: rgba(255,255,255,.04); stroke: rgba(255,255,255,.35); stroke-width: 1.2; stroke-linejoin: round; }
-.nl-ring { fill: none; stroke: rgba(255,255,255,.10); stroke-width: 1; stroke-dasharray: 2 6; }
-.nl-boog { fill: none; stroke: var(--act); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 3 7; opacity: .85; animation: nlFlow 1.4s linear infinite; }
-.nl-doel { fill: #fff; stroke: var(--act); stroke-width: 2; }
-.nl-uit { fill: none; stroke: #fff; stroke-width: 2.4; stroke-dasharray: 8 7; opacity: .9; animation: nlFlow 1.2s linear infinite; }
-.nl-pijlkop { fill: #fff; }
-.nl-pin { fill: var(--act); stroke: #fff; stroke-width: 3; }
-.nl-pin-in { fill: #fff; }
-.nl-puls { fill: var(--act); opacity: .6; transform-box: fill-box; transform-origin: center; animation: nlPuls 2.4s ease-out infinite; }
-.nl-txt { fill: #fff; font-family: Arial, sans-serif; }
-.nl-thuis { font: 900 22px "Arial Black", Arial, sans-serif; }
-.nl-sub { font-size: 14px; fill: #C9CDD1; }
-.nl-grens { font-size: 15px; font-weight: bold; }
-@keyframes nlFlow { to { stroke-dashoffset: -20; } }
-@keyframes nlPuls { from { transform: scale(.6); opacity: .7; } to { transform: scale(3.4); opacity: 0; } }
-.dj-kaart figcaption { display: flex; flex-wrap: wrap; gap: 8px 18px; color: #C9CDD1; font-size: 14px; margin-top: 6px; }
-.dj-kaart figcaption span { display: inline-flex; align-items: center; gap: 8px; }
-.dj-kaart figcaption span::before { content: ""; display: inline-block; }
-.dj-kaart .l-pin::before { width: 12px; height: 12px; border-radius: 50%; background: var(--act); box-shadow: 0 0 0 2px #fff; }
-.dj-kaart .l-boog::before { width: 22px; border-top: 2px dashed var(--act); }
-.dj-kaart .l-uit::before { width: 22px; border-top: 2px dashed #fff; }
-@media (prefers-reduced-motion: reduce) { .nl-boog, .nl-uit, .nl-puls { animation: none; } .nl-puls { display: none; } }
+.nl-rand { fill: rgba(255,255,255,.025); stroke: rgba(255,255,255,.22); stroke-width: 1; stroke-linejoin: round; }
+.nl-g0 { stop-color: var(--act); stop-opacity: .28; } .nl-g1 { stop-color: var(--act); stop-opacity: 0; }
+.nl-boog { fill: none; stroke: var(--act); stroke-opacity: .28; stroke-width: 1.1; stroke-linecap: round; }
+.nl-flits { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 6 100; stroke-dashoffset: 6; opacity: .9; animation: nlFlits 4.8s ease-in-out infinite; }
+.nl-flits.d1 { animation-delay: .45s; } .nl-flits.d2 { animation-delay: .9s; } .nl-flits.d3 { animation-delay: 1.35s; } .nl-flits.d4 { animation-delay: 1.8s; }
+.nl-flits.d5 { animation-delay: 2.25s; } .nl-flits.d6 { animation-delay: 2.7s; } .nl-flits.d7 { animation-delay: 3.15s; } .nl-flits.d8 { animation-delay: 3.6s; } .nl-flits.d9 { animation-delay: 4.05s; }
+@keyframes nlFlits { 0% { stroke-dashoffset: 6; opacity: 0; } 8% { opacity: .9; } 55% { stroke-dashoffset: -100; opacity: .9; } 60%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+.nl-doel { fill: var(--act); }
+.nl-pin { fill: var(--act); stroke: #fff; stroke-width: 2.5; }
+.nl-puls { fill: none; stroke: var(--act); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: nlPuls 2.8s ease-out infinite; }
+@keyframes nlPuls { from { transform: scale(1); opacity: .8; } to { transform: scale(3.6); opacity: 0; } }
+.nl-txt { fill: #fff; font: bold 15px Arial, sans-serif; letter-spacing: .02em; }
+.dj-kaart figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: #AEB6BD; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,.08); padding-top: 14px; margin-top: 8px; }
+.dj-kaart figcaption span:first-child { color: #fff; display: inline-flex; align-items: center; gap: 8px; }
+.dj-kaart figcaption span:first-child::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--act); }
+@media (prefers-reduced-motion: reduce) { .nl-flits, .nl-puls { animation: none; display: none; } }
 .dj-plaatsen { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .dj-plaatsen li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; }
 .dj-plaatsen li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--act); }
