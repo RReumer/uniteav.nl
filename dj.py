@@ -171,10 +171,10 @@ def act_page(a):
 </section>''')
     feiten = [('Samen sinds', a['sinds']), ('Muziek', a['stijl']), ('Opzet', a['vorm'])]
     stappen = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(x)}</span></li>' for t, x in a['opbouw'])
-    out.append(f'<section class="sec"><h2>{esc(a["opbouw_titel"])}</h2><ol class="flow act-flow">{stappen}</ol></section>')
     if a.get('boeken'):
         kaarten = ''.join(f'<article class="dj-boek b{i}"><p class="dj-label">{esc(l)}</p><h3>{esc(h)}</h3><p>{esc(t)}</p><ul>' + ''.join(f'<li>{esc(c)}</li>' for c in chips) + '</ul></article>' for i, (l, h, t, chips) in enumerate(a['boeken'], 1))
         out.append(f'<section class="sec"><h2>Een set of de hele avond</h2><p class="desc">Boek ons voor een strakke set of laat ons de hele avond draaien. Je kiest zelf.</p><div class="dj-boeken">{kaarten}</div></section>')
+    out.append(f'<section class="sec"><h2>{esc(a["opbouw_titel"])}</h2><ol class="flow act-flow">{stappen}</ol></section>')
     if a['galerij']:
         n_meer = sum(1 for g in a['galerij'] if 'meer' in g[3])
         tegels = ''.join(f'<figure class="dj-tegel"><img src="/fotos/{f[:-4]}-900.jpg" alt="{esc(alt)}" width="{maat(f)[0]}" height="{maat(f)[1]}" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure>' for f, alt, cap, c in a['galerij'])
