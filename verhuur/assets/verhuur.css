@@ -550,6 +550,19 @@ footer { margin-top: clamp(56px, 7vw, 96px); background: #111418; color: rgba(25
 @keyframes djKen { from { transform: scale(1); } to { transform: scale(1.08); } }
 .dj-regio { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center; }
 .dj-regio p { color: var(--grey); font-size: 17px; line-height: 1.6; margin-top: 12px; }
+.act .sec > .desc + .dj-gespeeld { margin-top: 18px; }
+.dj-soorten { margin-top: 36px; background: var(--act-bg); color: #fff; border-radius: 24px; padding: 36px; position: relative; overflow: hidden; }
+.dj-soorten::before { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(249,65,68,.35), rgba(249,65,68,0) 70%); pointer-events: none; }
+.dj-soorten .dj-label { margin: 0 0 8px; color: var(--act); }
+.dj-soorten h3 { font: 900 clamp(22px, 2.6vw, 30px)/1.15 "Arial Black", Arial, sans-serif; color: #fff; max-width: 760px; margin: 0; }
+.dj-soorten > p:not(.dj-label) { color: #C9CDD1; font-size: 17px; line-height: 1.6; max-width: 720px; margin: 12px 0 0; }
+.dj-soorten ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.dj-soorten li { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-left: 4px solid var(--act); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; transition: background .3s, transform .3s; }
+.dj-soorten li:hover { background: rgba(255,255,255,.09); transform: translateY(-2px); }
+.dj-soorten li strong { font-size: 17px; }
+.dj-soorten li span { color: #AEB6BD; font-size: 14px; }
+@media (max-width: 900px) { .dj-soorten { padding: 26px 20px; } .dj-soorten ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .dj-soorten ul { grid-template-columns: 1fr; } }
 .dj-label { margin: 28px 0 12px; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: .08em; color: var(--grey); }
 .dj-gespeeld.dj-voor { margin-top: 0; }
 .act .sec > .desc + .feats { margin-top: 18px; }
