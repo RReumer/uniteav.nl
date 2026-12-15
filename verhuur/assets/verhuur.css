@@ -554,6 +554,18 @@ footer { margin-top: clamp(56px, 7vw, 96px); background: #111418; color: rgba(25
 .act .sec > .desc + .dj-gespeeld { margin-top: 18px; }
 .dj-soorten { margin-top: 36px; background: var(--act-bg); color: #fff; border-radius: 24px; padding: 36px; position: relative; overflow: hidden; }
 .dj-soorten::before { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(249,65,68,.35), rgba(249,65,68,0) 70%); pointer-events: none; }
+.dj-boeken { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+.dj-boek { border-radius: 22px; padding: 30px; background: var(--white); border: 1px solid var(--line); }
+.dj-boek.b2 { background: var(--act-bg); color: #fff; border-color: var(--act-bg); }
+.dj-boek .dj-label { margin: 0 0 8px; color: var(--act); }
+.dj-boek h3 { font: 900 24px/1.2 "Arial Black", Arial, sans-serif; margin: 0 0 10px; }
+.dj-boek.b2 h3 { color: #fff; }
+.dj-boek > p:not(.dj-label) { color: var(--grey); font-size: 16px; line-height: 1.6; margin: 0; }
+.dj-boek.b2 > p:not(.dj-label) { color: #C9CDD1; }
+.dj-boek ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dj-boek li { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: bold; }
+.dj-boek.b2 li { border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.05); }
+@media (max-width: 900px) { .dj-boeken { grid-template-columns: 1fr; } .dj-boek { padding: 24px 20px; } }
 .dj-soorten .dj-label { margin: 0 0 8px; color: var(--act); }
 .dj-soorten h3 { font: 900 clamp(22px, 2.6vw, 30px)/1.15 "Arial Black", Arial, sans-serif; color: #fff; max-width: 760px; margin: 0; }
 .dj-soorten > p:not(.dj-label) { color: #C9CDD1; font-size: 17px; line-height: 1.6; max-width: 720px; margin: 12px 0 0; }
