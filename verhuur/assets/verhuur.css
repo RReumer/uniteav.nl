@@ -533,12 +533,12 @@ footer { margin-top: clamp(56px, 7vw, 96px); background: #111418; color: rgba(25
 .act-hero .btn.ghost { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.35); }
 .act-logo img { height: 72px; width: auto; display: block; }
 .dj-collage { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; grid-auto-flow: dense; gap: 12px; }
-.dj-tegel { position: relative; overflow: hidden; border-radius: 16px; border: 0; padding: 0; background: #111; cursor: zoom-in; display: block; text-decoration: none; }
+.dj-tegel { position: relative; overflow: hidden; border-radius: 16px; border: 0; padding: 0; background: #111; margin: 0; display: block; text-decoration: none; }
 .dj-tegel.w2 { grid-column: span 2; } .dj-tegel.h2 { grid-row: span 2; }
 .dj-tegel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-.dj-tegel:hover img, .dj-tegel:focus-visible img { transform: scale(1.05); }
-.dj-tegel span { position: absolute; left: 12px; bottom: 12px; background: rgba(10,10,12,.75); color: #fff; font-size: 13px; padding: 5px 12px 5px 22px; border-radius: 999px; }
-.dj-tegel span::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--act); }
+.dj-tegel:hover img { transform: scale(1.04); }
+.dj-tegel figcaption { position: absolute; left: 12px; bottom: 12px; background: rgba(10,10,12,.75); color: #fff; font-size: 13px; padding: 5px 12px 5px 22px; border-radius: 999px; }
+.dj-tegel figcaption::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--act); }
 .dj-tegel:focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
 .dj-cta { background: var(--act-bg); color: #fff; cursor: pointer; padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-left: 6px solid var(--act); }
 .dj-cta strong { font: 900 28px/1.1 "Arial Black", Arial, sans-serif; }
@@ -551,7 +551,7 @@ footer { margin-top: clamp(56px, 7vw, 96px); background: #111418; color: rgba(25
 .dj-meer { text-align: center; margin-top: 22px; }
 .dj-tegel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,12,.55), rgba(10,10,12,0) 45%); opacity: .7; transition: opacity .3s; pointer-events: none; }
 .dj-tegel:hover::after { opacity: 1; }
-.dj-tegel span { z-index: 1; }
+.dj-tegel figcaption { z-index: 1; }
 .act-bg { animation: djKen 24s ease-in-out infinite alternate; transform-origin: 60% 50%; }
 @keyframes djKen { from { transform: scale(1); } to { transform: scale(1.08); } }
 .dj-ticker { margin: 56px 0 8px; overflow: hidden; background: var(--act-bg); border-radius: 18px; padding: 18px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
