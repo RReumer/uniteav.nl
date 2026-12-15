@@ -178,7 +178,12 @@ def act_page(a):
         tegels = ''.join(f'<figure class="dj-tegel"><img src="/fotos/{f[:-4]}-900.jpg" alt="{esc(alt)}" width="{maat(f)[0]}" height="{maat(f)[1]}" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure>' for f, alt, cap, c in a['galerij'])
         out.append(f'<section class="sec"><h2>Op het podium</h2><p class="desc">Van clubs en cafés tot tentfeesten, festivals en feesten op het water. </p><div class="dj-collage" id="collage">{tegels}</div></section>')
     if a['gespeeld']:
-        out.append('<section class="sec"><h2>Gedraaid bij onder andere</h2><ul class="dj-gespeeld">' + ''.join(f'<li>{esc(g)}</li>' for g in a['gespeeld']) + '</ul></section>')
+        soorten = [('Bruiloften', 'Van de openingsdans tot de laatste plaat'), ('Privéfeesten', 'Thuis, in de tuin of in een zaal'),
+                   ('Clubavonden', 'Een volle dansvloer tot sluitingstijd'), ('Verjaardagen', 'Van een klein feest tot een groot jubileum'),
+                   ('Tentfeesten', 'Dorpsfeest, buurtfeest of oud en nieuw'), ('Schoolfeesten', 'Gala, eindfeest of schoolfeest')]
+        kaartjes = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(x)}</span></li>' for t, x in soorten)
+        out.append('<section class="sec"><h2>Gedraaid bij onder andere</h2><p class="desc">Van clubs en festivals tot feesten op het water: hier stonden we de afgelopen jaren achter de draaitafels.</p><ul class="dj-gespeeld">' + ''.join(f'<li>{esc(g)}</li>' for g in a['gespeeld']) + '</ul>'
+                   f'<div class="dj-soorten"><p class="dj-label">En daarnaast</p><h3>Talloze bruiloften, privéfeesten, clubavonden en verjaardagen</h3><p>Elk feest is anders, en dat hoor je terug in onze set. We lezen de zaal, spelen in op het publiek en zorgen dat de dansvloer vol blijft.</p><ul>{kaartjes}</ul></div></section>')
     if a.get('plaatsen'):
         pl = a['plaatsen']; lijst = ', '.join(pl[:-1]) + ' en ' + pl[-1]
         out.append(f'''<section class="sec dj-regio"><div><h2>DJ-duo uit Kampen, te boeken door heel Nederland</h2>
@@ -336,6 +341,19 @@ CSS = '''
 @keyframes djKen { from { transform: scale(1); } to { transform: scale(1.08); } }
 .dj-regio { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center; }
 .dj-regio p { color: var(--grey); font-size: 17px; line-height: 1.6; margin-top: 12px; }
+.act .sec > .desc + .dj-gespeeld { margin-top: 18px; }
+.dj-soorten { margin-top: 36px; background: var(--act-bg); color: #fff; border-radius: 24px; padding: 36px; position: relative; overflow: hidden; }
+.dj-soorten::before { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(249,65,68,.35), rgba(249,65,68,0) 70%); pointer-events: none; }
+.dj-soorten .dj-label { margin: 0 0 8px; color: var(--act); }
+.dj-soorten h3 { font: 900 clamp(22px, 2.6vw, 30px)/1.15 "Arial Black", Arial, sans-serif; color: #fff; max-width: 760px; margin: 0; }
+.dj-soorten > p:not(.dj-label) { color: #C9CDD1; font-size: 17px; line-height: 1.6; max-width: 720px; margin: 12px 0 0; }
+.dj-soorten ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.dj-soorten li { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-left: 4px solid var(--act); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; transition: background .3s, transform .3s; }
+.dj-soorten li:hover { background: rgba(255,255,255,.09); transform: translateY(-2px); }
+.dj-soorten li strong { font-size: 17px; }
+.dj-soorten li span { color: #AEB6BD; font-size: 14px; }
+@media (max-width: 900px) { .dj-soorten { padding: 26px 20px; } .dj-soorten ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .dj-soorten ul { grid-template-columns: 1fr; } }
 .dj-label { margin: 28px 0 12px; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: .08em; color: var(--grey); }
 .dj-gespeeld.dj-voor { margin-top: 0; }
 .act .sec > .desc + .feats { margin-top: 18px; }
