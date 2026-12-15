@@ -11,15 +11,15 @@ def esc(s): return html.escape(s, quote=True)
 
 ACTS = [
  dict(slug='2-sides', naam='2 SIDES', kort='2 SIDES',
-  title='2 SIDES boeken: DJ-duo uit Kampen voor feest, club en festival | UNITE AV',
-  desc='Boek 2 SIDES, het DJ-duo van Remco en Jarnick uit Kampen. Van moombahton tot uptempo, op feesten in Kampen, Zwolle, Dronten en omgeving. Ook met licht en geluid.',
-  live=True, duo_foto='dj/2sides-duo.jpg', kicker='DJ-duo · Kampen', h1='2 SIDES: DJ-duo voor club, feest en festival',
+  title='2 SIDES boeken: DJ-duo voor feest, club en festival in heel Nederland | UNITE AV',
+  desc='Boek 2 SIDES, het DJ-duo van Remco en Jarnick uit Kampen. Van moombahton tot uptempo, op feesten door heel Nederland en daarbuiten. Ook met licht en geluid.',
+  live=True, duo_foto='dj/2sides-duo.jpg', kicker='DJ-duo uit Kampen', h1='2 SIDES: DJ-duo voor club, feest en festival',
   lead='2 SIDES zijn Remco en Jarnick. Twee DJ\'s die elkaar als vrienden vonden en sinds 2022 samen draaien. We beginnen rustig en bouwen de avond stap voor stap op, van moombahton en latin house naar dance en uptempo.',
   hero='dj/2sides-sail.jpg', hero_alt='2 SIDES draaien in de verlichte muziektent tijdens Sail Kampen',
   sinds='2022', stijl='Van moombahton tot uptempo', vorm='Duo, back-to-back',
   thema='2-sides', logo='<img src="/fotos/dj/2sides-logo.png" alt="2 SIDES" width="200" height="72">',
   gespeeld=['Heaven Presents, Kampen', 'Sail, Kampen', 'Kamper Uit, Kampen', 'De Leuke Hanzestad, Kampen', 'Majesteit, Kampen', 'Tentfeest oud en nieuw, IJsselmuiden', 'Tentfeest, Kamperveen', 'Havenplein, Dronten', 'Cultin IIN, Dronten', 'Confetti, Apeldoorn', 'Café de Zwetser, Steenwijk', 'Bootfeest op het water', 'Bruiloft, Wageningen'],
-  plaatsen=['Kampen', 'IJsselmuiden', 'Kamperveen', 'Zwolle', 'Dronten', 'Steenwijk', 'Apeldoorn', 'Wageningen'],
+  plaatsen=['Kampen', 'IJsselmuiden', 'Kamperveen', 'Dronten', 'Steenwijk', 'Apeldoorn', 'Wageningen'],
   galerij=[('dj/2sides-hero.jpg', '2 SIDES op het podium voor een volle zaal bij Heaven Presents in Kampen', 'Heaven Presents, Kampen', 'w2 h2'),
            ('dj/2sides-podium.jpg', '2 SIDES achter de Pioneer-spelers onder een rij moving heads op het Havenplein in Dronten', 'Havenplein, Dronten', 'h2'),
            ('dj/2sides-boot-zon.jpg', 'Remco en Jarnick bij de draaitafels op een zeilschip bij zonsondergang', 'Bootfeest op het water', 'h2'),
@@ -81,11 +81,23 @@ ACTS = [
        ('Hoe lang draaien jullie?', 'Dat spreken we per boeking af, van een set van een uur tot een hele avond.')]),
 ]
 
+def maat(f):
+    from PIL import Image
+    try:
+        with Image.open(SITE / 'fotos' / (f[:-4] + '-900.jpg')) as im: return im.size
+    except Exception: return (900, 600)
+
 def srcset(f):
     if f.startswith('dj/'):
         b = f[:-4]
         return f' srcset="/fotos/{b}-900.jpg 900w, /fotos/{f} 1800w"'
     return ''
+
+BRAND = {
+ 'SoundCloud': '<svg class="dj-merk sc" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.747.747 0 0 1 .452-.724s.75-.513 2.333-.513a5.364 5.364 0 0 1 2.763.755 5.433 5.433 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373ZM10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0ZM9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0Zm-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0Zm-1.647.77a26.108 26.108 0 0 1-.008 7.147.272.272 0 0 1-.542 0 27.955 27.955 0 0 1 0-7.147.275.275 0 0 1 .55 0Zm-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0Zm-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0Z"/></svg>',
+ 'Instagram': '<svg class="dj-merk ig" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>',
+ 'Website': '<svg class="dj-merk www" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5S9.4 5.3 12 2.5z"/></svg>',
+}
 
 LINKIC = {'SoundCloud': 'golf', 'Instagram': 'kleur', 'Website': 'arrow'}
 
@@ -113,7 +125,7 @@ def act_page(a):
            'member': [{'@type': 'Person', 'name': n} for n, _, _ in a['leden']],
            'sameAs': [u for _, _, u in a['links']]},
           {'@context': 'https://schema.org', '@type': 'Service', 'name': f"DJ-duo {a['naam']} boeken", 'serviceType': 'DJ', 'url': url, 'provider': BIZ,
-           'areaServed': [{'@type': 'City', 'name': x} for x in (a.get('plaatsen') or ['Kampen', 'Zwolle'])]},
+           'areaServed': [{'@type': 'Country', 'name': 'Nederland'}] + [{'@type': 'City', 'name': x} for x in (a.get('plaatsen') or ['Kampen'])]},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'DJ boeken', 'item': BASE + '/dj/'},
@@ -141,17 +153,16 @@ def act_page(a):
     out.append(f'<section class="sec"><h2>{esc(a["opbouw_titel"])}</h2><ol class="flow act-flow">{stappen}</ol></section>')
     if a['galerij']:
         n_meer = sum(1 for g in a['galerij'] if 'meer' in g[3])
-        tegels = ''.join(f'<figure class="dj-tegel {c.replace("meer", "").strip()}"><img src="/fotos/{f[:-4]}-900.jpg" alt="{esc(alt)}" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure>' for f, alt, cap, c in a['galerij'])
+        tegels = ''.join(f'<figure class="dj-tegel"><img src="/fotos/{f[:-4]}-900.jpg" alt="{esc(alt)}" width="{maat(f)[0]}" height="{maat(f)[1]}" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure>' for f, alt, cap, c in a['galerij'])
         out.append(f'<section class="sec"><h2>Op het podium</h2><p class="desc">Van clubs en cafés tot tentfeesten, festivals en feesten op het water. </p><div class="dj-collage" id="collage">{tegels}</div></section>')
     if a['gespeeld']:
-        items = ''.join(f'<li>{esc(g)}</li>' for g in a['gespeeld'])
-        out.append(f'<section class="dj-ticker" aria-label="Gedraaid bij onder andere"><div class="dj-ticker-in"><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div></section>')
+        out.append('<section class="sec"><h2>Gedraaid bij onder andere</h2><ul class="dj-gespeeld">' + ''.join(f'<li>{esc(g)}</li>' for g in a['gespeeld']) + '</ul></section>')
     if a.get('plaatsen'):
         pl = a['plaatsen']; lijst = ', '.join(pl[:-1]) + ' en ' + pl[-1]
-        out.append(f'''<section class="sec dj-regio"><div><h2>DJ-duo voor feesten in Kampen, Zwolle en omgeving</h2>
-<p>{esc(a['naam'])} komt uit Kampen en draait door heel Overijssel, Flevoland en Gelderland. Van clubavonden en cafés tot tentfeesten, schoolfeesten, bruiloften en feesten op het water. We stonden onder andere in {esc(lijst)}.</p>
-<p>Zoek je een DJ in de buurt van Kampen of Zwolle? Dan zijn we er snel, ook met eigen licht en geluid van UNITE AV.</p></div>
-<ul class="dj-plaatsen">{''.join(f'<li>{esc(x)}</li>' for x in pl)}</ul></section>''')
+        out.append(f'''<section class="sec dj-regio"><div><h2>DJ-duo uit Kampen, te boeken door heel Nederland</h2>
+<p>{esc(a['naam'])} komt uit Kampen, maar draait door heel Nederland en ook over de grens. Van clubavonden en cafés tot tentfeesten, schoolfeesten, bruiloften en feesten op het water. We stonden onder andere in {esc(lijst)}.</p>
+<p>Waar je feest ook is: we komen naar je toe, desgewenst met eigen licht en geluid van UNITE AV.</p></div>
+<ul class="dj-plaatsen">{''.join(f'<li>{esc(x)}</li>' for x in pl)}<li>Heel Nederland</li><li>Buitenland</li></ul></section>''')
     if a.get('duo_foto'):
         namen = ' en '.join(n for n, _, _ in a['leden'])
         tekst = ''.join(f'<div class="dj-duo-lid"><strong>{esc(n)}</strong><span>{esc(t)}</span></div>' for n, t, _ in a['leden'])
@@ -159,14 +170,14 @@ def act_page(a):
     else:
         leden = ''.join(f'<figure class="dj-lid"><img src="/fotos/{f}" alt="{esc(n)} van {esc(a["naam"])}" loading="lazy"><figcaption><strong>{esc(n)}</strong><span>{esc(t)}</span></figcaption></figure>' for n, t, f in a['leden'])
         out.append(f'<section class="sec"><h2>Wie zijn {esc(a["naam"])}?</h2><div class="dj-leden">{leden}</div></section>')
-    links = ''.join(f'<a class="dj-link" href="{esc(u)}" target="_blank" rel="noopener noreferrer">{ic(LINKIC[n])}<span><strong>{esc(n)}</strong><small>{esc(s)}</small></span>{ic("arrow")}</a>' for n, s, u in a['links'])
+    links = ''.join(f'<a class="dj-link" href="{esc(u)}" target="_blank" rel="noopener noreferrer">{BRAND[n]}<span><strong>{esc(n)}</strong><small>{esc(s)}</small></span>{ic("arrow")}</a>' for n, s, u in a['links'])
     out.append(f'<section class="sec"><h2>Luister en volg</h2><div class="dj-links">{links}</div></section>')
-    ideal = ''.join(f'<span>{esc(x)}</span>' for x in a['ideal'])
+    ideal = ''.join(f'<li>{esc(x)}</li>' for x in a['ideal'])
     feats = ''.join(f'<div class="feat">{ic(i)}<h3>{esc(t)}</h3><p>{esc(x)}</p></div>' for i, t, x in [
         ('booth', 'DJ-booth', 'Pioneer-apparatuur in een strakke booth, passend bij de zaal.'),
         ('speaker', 'Geluid', 'Speakers en subwoofers afgestemd op de ruimte en het aantal gasten.'),
         ('led', 'Licht', 'Moving heads, pixel tubes en accu pars voor een volle dansvloer.')])
-    out.append(f'<section class="sec"><h2>Compleet met licht en geluid</h2><p class="desc">{esc(a["naam"])} kan los geboekt worden, of compleet met licht en geluid van UNITE AV. Dan regelen wij alles, van opbouw tot de laatste plaat.</p><div class="feats f3">{feats}</div><div class="ideal d-ideal">{ideal}</div></section>')
+    out.append(f'<section class="sec"><h2>Compleet met licht en geluid</h2><p class="desc">{esc(a["naam"])} kan los geboekt worden, of compleet met licht en geluid van UNITE AV. Dan regelen wij alles, van opbouw tot de laatste plaat.</p><div class="feats f3">{feats}</div><ul class="dj-gespeeld dj-voor">{ideal}</ul></section>')
     anders = [x for x in ACTS if x is not a and x['live']]
     ook = ''.join(f'<a href="/dj/{x["slug"]}/">{esc(x["naam"])}</a> of ' for x in anders)
     out.append(f'<section class="sec dj-ook"><p>Zoek je iets anders? Bekijk ook {ook}onze <a href="/drive-in-show/">drive-in show</a>, of <a href="/dj/">alle DJ\'s</a>.</p></section>')
@@ -175,7 +186,7 @@ def act_page(a):
     out.append(offer(a['naam'], 'DJ-boeking', f'{a["naam"]} boeken', 'Laat weten wanneer en waar je feest is. Je krijgt snel een voorstel, los of met licht en geluid.'))
     tail(out)
     dest = SITE / 'dj' / a['slug']; dest.mkdir(parents=True, exist_ok=True)
-    (dest / 'index.html').write_text('\n'.join(out), encoding='utf-8')
+    (dest / 'index.html').write_text('\n'.join(out).replace('/verhuur/assets/verhuur.css"', f'/verhuur/assets/verhuur.css?v={CSSV}"'), encoding='utf-8')
     return url
 
 def overview():
@@ -208,26 +219,24 @@ def overview():
     kop = ''.join(f'<th>{esc(x["naam"])}</th>' for x in kol)
     out.append(f'<section class="sec"><h2>Welke past bij jouw feest?</h2><div class="dj-tab"><table><thead><tr><th></th>{kop}<th>Drive-in show</th></tr></thead><tbody>{tab}</tbody></table></div></section>')
     faq = [('Wat kost een DJ boeken?', 'Dat hangt af van de duur, de locatie en of je licht en geluid erbij wilt. Je krijgt altijd vooraf een duidelijke offerte.'),
-           ('In welke regio draaien jullie?', 'Vanuit Kampen draaien we vooral in Overijssel, Flevoland en Gelderland, van Zwolle tot Dronten. Verder weg kan ook.'),
+           ('In welke regio draaien jullie?', 'We komen uit Kampen en draaien door heel Nederland, en ook over de grens.'),
            ('Kan ik ook alleen de DJ boeken, zonder licht en geluid?', 'Ja. Staat er op de locatie al goede apparatuur, dan komen we alleen draaien.')]
     out.append('<section class="sec"><h2>Veelgestelde vragen</h2><div class="d-faq">' + ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(t)}</p></details>' for q, t in faq) + '</div></section>')
     out.append(offer('DJ boeken', 'DJ-boeking', 'Vraag beschikbaarheid aan', 'Laat weten wanneer en waar je feest is, en welke DJ je zoekt. Je hoort snel van ons.'))
     tail(out)
     dest = SITE / 'dj'; dest.mkdir(parents=True, exist_ok=True)
-    (dest / 'index.html').write_text('\n'.join(out), encoding='utf-8')
+    (dest / 'index.html').write_text('\n'.join(out).replace('/verhuur/assets/verhuur.css"', f'/verhuur/assets/verhuur.css?v={CSSV}"'), encoding='utf-8')
     return url
 
 DJ_JS = '''(function(){
 var c=document.getElementById('collage'),m=document.querySelector('.dj-meer button');
 if(m&&c){m.addEventListener('click',function(){var o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'Toon minder foto\\'s':m.dataset.t;if(!o)c.scrollIntoView({block:'start'});});m.dataset.t=m.textContent;}
-var d=document.querySelector('.dj-lb');if(!d||!d.showModal)return;
-var i=d.querySelector('img'),p=d.querySelector('figcaption'),t=[].slice.call(document.querySelectorAll('.dj-tegel[data-full]')),k=0;
+var d=document.querySelector('var i=d.querySelector('img'),p=d.querySelector('figcaption'),t=[].slice.call(document.querySelectorAll('.dj-tegel[data-full]')),k=0;
 function toon(n){k=(n+t.length)%t.length;var b=t[k];i.src=b.dataset.full;i.alt=b.querySelector('img').alt;p.textContent=b.dataset.cap+'  ·  '+(k+1)+' / '+t.length;}
 t.forEach(function(b,n){b.addEventListener('click',function(){toon(n);d.showModal();});});
 d.querySelector('.prev').addEventListener('click',function(){toon(k-1);});
 d.querySelector('.next').addEventListener('click',function(){toon(k+1);});
-d.querySelector('.dj-lb-x').addEventListener('click',function(){d.close();});
-d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')toon(k-1);if(e.key==='ArrowRight')toon(k+1);});
+d.querySelector('d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')toon(k-1);if(e.key==='ArrowRight')toon(k+1);});
 var x0=null;d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
 d.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)toon(k+(dx<0?1:-1));x0=null;});
 d.addEventListener('click',function(e){if(e.target===d)d.close();});
@@ -235,6 +244,7 @@ d.addEventListener('click',function(e){if(e.target===d)d.close();});
 '''
 LB_JS = '<script src="/verhuur/assets/dj.js" defer></script>'
 
+import hashlib
 CSS = '''
 /* ---------- DJ-acts ---------- */
 /* menu met DJ boeken: niet laten afbreken op middelgrote schermen */
@@ -253,7 +263,8 @@ CSS = '''
 .dj-lid span { color: var(--grey); font-size: 16px; }
 .dj-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .dj-link { display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: var(--ink); color: #fff; border-radius: 16px; text-decoration: none; }
-.dj-link > .ic:first-child { color: var(--cyan); width: 28px; height: 28px; }
+.dj-link .dj-merk { width: 30px; height: 30px; flex: none; }
+.dj-merk.sc { color: #FF5500; } .dj-merk.ig { color: #E4405F; } .dj-merk.www { color: var(--act, var(--cyan)); }
 .dj-link span { flex: 1; display: flex; flex-direction: column; }
 .dj-link small { color: #AEB6BD; font-size: 14px; }
 .dj-link:hover { outline: 2px solid var(--cyan); }
@@ -285,50 +296,29 @@ CSS = '''
 .act-hero .chip.cat { background: var(--act); color: var(--act-on); }
 .act-hero .btn.ghost { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.35); }
 .act-logo img { height: 72px; width: auto; display: block; }
-.dj-collage { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; grid-auto-flow: dense; gap: 12px; }
-.dj-tegel { position: relative; overflow: hidden; border-radius: 16px; border: 0; padding: 0; background: #111; margin: 0; display: block; text-decoration: none; }
-.dj-tegel.w2 { grid-column: span 2; } .dj-tegel.h2 { grid-row: span 2; }
-.dj-tegel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-.dj-tegel:hover img { transform: scale(1.04); }
-.dj-tegel figcaption { position: absolute; left: 12px; bottom: 12px; background: rgba(10,10,12,.75); color: #fff; font-size: 13px; padding: 5px 12px 5px 22px; border-radius: 999px; }
-.dj-tegel figcaption::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--act); }
-.dj-tegel:focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
+.dj-collage { columns: 3 300px; column-gap: 14px; margin-top: 18px; }
+.dj-tegel { position: relative; overflow: hidden; border-radius: 16px; margin: 0 0 14px; background: #111; break-inside: avoid; display: block; }
+.dj-tegel img { width: 100%; height: auto; display: block; transition: transform .5s ease; }
+.dj-tegel:hover img { transform: scale(1.03); }
+.dj-tegel figcaption { position: absolute; left: 12px; bottom: 12px; z-index: 1; background: rgba(10,10,12,.78); color: #fff; font-size: 13px; padding: 5px 12px 5px 24px; border-radius: 999px; }
+.dj-tegel figcaption::before { content: ""; position: absolute; left: 10px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--act); }
 .dj-cta { background: var(--act-bg); color: #fff; cursor: pointer; padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-left: 6px solid var(--act); }
 .dj-cta strong { font: 900 28px/1.1 "Arial Black", Arial, sans-serif; }
 .dj-cta span::before { display: none; }
 .dj-cta span { position: static; background: none; border: 0; padding: 0; color: #C9CDD1; font-size: 16px; }
 .dj-cta i { font-style: normal; align-self: flex-start; margin-top: 6px; background: var(--act) !important; color: var(--act-on) !important; }
-.dj-collage .meer { display: none; }
-.dj-collage.open .meer { display: block; animation: djIn .5s ease both; }
 @keyframes djIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .dj-meer { text-align: center; margin-top: 22px; }
-.dj-tegel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,12,.55), rgba(10,10,12,0) 45%); opacity: .7; transition: opacity .3s; pointer-events: none; }
-.dj-tegel:hover::after { opacity: 1; }
-.dj-tegel figcaption { z-index: 1; }
 .act-bg { animation: djKen 24s ease-in-out infinite alternate; transform-origin: 60% 50%; }
 @keyframes djKen { from { transform: scale(1); } to { transform: scale(1.08); } }
-.dj-ticker { margin: 56px 0 8px; overflow: hidden; background: var(--act-bg); border-radius: 18px; padding: 18px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.dj-ticker-in { display: flex; width: max-content; animation: djTick 60s linear infinite; }
-.dj-ticker:hover .dj-ticker-in { animation-play-state: paused; }
-.dj-ticker ul { display: flex; list-style: none; margin: 0; padding: 0; }
-.dj-ticker li { color: #fff; font: 900 22px/1 "Arial Black", Arial, sans-serif; white-space: nowrap; padding: 0 28px; display: flex; align-items: center; gap: 28px; }
-.dj-ticker li::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--act); }
-@keyframes djTick { to { transform: translateX(-50%); } }
 .dj-regio { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center; }
 .dj-regio p { color: var(--grey); font-size: 17px; line-height: 1.6; margin-top: 12px; }
+.dj-voor { margin-top: 20px; }
+.act .sec > .desc + .feats { margin-top: 18px; }
 .dj-plaatsen { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .dj-plaatsen li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; }
 .dj-plaatsen li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--act); }
-@media (prefers-reduced-motion: reduce) { .act-bg, .dj-ticker-in, .dj-collage.open .meer { animation: none; } .dj-ticker-in { width: auto; } .dj-ticker-in ul[aria-hidden] { display: none; } .dj-ticker ul { flex-wrap: wrap; row-gap: 12px; } }
-.dj-lb { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
-.dj-lb figure { margin: 0; }
-.dj-lb figcaption { color: #fff; text-align: center; margin-top: 10px; font-size: 15px; }
-.dj-lb-n { position: fixed; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 34px; line-height: 1; cursor: pointer; }
-.dj-lb-n:hover { background: var(--act); }
-.dj-lb-n.prev { left: 16px; } .dj-lb-n.next { right: 16px; }
-.dj-lb::backdrop { background: rgba(5,5,7,.9); }
-.dj-lb img { max-width: 92vw; max-height: 84vh; display: block; border-radius: 12px; }
-.dj-lb-x { position: fixed; top: 16px; right: 20px; font-size: 36px; line-height: 1; color: #fff; background: none; border: 0; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .act-bg { animation: none; } }
 .dj-duo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: stretch; }
 .dj-duo figure { margin: 0; border-radius: 18px; overflow: hidden; background: #111; }
 .dj-duo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -336,17 +326,19 @@ CSS = '''
 .dj-duo-lid { background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--act); border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
 .dj-duo-lid strong { font: 900 22px/1.2 "Arial Black", Arial, sans-serif; }
 .dj-duo-lid span { color: var(--grey); font-size: 16px; }
-.dj-gespeeld span { display: inline-flex; align-items: center; gap: 8px; }
-.dj-gespeeld span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--act); }
+.dj-gespeeld { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.dj-gespeeld li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; display: inline-flex; align-items: center; gap: 8px; }
+.dj-gespeeld li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--act); }
 .act-logo { margin-bottom: 20px; }
 .wm-2s { display: inline-block; background: #E63228; color: #fff; font: 900 30px/1 "Arial Black", Arial, sans-serif; letter-spacing: .02em; padding: 10px 16px; outline: 6px solid #141515; box-shadow: 0 0 0 9px #fff; }
 .wm-pr { display: inline-block; color: #FFA200; font: 900 32px/1 "Arial Black", Arial, sans-serif; letter-spacing: .06em; border: 3px solid #FFA200; border-radius: 10px; padding: 8px 14px; }
 .act-flow { grid-template-columns: repeat(5, 1fr); }
 .act-flow li::before { background: var(--act) !important; color: var(--act-on) !important; }
-.act .dj-link > .ic:first-child { color: var(--act); }
-@media (max-width: 900px) { .act-hero { min-height: 560px; } .act-hero-txt { padding: 28px 22px; } .act-hero::before { background: linear-gradient(0deg, rgba(10,10,12,.95) 0%, rgba(10,10,12,.7) 60%, rgba(10,10,12,.3) 100%); } .dj-collage { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; } .act-flow { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .act-hero { min-height: 560px; } .act-hero-txt { padding: 28px 22px; } .act-hero::before { background: linear-gradient(0deg, rgba(10,10,12,.95) 0%, rgba(10,10,12,.7) 60%, rgba(10,10,12,.3) 100%); } .dj-collage { columns: 2 150px; column-gap: 10px; } .dj-tegel { margin-bottom: 10px; } .dj-tegel figcaption { font-size: 11px; left: 8px; bottom: 8px; } .act-flow { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) { .dj-regio, .dj-duo, .dj-facts, .dj-links, .dj-leden { grid-template-columns: 1fr; } .dj-lid { grid-template-columns: 120px 1fr; } }
 '''
+
+CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]
 
 if __name__ == '__main__':
     css = SITE / 'verhuur/assets/verhuur.css'
