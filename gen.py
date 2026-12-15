@@ -66,9 +66,9 @@ P = {
      foto='UAV-O-001 Kabelbrug.jpg', pdf='Productblad - Kabelbrug 2 kanalen.pdf',
      seo_desc='Kabelbrug huren in Kampen en omgeving: 2 kanalen met geel deksel, om kabels veilig over looproutes te leggen. 10 stuks beschikbaar. Vraag een offerte aan bij UNITE AV.',
      rel=['kabels', 'par', 'booth', 'bhype12']),
- 'rigging': dict(datum='2026-12-09', slug='rigging-hijsband-harpsluiting', brand='Showtec', model='Hijsband en harpsluiting', h1='Rigging: hijsband en harpsluiting', kind='Rigging', cat='rigging',
+ 'rigging': dict(datum='2026-12-09', slug='rigging-hijsband-harpsluiting', brand='Showtec', model='Hijsband en harpsluiting', h1='Rigging materiaal: hijsband en harpsluiting', kind='Rigging', cat='rigging',
      foto='UAV-R-002 en 003 Rigging.jpg', pdf='Productblad - Rigging.pdf', stock='4 hijsbanden en 4 harpsluitingen',
-     seo_desc='Rigging huren in Kampen en omgeving: zwarte hijsbanden 2 t en harpsluitingen 4,75 t om truss en licht veilig op te hangen. Vraag een offerte aan bij UNITE AV.',
+     seo_desc='Rigging materiaal en hijsmateriaal huren in Kampen en omgeving: zwarte hijsbanden 2 t en harpsluitingen 4,75 t om truss en licht veilig op te hangen. Offerte bij UNITE AV.',
      rel=['truss', 'windup', 'par', 'mhwash']),
  'kabels': dict(datum='2026-12-09', slug='kabels-powercon-true1', brand='powerCON TRUE1 · 2,5 mm²', model='Kabels powerCON TRUE1', h1='Kabels powerCON TRUE1', kind='Stroom- en combikabels', cat='kabels',
      foto='UAV-S Kabels powerCON.jpg', foto_noot='Afbeelding fabrikant', pdf='Productblad - Kabels powerCON TRUE1.pdf', stock='64 kabels op voorraad',
@@ -166,7 +166,7 @@ FOOT = '''<footer>
         <p>Licht, geluid en DJ voor bruiloften, feesten en bedrijfsevents. Drive-in shows, verhuur van licht en geluid en een technicus voor theater en producties. Vanuit Kampen, door heel Nederland.</p>
       </div>
       <div><h4>Verhuur</h4><ul><li><a href="/verhuur/#licht">Licht</a></li><li><a href="/verhuur/#geluid">Geluid</a></li><li><a href="/verhuur/#dj">DJ</a></li><li><a href="/verhuur/#rigging">Rigging</a></li><li><a href="/verhuur/#kabels">Kabels &amp; stroom</a></li><li><a href="/verhuur/#overig">Overig</a></li></ul></div>
-      <div><h4>Diensten</h4><ul><li><a href="/drive-in-show/">Drive-in show en DJ</a></li><li><a href="/bruiloft-dj/">DJ voor je bruiloft</a></li><li><a href="/bedrijfsevent/">Techniek voor events</a></li><li><a href="/technicus-inhuren/">Technicus inhuren</a></li><li><a href="/licht-en-geluid-huren-kampen/">Licht en geluid in Kampen</a></li><li><a href="/projecten/">Projecten</a></li><li><a href="/blog/">Tips en blog</a></li></ul></div>
+      <div><h4>Diensten</h4><ul><li><a href="/drive-in-show/">DJ en drive-in show</a></li><li><a href="/bruiloft-dj/">DJ voor je bruiloft</a></li><li><a href="/bedrijfsevent/">Techniek voor events</a></li><li><a href="/technicus-inhuren/">Technicus inhuren</a></li><li><a href="/licht-en-geluid-huren-kampen/">Licht en geluid in Kampen</a></li><li><a href="/projecten/">Projecten</a></li><li><a href="/blog/">Tips en blog</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+31624418139">06 2441 8139</a></li><li><a href="mailto:info@uniteav.nl">info@uniteav.nl</a></li><li>Kampen, Overijssel</li><li>KvK 75213974</li></ul></div>
     </div>
     <div class="foot-bottom"><span>&copy; <span id="year">2026</span> UNITE AV</span><span>Specificaties onder voorbehoud</span></div>

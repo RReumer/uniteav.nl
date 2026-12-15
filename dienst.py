@@ -12,10 +12,10 @@ PLAATSEN = ['Kampen', 'IJsselmuiden', 'Zwolle', 'Dronten', 'Lelystad', 'Emmeloor
 
 D = [
  dict(slug='drive-in-show', nav='Drive-in show',
-  title='Drive-in show met DJ huren – Kampen e.o. | UNITE AV',
-  desc='Drive-in show met DJ, licht en geluid in één pakket voor je bruiloft, verjaardag of feest. Wij bouwen op, verzorgen de avond en bouwen af. Vanuit Kampen door heel Nederland.',
-  kicker='Drive-in show en DJ', h1='Drive-in show met DJ voor je feest',
-  lead='DJ, licht en geluid in één pakket. Wij bouwen op, verzorgen de avond en bouwen weer af. Jij hoeft alleen te feesten.',
+  title='DJ in Kampen huren: drive-in show met licht en geluid | UNITE AV',
+  desc='DJ in Kampen nodig? Drive-in show met DJ, licht en geluid in één pakket voor je bruiloft, verjaardag of feest. Wij bouwen op, verzorgen de avond en bouwen af. ★ 5,0 op Google.',
+  kicker='Drive-in show en DJ', h1='DJ en drive-in show voor je feest in Kampen',
+  lead='Een DJ in Kampen of omgeving nodig? Je krijgt DJ, licht en geluid in één pakket. Wij bouwen op, verzorgen de avond en bouwen weer af. Jij hoeft alleen te feesten.',
   hero='g-bruiloft.jpg', hero_alt='Drive-in show met witte DJ-booth en lichtzuilen in een feestzaal',
   form='Drive-in show met DJ',
   feats=[('booth', 'Complete DJ-booth', 'Pioneer DJ-apparatuur in een strakke booth, passend bij de aankleding van je feest.'),
@@ -32,7 +32,7 @@ D = [
        ('Kan ik zelf muziekwensen doorgeven?', 'Ja. We stemmen vooraf met je af wat je wel en niet wilt horen, en tijdens de avond spelen we in op de dansvloer.'),
        ('Kan er ook een microfoon bij voor speeches?', 'Ja. Een microfoon voor speeches of een ceremonie kan altijd mee in de opstelling.')]),
  dict(slug='bruiloft-dj', nav='Bruiloft',
-  title='DJ, licht en geluid voor je bruiloft – Kampen e.o. | UNITE AV',
+  title='Bruiloft DJ in Kampen: DJ, licht en geluid | UNITE AV',
   desc='DJ, licht en geluid voor je bruiloft: van ceremonie en speeches tot het feest. Eén aanspreekpunt, heldere offerte vooraf. Vanuit Kampen door heel Nederland.',
   kicker='Bruiloft', h1='DJ, licht en geluid voor je bruiloft',
   lead='Van de speeches tot de laatste plaat. We denken mee over de opzet, bereiden alles zorgvuldig voor en zijn op tijd, zodat jullie je nergens zorgen over hoeven te maken.',
