@@ -11,6 +11,14 @@ ART_DIR = Path(__file__).resolve().parent / 'blog'   # één JSON per artikel
 MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december']
 
 def esc(s): return html.escape(s, quote=True)
+def wh(foto):
+    """width/height-attributen van een foto (tegen verspringen tijdens laden)."""
+    try:
+        from PIL import Image
+        with Image.open(SITE / 'fotos' / foto) as im: w, h = im.size
+        return f' width="{w}" height="{h}"'
+    except Exception:
+        return ''
 def nl_datum(d):
     y, m, dd = d.split('-'); return f'{int(dd)} {MAANDEN[int(m)-1]} {y}'
 
@@ -39,7 +47,7 @@ def body_html(blocks):
     return '\n'.join(h)
 
 def card(a):
-    return f'''<a class="bcard" href="/blog/{a['slug']}/"><div class="bimg"><img src="/fotos/{a['foto']}" alt="{esc(a['foto_alt'])}" loading="lazy"><span class="bcat">{esc(a['categorie'])}</span></div><div class="bbody"><small>{nl_datum(a['datum'])} · {a['leestijd']} min lezen</small><strong>{esc(a['h1'])}</strong><p>{esc(a['intro'])}</p><span class="pill">Lees verder <i>{ic('arrow')}</i></span></div></a>'''
+    return f'''<a class="bcard" href="/blog/{a['slug']}/"><div class="bimg"><img src="/fotos/{a['foto']}"{wh(a['foto'])} alt="{esc(a['foto_alt'])}" loading="lazy"><span class="bcat">{esc(a['categorie'])}</span></div><div class="bbody"><small>{nl_datum(a['datum'])} · {a['leestijd']} min lezen</small><strong>{esc(a['h1'])}</strong><p>{esc(a['intro'])}</p><span class="pill">Lees verder <i>{ic('arrow')}</i></span></div></a>'''
 
 def article(a, alle):
     url = f"{BASE}/blog/{a['slug']}/"
@@ -65,7 +73,7 @@ def article(a, alle):
   <p class="desc">{esc(a['intro'])}</p>
   <p class="meta">Door Remco · UNITE AV · <time datetime="{a['datum']}">{nl_datum(a['datum'])}</time> · {a['leestijd']} min lezen</p>
 </header>
-<figure class="post-photo"><img src="/fotos/{a['foto']}" alt="{esc(a['foto_alt'])}" fetchpriority="high"></figure>
+<figure class="post-photo"><img src="/fotos/{a['foto']}"{wh(a['foto'])} alt="{esc(a['foto_alt'])}" fetchpriority="high"></figure>
 <div class="prose">
 {body_html(a['body'])}
 </div>''')
@@ -99,7 +107,7 @@ def overview(alle):
     o.append('<body class="d-page">\n' + gen.NAV.replace('{cur}', ''))
     o.append('<main id="inhoud">\n<div class="wrap">')
     o.append('<nav class="crumbs" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li aria-current="page">Blog</li></ol></nav>')
-    o.append('<section class="bhero"><figure><img src="/fotos/case-2.jpg" alt="Gekleurd licht op een volle dansvloer" fetchpriority="high"></figure><div class="bhero-txt"><span class="chip cat">Blog</span><h1>Tips uit de praktijk</h1><p class="desc">Over licht, geluid en DJ voor je feest, bruiloft of bedrijfsevent. In gewone taal: wat heb je nodig, waar let je op en hoe voorkom je gedoe op de dag zelf.</p><div class="cta"><a class="btn" href="/#contact">Offerte aanvragen</a><a class="btn ghost" href="/verhuur/">Bekijk verhuur</a></div></div></section>')
+    o.append('<section class="bhero"><figure><img src="/fotos/case-2.jpg"' + wh('case-2.jpg') + ' alt="Gekleurd licht op een volle dansvloer" fetchpriority="high"></figure><div class="bhero-txt"><span class="chip cat">Blog</span><h1>Tips uit de praktijk</h1><p class="desc">Over licht, geluid en DJ voor je feest, bruiloft of bedrijfsevent. In gewone taal: wat heb je nodig, waar let je op en hoe voorkom je gedoe op de dag zelf.</p><div class="cta"><a class="btn" href="/#contact">Offerte aanvragen</a><a class="btn ghost" href="/verhuur/">Bekijk verhuur</a></div></div></section>')
     o.append('<div class="bgrid">' + ''.join(card(a) for a in alle) + '</div>')
     o.append('</div>\n</main>')
     o.append(gen.FOOT)

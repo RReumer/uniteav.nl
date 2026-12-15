@@ -6,61 +6,180 @@
  "categorie": "Feest",
  "kort": "Drive-in show of DJ",
  "title": "Drive-in show of DJ: wat is het verschil? | UNITE AV",
- "desc": "Drive-in show of alleen een DJ? Lees wat het verschil is, wat er bij elk hoort en welke keuze past bij jouw feest, zaal en aantal gasten. Tips van UNITE AV.",
+ "desc": "Drive-in show of alleen een DJ? Lees het verschil, wat erbij hoort en wat past bij jouw feest, zaal en aantal gasten. Tips van UNITE AV uit Kampen.",
  "h1": "Drive-in show of DJ: wat is het verschil en wat past bij jouw feest?",
  "intro": "Je hebt de zaal, de datum en de gastenlijst. Dan komt de vraag: boek je een DJ of een drive-in show? Het klinkt als hetzelfde, maar het verschil zit in wat je er allemaal bij krijgt. Hieronder lees je wat het verschil is en hoe je kiest.",
  "foto": "dienst-show.jpg",
  "foto_alt": "DJ-booth op een podium tussen twee verlichte lichtzuilen, klaar voor een feest",
  "body": [
-  {"t": "p", "x": "Het korte antwoord: een DJ draait de muziek. Een drive-in show is de DJ plus alles eromheen: geluid, licht, een DJ-booth, opbouwen en afbouwen. Welke van de twee je nodig hebt, hangt vooral af van wat er op de locatie al staat."},
-  {"t": "h2", "x": "Wat is een DJ?"},
-  {"t": "p", "x": "Een DJ zorgt voor de muziek en leest de dansvloer. Hij brengt meestal zijn eigen DJ-apparatuur mee, maar gebruikt het geluid en licht dat er al is. Dat werkt goed in een zaal of café met een vaste geluidsinstallatie en een lichtplan dat al hangt."},
-  {"t": "p", "x": "Let wel op: \"er is geluid\" betekent niet altijd dat het geluid geschikt is voor een dansfeest. Een installatie voor achtergrondmuziek bij een diner is iets anders dan een set die een volle dansvloer aankan. Vraag de locatie wat er precies staat."},
-  {"t": "h2", "x": "Wat is een drive-in show?"},
-  {"t": "p", "x": "Bij een drive-in show komt alles van één partij. Bij UNITE AV is dat:"},
-  {"t": "ul", "items": [
-   "Een DJ die de avond draait en inspeelt op de dansvloer.",
-   "Een complete [DJ-booth](/verhuur/liteconsole-xprs-v2-dj-booth/) met Pioneer DJ-apparatuur, passend bij de aankleding.",
-   "Speakers en subwoofers, afgestemd op de zaal en het aantal gasten. Ook een microfoon voor speeches.",
-   "Licht en sfeer: lichtzuilen, [accu pars](/verhuur/accu-par-rgbwa-uv/) en [moving heads](/verhuur/moving-head-wash-7x12w-rgbw/). Draadloos, dus snel opgebouwd en geen kabels door de zaal.",
-   "Opbouwen, de avond verzorgen en weer afbouwen."
-  ]},
-  {"t": "p", "x": "Je hebt één aanspreekpunt van aanvraag tot laatste plaat. Je hoeft niet zelf uit te zoeken of de DJ, de geluidsman en de locatie het met elkaar eens zijn over stroom, tijden en opstelling."},
-  {"t": "h2", "x": "Het verschil op een rij"},
-  {"t": "table", "kop": ["", "DJ", "Drive-in show"], "rijen": [
-   ["Muziek", "Ja", "Ja"],
-   ["Geluid", "Van de locatie", "Wordt meegebracht"],
-   ["Licht", "Van de locatie", "Wordt meegebracht"],
-   ["DJ-booth", "Vaak een eigen tafel", "Complete booth"],
-   ["Opbouw en afbouw", "Alleen DJ-set", "Alles"],
-   ["Geschikt voor", "Zalen met een goede vaste installatie", "Elke locatie, ook schuur of tent"]
-  ]},
-  {"t": "h2", "x": "Wat past bij jouw feest?"},
-  {"t": "h3", "x": "1. Kijk eerst naar de locatie"},
-  {"t": "p", "x": "Feest je in een zaal met een goede, vaste installatie voor dansfeesten? Dan kan een DJ genoeg zijn. Feest je in een schuur, tent, kantine of op een locatie zonder licht en geluid? Dan is een drive-in show de logische keuze. Er moet dan toch apparatuur komen, en het is handig als dat van dezelfde partij komt als de DJ."},
-  {"t": "h3", "x": "2. Tel je gasten"},
-  {"t": "p", "x": "Hoe meer gasten, hoe meer geluid je nodig hebt. Een kleine installatie die bij 50 mensen prima klinkt, komt bij 200 gasten tekort. Lees ook [hoeveel geluid je nodig hebt voor 50, 100 of 200 gasten](/blog/hoeveel-geluid-voor-50-100-200-gasten/)."},
-  {"t": "h3", "x": "3. Bedenk hoeveel sfeer je wilt"},
-  {"t": "p", "x": "Licht maakt een groot verschil. Een zaal met alleen tl-verlichting of een paar spots voelt niet als een feest. Gekleurd licht langs de wanden en op de dansvloer wel. Wil je dat, en heeft de locatie het niet? Dan zit je bij een drive-in show goed."},
-  {"t": "h3", "x": "4. Zijn er meer momenten dan alleen dansen?"},
-  {"t": "p", "x": "Op een bruiloft, jubileum of bedrijfsfeest zijn er vaak ook speeches, een ceremonie of een diner. Dan wil je een microfoon die het overal in de zaal goed doet en achtergrondmuziek op het juiste volume. Bij een drive-in show regel je dat in één keer mee. Voor een bruiloft lees je meer op [DJ, licht en geluid voor je bruiloft](/bruiloft-dj/)."},
-  {"t": "tip", "kop": "Tip", "x": "Vraag de locatie vóór je boekt drie dingen: welk geluid en licht er staat, of er een geluidsbegrenzer is, en hoe laat je mag opbouwen. Met die antwoorden weet je snel of een DJ genoeg is of dat je beter alles laat meebrengen."},
-  {"t": "h2", "x": "Liever zelf draaien?"},
-  {"t": "p", "x": "Er is nog een derde optie: je huurt alleen de apparatuur en draait zelf, of iemand uit je vriendenkring doet het. Dan huur je bijvoorbeeld een [DJ-booth](/verhuur/liteconsole-xprs-v2-dj-booth/), speakers zoals de [dB Technologies B-Hype 12](/verhuur/db-technologies-b-hype-12/) en wat licht. Kijk op [licht en geluid huren in Kampen](/licht-en-geluid-huren-kampen/) wat er allemaal kan. Je regelt dan zelf het ophalen, opbouwen en terugbrengen."},
-  {"t": "h2", "x": "Kort samengevat"},
-  {"t": "check", "items": [
-   "Goede vaste installatie op de locatie? Een DJ kan genoeg zijn.",
-   "Geen of beperkt licht en geluid, of een schuur of tent? Kies een drive-in show.",
-   "Meerdere momenten zoals speeches of een ceremonie? Een drive-in show regelt het in één keer.",
-   "Zelf draaien? Huur alleen de apparatuur."
-  ]},
-  {"t": "p", "x": "Twijfel je? Vertel waar en wanneer je feest is en hoeveel gasten er komen. Dan denken we mee en krijg je vooraf een duidelijke offerte. Meer over wat je krijgt lees je op [drive-in show met DJ](/drive-in-show/)."}
+  {
+   "t": "p",
+   "x": "Het korte antwoord: een DJ draait de muziek. Een drive-in show is de DJ plus alles eromheen: geluid, licht, een DJ-booth, opbouwen en afbouwen. Welke van de twee je nodig hebt, hangt vooral af van wat er op de locatie al staat."
+  },
+  {
+   "t": "h2",
+   "x": "Wat is een DJ?"
+  },
+  {
+   "t": "p",
+   "x": "Een DJ zorgt voor de muziek en leest de dansvloer. Hij brengt meestal zijn eigen DJ-apparatuur mee, maar gebruikt het geluid en licht dat er al is. Dat werkt goed in een zaal of café met een vaste geluidsinstallatie en een lichtplan dat al hangt."
+  },
+  {
+   "t": "p",
+   "x": "Let wel op: \"er is geluid\" betekent niet altijd dat het geluid geschikt is voor een dansfeest. Een installatie voor achtergrondmuziek bij een diner is iets anders dan een set die een volle dansvloer aankan. Vraag de locatie wat er precies staat."
+  },
+  {
+   "t": "h2",
+   "x": "Wat is een drive-in show?"
+  },
+  {
+   "t": "p",
+   "x": "Bij een drive-in show komt alles van één partij. Bij UNITE AV is dat:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Een DJ die de avond draait en inspeelt op de dansvloer.",
+    "Een complete [DJ-booth](/verhuur/liteconsole-xprs-v2-dj-booth/) met Pioneer DJ-apparatuur, passend bij de aankleding.",
+    "Speakers en subwoofers, afgestemd op de zaal en het aantal gasten. Ook een microfoon voor speeches.",
+    "Licht en sfeer: lichtzuilen, [accu pars](/verhuur/accu-par-rgbwa-uv/) en [moving heads](/verhuur/moving-head-wash-7x12w-rgbw/). Draadloos, dus snel opgebouwd en geen kabels door de zaal.",
+    "Opbouwen, de avond verzorgen en weer afbouwen."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Je hebt één aanspreekpunt van aanvraag tot laatste plaat. Je hoeft niet zelf uit te zoeken of de DJ, de geluidsman en de locatie het met elkaar eens zijn over stroom, tijden en opstelling."
+  },
+  {
+   "t": "h2",
+   "x": "Het verschil op een rij"
+  },
+  {
+   "t": "table",
+   "kop": [
+    "",
+    "DJ",
+    "Drive-in show"
+   ],
+   "rijen": [
+    [
+     "Muziek",
+     "Ja",
+     "Ja"
+    ],
+    [
+     "Geluid",
+     "Van de locatie",
+     "Wordt meegebracht"
+    ],
+    [
+     "Licht",
+     "Van de locatie",
+     "Wordt meegebracht"
+    ],
+    [
+     "DJ-booth",
+     "Vaak een eigen tafel",
+     "Complete booth"
+    ],
+    [
+     "Opbouw en afbouw",
+     "Alleen DJ-set",
+     "Alles"
+    ],
+    [
+     "Geschikt voor",
+     "Zalen met een goede vaste installatie",
+     "Elke locatie, ook schuur of tent"
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Wat past bij jouw feest?"
+  },
+  {
+   "t": "h3",
+   "x": "1. Kijk eerst naar de locatie"
+  },
+  {
+   "t": "p",
+   "x": "Feest je in een zaal met een goede, vaste installatie voor dansfeesten? Dan kan een DJ genoeg zijn. Feest je in een schuur, tent, kantine of op een locatie zonder licht en geluid? Dan is een drive-in show de logische keuze. Er moet dan toch apparatuur komen, en het is handig als dat van dezelfde partij komt als de DJ."
+  },
+  {
+   "t": "h3",
+   "x": "2. Tel je gasten"
+  },
+  {
+   "t": "p",
+   "x": "Hoe meer gasten, hoe meer geluid je nodig hebt. Een kleine installatie die bij 50 mensen prima klinkt, komt bij 200 gasten tekort. Lees ook [hoeveel geluid je nodig hebt voor 50, 100 of 200 gasten](/blog/hoeveel-geluid-voor-50-100-200-gasten/)."
+  },
+  {
+   "t": "h3",
+   "x": "3. Bedenk hoeveel sfeer je wilt"
+  },
+  {
+   "t": "p",
+   "x": "Licht maakt een groot verschil. Een zaal met alleen tl-verlichting of een paar spots voelt niet als een feest. Gekleurd licht langs de wanden en op de dansvloer wel. Wil je dat, en heeft de locatie het niet? Dan zit je bij een drive-in show goed."
+  },
+  {
+   "t": "h3",
+   "x": "4. Zijn er meer momenten dan alleen dansen?"
+  },
+  {
+   "t": "p",
+   "x": "Op een bruiloft, jubileum of bedrijfsfeest zijn er vaak ook speeches, een ceremonie of een diner. Dan wil je een microfoon die het overal in de zaal goed doet en achtergrondmuziek op het juiste volume. Bij een drive-in show regel je dat in één keer mee. Voor een bruiloft lees je meer op [DJ, licht en geluid voor je bruiloft](/bruiloft-dj/)."
+  },
+  {
+   "t": "tip",
+   "kop": "Tip",
+   "x": "Vraag de locatie vóór je boekt drie dingen: welk geluid en licht er staat, of er een geluidsbegrenzer is, en hoe laat je mag opbouwen. Met die antwoorden weet je snel of een DJ genoeg is of dat je beter alles laat meebrengen."
+  },
+  {
+   "t": "h2",
+   "x": "Liever zelf draaien?"
+  },
+  {
+   "t": "p",
+   "x": "Er is nog een derde optie: je huurt alleen de apparatuur en draait zelf, of iemand uit je vriendenkring doet het. Dan huur je bijvoorbeeld een [DJ-booth](/verhuur/liteconsole-xprs-v2-dj-booth/), speakers zoals de [dB Technologies B-Hype 12](/verhuur/db-technologies-b-hype-12/) en wat licht. Kijk op [licht en geluid huren in Kampen](/licht-en-geluid-huren-kampen/) wat er allemaal kan. Je regelt dan zelf het ophalen, opbouwen en terugbrengen."
+  },
+  {
+   "t": "h2",
+   "x": "Kort samengevat"
+  },
+  {
+   "t": "check",
+   "items": [
+    "Goede vaste installatie op de locatie? Een DJ kan genoeg zijn.",
+    "Geen of beperkt licht en geluid, of een schuur of tent? Kies een drive-in show.",
+    "Meerdere momenten zoals speeches of een ceremonie? Een drive-in show regelt het in één keer.",
+    "Zelf draaien? Huur alleen de apparatuur."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Twijfel je? Vertel waar en wanneer je feest is en hoeveel gasten er komen. Dan denken we mee en krijg je vooraf een duidelijke offerte. Vanuit Kampen verzorgen we drive-in shows in Overijssel, Flevoland, Gelderland en verder. Meer over wat je krijgt lees je op [drive-in show met DJ](/drive-in-show/)."
+  }
  ],
  "faq": [
-  ["Wat is het verschil tussen een DJ en een drive-in show?", "Een DJ draait de muziek en gebruikt meestal het geluid en licht van de locatie. Een drive-in show brengt alles zelf mee: DJ, geluid, licht en een DJ-booth, inclusief opbouwen en afbouwen."],
-  ["Kan een drive-in show ook in een schuur of tent?", "Ja. Juist op locaties zonder vaste installatie is een drive-in show handig. Vooraf stemmen we de stroom en de opstelling af."],
-  ["Kan ik zelf muziekwensen doorgeven?", "Ja. Vooraf stemmen we af wat je wel en juist niet wilt horen. Tijdens de avond speelt de DJ in op de dansvloer."]
+  [
+   "Wat is het verschil tussen een DJ en een drive-in show?",
+   "Een DJ draait de muziek en gebruikt meestal het geluid en licht van de locatie. Een drive-in show brengt alles zelf mee: DJ, geluid, licht en een DJ-booth, inclusief opbouwen en afbouwen."
+  ],
+  [
+   "Kan een drive-in show ook in een schuur of tent?",
+   "Ja. Juist op locaties zonder vaste installatie is een drive-in show handig, bijvoorbeeld bij een schuurfeest in de regio Kampen. Vooraf stemmen we de stroom en de opstelling af."
+  ],
+  [
+   "Kan ik zelf muziekwensen doorgeven?",
+   "Ja. Vooraf stemmen we af wat je wel en juist niet wilt horen. Tijdens de avond speelt de DJ in op de dansvloer."
+  ]
  ],
- "rel": ["booth", "par", "mhwash", "bhype12"],
+ "rel": [
+  "booth",
+  "par",
+  "mhwash",
+  "bhype12"
+ ],
  "cta_kop": "DJ of drive-in show voor jouw feest?"
 }
