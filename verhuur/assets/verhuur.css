@@ -550,8 +550,36 @@ footer { margin-top: clamp(56px, 7vw, 96px); background: #111418; color: rgba(25
 @keyframes djKen { from { transform: scale(1); } to { transform: scale(1.08); } }
 .dj-regio { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center; }
 .dj-regio p { color: var(--grey); font-size: 17px; line-height: 1.6; margin-top: 12px; }
-.dj-voor { margin-top: 20px; }
+.dj-label { margin: 28px 0 12px; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: .08em; color: var(--grey); }
+.dj-gespeeld.dj-voor { margin-top: 0; }
 .act .sec > .desc + .feats { margin-top: 18px; }
+.dj-regio { grid-template-columns: 1fr 1.1fr; }
+.dj-kaart { margin: 0; background: radial-gradient(120% 90% at 60% 35%, #1f2124 0%, var(--act-bg) 70%); border-radius: 24px; padding: 22px 22px 18px; position: relative; overflow: hidden; }
+.dj-kaart svg { width: 100%; height: auto; display: block; }
+.nl-stipje { fill: rgba(255,255,255,.22); }
+.nl-land { fill: url(#nl-stip); }
+.nl-rand { fill: rgba(255,255,255,.04); stroke: rgba(255,255,255,.35); stroke-width: 1.2; stroke-linejoin: round; }
+.nl-ring { fill: none; stroke: rgba(255,255,255,.10); stroke-width: 1; stroke-dasharray: 2 6; }
+.nl-boog { fill: none; stroke: var(--act); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 3 7; opacity: .85; animation: nlFlow 1.4s linear infinite; }
+.nl-doel { fill: #fff; stroke: var(--act); stroke-width: 2; }
+.nl-uit { fill: none; stroke: #fff; stroke-width: 2.4; stroke-dasharray: 8 7; opacity: .9; animation: nlFlow 1.2s linear infinite; }
+.nl-pijlkop { fill: #fff; }
+.nl-pin { fill: var(--act); stroke: #fff; stroke-width: 3; }
+.nl-pin-in { fill: #fff; }
+.nl-puls { fill: var(--act); opacity: .6; transform-box: fill-box; transform-origin: center; animation: nlPuls 2.4s ease-out infinite; }
+.nl-txt { fill: #fff; font-family: Arial, sans-serif; }
+.nl-thuis { font: 900 22px "Arial Black", Arial, sans-serif; }
+.nl-sub { font-size: 14px; fill: #C9CDD1; }
+.nl-grens { font-size: 15px; font-weight: bold; }
+@keyframes nlFlow { to { stroke-dashoffset: -20; } }
+@keyframes nlPuls { from { transform: scale(.6); opacity: .7; } to { transform: scale(3.4); opacity: 0; } }
+.dj-kaart figcaption { display: flex; flex-wrap: wrap; gap: 8px 18px; color: #C9CDD1; font-size: 14px; margin-top: 6px; }
+.dj-kaart figcaption span { display: inline-flex; align-items: center; gap: 8px; }
+.dj-kaart figcaption span::before { content: ""; display: inline-block; }
+.dj-kaart .l-pin::before { width: 12px; height: 12px; border-radius: 50%; background: var(--act); box-shadow: 0 0 0 2px #fff; }
+.dj-kaart .l-boog::before { width: 22px; border-top: 2px dashed var(--act); }
+.dj-kaart .l-uit::before { width: 22px; border-top: 2px dashed #fff; }
+@media (prefers-reduced-motion: reduce) { .nl-boog, .nl-uit, .nl-puls { animation: none; } .nl-puls { display: none; } }
 .dj-plaatsen { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .dj-plaatsen li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; }
 .dj-plaatsen li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--act); }
