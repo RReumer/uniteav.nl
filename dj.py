@@ -16,7 +16,7 @@ ACTS = [
   live=True, duo_foto='dj/2sides-duo.jpg', kicker='DJ-duo uit Kampen', h1='2 SIDES: DJ-duo voor club, feest en festival',
   lead='2 SIDES zijn Remco en Jarnick. Twee DJ\'s die elkaar als vrienden vonden en sinds 2022 samen draaien. We beginnen rustig en bouwen de avond stap voor stap op, van moombahton en latin house naar dance en uptempo.',
   hero='dj/2sides-sail.jpg', hero_alt='2 SIDES draaien in de verlichte muziektent tijdens Sail Kampen',
-  sinds='2022', stijl='Van moombahton tot uptempo', vorm='Duo, back-to-back',
+  sinds='2022', stijl='Moombahton tot uptempo', vorm='Back-to-back',
   thema='2-sides', logo='<img src="/fotos/dj/2sides-logo.png" alt="2 SIDES" width="200" height="72">',
   gespeeld=['Heaven Presents, Kampen', 'Sail, Kampen', 'Kamper Uit, Kampen', 'De Leuke Hanzestad, Kampen', 'Majesteit, Kampen', 'Hanze 1898, Kampen', 'Abdij 1472, Kampen', 'Fatih, Kampen', 'Barbaars, Kampen', 'Tentfeest oud en nieuw, IJsselmuiden', 'Tentfeest, Kamperveen', 'Havenplein, Dronten', 'Cultin IIN, Dronten', 'De Rede van Dronten', 'Café de Zwetser, Steenwijk', 'Confetti, Apeldoorn', 'Swing, Gouda', 'Coyote, Breda', 'Bootfeest op het water', 'Bruiloft, Wageningen'],
   plaatsen=['Kampen', 'IJsselmuiden', 'Kamperveen', 'Dronten', 'Steenwijk', 'Apeldoorn', 'Wageningen'],
@@ -167,8 +167,8 @@ def act_page(a):
     <ul class="assure"><li>{ic('check')}Samen sinds {a['sinds']}</li><li>{ic('check')}Ook met licht en geluid</li><li>{ic('check')}★ 5,0 op Google</li></ul>
   </div>
 </section>''')
-    feiten = [('klok', 'Samen sinds', a['sinds']), ('golf', 'Muziek', a['stijl']), ('booth', 'Opzet', a['vorm'])]
-    out.append('<section class="sec"><div class="dj-facts">' + ''.join(f'<div>{ic(i)}<small>{esc(k)}</small><strong>{esc(v)}</strong></div>' for i, k, v in feiten) + '</div></section>')
+    feiten = [('Samen sinds', a['sinds']), ('Muziek', a['stijl']), ('Opzet', a['vorm'])]
+    out.append('<section class="sec"><dl class="dj-facts">' + ''.join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in feiten) + '</dl></section>')
     stappen = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(x)}</span></li>' for t, x in a['opbouw'])
     out.append(f'<section class="sec"><h2>{esc(a["opbouw_titel"])}</h2><ol class="flow act-flow">{stappen}</ol></section>')
     if a['galerij']:
@@ -276,11 +276,12 @@ CSS = '''
 /* menu met DJ boeken: niet laten afbreken op middelgrote schermen */
 .nav ul a { white-space: nowrap; }
 @media (min-width: 901px) and (max-width: 1180px) { .nav ul { gap: 18px; } .nav ul a { font-size: 15px; } }
-.dj-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.dj-facts > div { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
-.dj-facts .ic { grid-row: span 2; color: var(--cyan-deep); width: 28px; height: 28px; }
-.dj-facts small { color: var(--grey); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
-.dj-facts strong { font-size: 17px; line-height: 1.3; }
+.dj-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.dj-facts > div { padding: 22px 28px; }
+.dj-facts > div + div { border-left: 1px solid var(--line); }
+.dj-facts > div:first-child { padding-left: 0; }
+.dj-facts dt { color: var(--grey); font-size: 13px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; }
+.dj-facts dd { margin: 0; font: 900 clamp(20px, 2.2vw, 28px)/1.15 "Arial Black", Arial, sans-serif; color: var(--ink); }
 .dj-leden { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .dj-lid { background: var(--white); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: grid; grid-template-columns: 180px 1fr; }
 .dj-lid img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; background: #161616; }
@@ -414,7 +415,7 @@ CSS = '''
 .act-flow { grid-template-columns: repeat(5, 1fr); }
 .act-flow li::before { background: var(--act) !important; color: var(--act-on) !important; }
 @media (max-width: 900px) { .act-hero { min-height: 560px; } .act-hero-txt { padding: 28px 22px; } .act-hero::before { background: linear-gradient(0deg, rgba(10,10,12,.95) 0%, rgba(10,10,12,.7) 60%, rgba(10,10,12,.3) 100%); } .dj-collage { columns: 2 150px; column-gap: 10px; } .dj-tegel { margin-bottom: 10px; } .dj-tegel figcaption { font-size: 11px; left: 8px; bottom: 8px; } .act-flow { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 900px) { .dj-regio, .dj-duo, .dj-facts, .dj-links, .dj-leden { grid-template-columns: 1fr; } .dj-lid { grid-template-columns: 120px 1fr; } }
+@media (max-width: 900px) { .dj-facts > div { padding: 16px 0; } .dj-facts > div + div { border-left: 0; border-top: 1px solid var(--line); } .dj-regio, .dj-duo, .dj-facts, .dj-links, .dj-leden { grid-template-columns: 1fr; } .dj-lid { grid-template-columns: 120px 1fr; } }
 '''
 
 CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]
