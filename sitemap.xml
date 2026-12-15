@@ -194,25 +194,31 @@
   </url>
   <url>
     <loc>https://uniteav.nl/blog/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://uniteav.nl/blog/drive-in-show-of-dj-wat-is-het-verschil/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://uniteav.nl/blog/checklist-licht-en-geluid-bruiloft/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://uniteav.nl/blog/hoeveel-geluid-voor-50-100-200-gasten/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://uniteav.nl/blog/licht-en-geluid-buiten-waar-let-je-op/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -225,12 +231,6 @@
   <url>
     <loc>https://uniteav.nl/projecten/hanze1898-kampen/</loc>
     <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://uniteav.nl/blog/drive-in-show-of-dj-wat-is-het-verschil/</loc>
-    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
