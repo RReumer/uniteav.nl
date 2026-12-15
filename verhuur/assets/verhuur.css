@@ -567,7 +567,7 @@ footer { margin-top: clamp(56px, 7vw, 96px); background: #111418; color: rgba(25
 .dj-gespeeld.dj-voor { margin-top: 0; }
 .act .sec > .desc + .feats { margin-top: 18px; }
 .dj-regio { grid-template-columns: 1fr 1.1fr; }
-.dj-kaart { margin: 0; background: var(--act-bg); border-radius: 24px; padding: 26px 26px 20px; position: relative; overflow: hidden; }
+.dj-kaart { margin: 0; background: var(--act-bg); border-radius: 24px; padding: 26px; position: relative; overflow: hidden; }
 .dj-kaart svg { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; }
 .nl-stipje { fill: rgba(255,255,255,.16); }
 .nl-land { fill: url(#nl-stip); }
