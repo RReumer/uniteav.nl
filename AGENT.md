@@ -87,3 +87,8 @@ Nieuwe producten op de site? Kijk in `gen.py` (dict `P`) voor de actuele lijst.
 
 ## Foto's (site/fotos/)
 case-1/2/3, dienst-djset, dienst-show, dienst-techniek, dienst-verhuur, freelance, g-bruiloft, g-decor, g-djset, g-ma, g-manege, g-tent, g-theater, g-water, hero, huur-dj, huur-geluid, huur-licht, klus-1..4, over. Kies er een die past en nog niet vaak als blogfoto is gebruikt.
+
+## DJ-pagina's
+- dj.py bouwt /dj/ (overzicht) en een pagina per DJ-act (2 SIDES live, PartyRush nog offline: live=False).
+- dj_fotos.py verwerkt de act-foto's (bijsnijden, watermerken weg, metadata eraf) naar fotos/dj/.
+- Volgorde bij een volledige bouw: gen.py, dienst.py, blog.py, projecten.py, dj.py.
