@@ -17,6 +17,8 @@ ACTS = [
   lead='2 SIDES zijn Remco en Jarnick. Twee DJ\'s die elkaar als vrienden vonden en sinds 2022 samen draaien. We beginnen rustig en bouwen de avond stap voor stap op, van moombahton en latin house naar dance en hardhouse.',
   hero='dj/2sides-sail.jpg', hero_alt='2 SIDES draaien in de verlichte muziektent tijdens Sail Kampen',
   sinds='2022', stijl='Moombahton tot hardhouse', vorm='Back-to-back',
+  boeken=[('Losse set', 'Een set op jouw feest of event', 'Een half uur, een uur, anderhalf of twee uur: alles kan. Als opener, als hoogtepunt van de avond of als afsluiter. We bouwen de set op van moombahton tot hardhouse.', ['30 minuten', '1 uur', '1,5 uur', '2 uur']),
+          ('Hele avond', 'Van de eerste tot de laatste plaat', 'Voor allerlei feesten: privé, in cafés, kroegen en clubs. We lezen de zaal en draaien wat het publiek wil horen. Alles is mogelijk.', ['Jaren 80 en 90', 'Jaren 00 en 10', 'Hits van nu', 'Nederlandstalig', 'House', 'Hardstyle'])],
   thema='2-sides', logo='<img src="/fotos/dj/2sides-logo.png" alt="2 SIDES" width="200" height="72">',
   gespeeld=['Heaven Presents, Kampen', 'Sail, Kampen', 'Kamper Uit, Kampen', 'De Leuke Hanzestad, Kampen', 'Majesteit, Kampen', 'Hanze 1898, Kampen', 'Abdij 1472, Kampen', 'Fatih, Kampen', 'Barbaars, Kampen', 'Tentfeest oud en nieuw, IJsselmuiden', 'Tentfeest, Kamperveen', 'Havenplein, Dronten', 'Cultin IIN, Dronten', 'De Rede van Dronten', 'Café de Zwetser, Steenwijk', 'Confetti, Apeldoorn', 'Swing, Gouda', 'Coyote, Breda', 'Bootfeest op het water', 'Bruiloft, Wageningen'],
   plaatsen=['Kampen', 'IJsselmuiden', 'Kamperveen', 'Dronten', 'Steenwijk', 'Apeldoorn', 'Wageningen'],
@@ -58,7 +60,7 @@ ACTS = [
          ('Website', '2sidesdj.nl', 'https://2sidesdj.nl/')],
   faq=[('Kan 2 SIDES ook met eigen licht en geluid komen?', 'Ja. Via UNITE AV nemen we het complete licht en geluid mee: speakers, DJ-booth en licht, afgestemd op de zaal. Je hebt dan één aanspreekpunt.'),
        ('Welke muziek draaien jullie?', 'We beginnen laag in bpm met moombahton en latin house, en bouwen op via dance naar hardhouse. We stemmen vooraf af wat bij het publiek en de avond past.'),
-       ('Hoe lang draaien jullie?', 'Dat spreken we per boeking af, van een set van een uur tot een hele avond.')]),
+       ('Hoe lang draaien jullie?', 'Alles kan. Een losse set van een half uur, een uur, anderhalf of twee uur, of de hele avond. Bij een hele avond draaien we wat bij de zaal past, van de jaren 80 tot nu, Nederlandstalig, house en hardstyle.')]),
  dict(slug='partyrush', naam='PartyRush', kort='PartyRush',
   title='PartyRush boeken: DJ-duo met hits van de jaren 80 tot nu | UNITE AV',
   desc='Boek PartyRush, het DJ-duo van Remco en Lars uit Kampen. Energieke remixen van de jaren 80 tot nu, alles door elkaar. Voor feesten, festivals, bedrijfsevents en bruiloften.',
@@ -170,6 +172,9 @@ def act_page(a):
     feiten = [('Samen sinds', a['sinds']), ('Muziek', a['stijl']), ('Opzet', a['vorm'])]
     stappen = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(x)}</span></li>' for t, x in a['opbouw'])
     out.append(f'<section class="sec"><h2>{esc(a["opbouw_titel"])}</h2><ol class="flow act-flow">{stappen}</ol></section>')
+    if a.get('boeken'):
+        kaarten = ''.join(f'<article class="dj-boek b{i}"><p class="dj-label">{esc(l)}</p><h3>{esc(h)}</h3><p>{esc(t)}</p><ul>' + ''.join(f'<li>{esc(c)}</li>' for c in chips) + '</ul></article>' for i, (l, h, t, chips) in enumerate(a['boeken'], 1))
+        out.append(f'<section class="sec"><h2>Een set of de hele avond</h2><p class="desc">Boek ons voor een strakke set of laat ons de hele avond draaien. Je kiest zelf.</p><div class="dj-boeken">{kaarten}</div></section>')
     if a['galerij']:
         n_meer = sum(1 for g in a['galerij'] if 'meer' in g[3])
         tegels = ''.join(f'<figure class="dj-tegel"><img src="/fotos/{f[:-4]}-900.jpg" alt="{esc(alt)}" width="{maat(f)[0]}" height="{maat(f)[1]}" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure>' for f, alt, cap, c in a['galerij'])
@@ -342,6 +347,18 @@ CSS = '''
 .act .sec > .desc + .dj-gespeeld { margin-top: 18px; }
 .dj-soorten { margin-top: 36px; background: var(--act-bg); color: #fff; border-radius: 24px; padding: 36px; position: relative; overflow: hidden; }
 .dj-soorten::before { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(249,65,68,.35), rgba(249,65,68,0) 70%); pointer-events: none; }
+.dj-boeken { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+.dj-boek { border-radius: 22px; padding: 30px; background: var(--white); border: 1px solid var(--line); }
+.dj-boek.b2 { background: var(--act-bg); color: #fff; border-color: var(--act-bg); }
+.dj-boek .dj-label { margin: 0 0 8px; color: var(--act); }
+.dj-boek h3 { font: 900 24px/1.2 "Arial Black", Arial, sans-serif; margin: 0 0 10px; }
+.dj-boek.b2 h3 { color: #fff; }
+.dj-boek > p:not(.dj-label) { color: var(--grey); font-size: 16px; line-height: 1.6; margin: 0; }
+.dj-boek.b2 > p:not(.dj-label) { color: #C9CDD1; }
+.dj-boek ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dj-boek li { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: bold; }
+.dj-boek.b2 li { border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.05); }
+@media (max-width: 900px) { .dj-boeken { grid-template-columns: 1fr; } .dj-boek { padding: 24px 20px; } }
 .dj-soorten .dj-label { margin: 0 0 8px; color: var(--act); }
 .dj-soorten h3 { font: 900 clamp(22px, 2.6vw, 30px)/1.15 "Arial Black", Arial, sans-serif; color: #fff; max-width: 760px; margin: 0; }
 .dj-soorten > p:not(.dj-label) { color: #C9CDD1; font-size: 17px; line-height: 1.6; max-width: 720px; margin: 12px 0 0; }
