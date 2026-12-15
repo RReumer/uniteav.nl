@@ -12,11 +12,11 @@ def esc(s): return html.escape(s, quote=True)
 ACTS = [
  dict(slug='2-sides', naam='2 SIDES', kort='2 SIDES',
   title='2 SIDES boeken: DJ-duo voor feest, club en festival in heel Nederland | UNITE AV',
-  desc='Boek 2 SIDES, het DJ-duo van Remco en Jarnick uit Kampen. Van moombahton tot uptempo, op feesten door heel Nederland en daarbuiten. Ook met licht en geluid.',
+  desc='Boek 2 SIDES, het DJ-duo van Remco en Jarnick uit Kampen. Van moombahton tot hardhouse, op feesten door heel Nederland en daarbuiten. Ook met licht en geluid.',
   live=True, duo_foto='dj/2sides-duo.jpg', kicker='DJ-duo uit Kampen', h1='2 SIDES: DJ-duo voor club, feest en festival',
-  lead='2 SIDES zijn Remco en Jarnick. Twee DJ\'s die elkaar als vrienden vonden en sinds 2022 samen draaien. We beginnen rustig en bouwen de avond stap voor stap op, van moombahton en latin house naar dance en uptempo.',
+  lead='2 SIDES zijn Remco en Jarnick. Twee DJ\'s die elkaar als vrienden vonden en sinds 2022 samen draaien. We beginnen rustig en bouwen de avond stap voor stap op, van moombahton en latin house naar dance en hardhouse.',
   hero='dj/2sides-sail.jpg', hero_alt='2 SIDES draaien in de verlichte muziektent tijdens Sail Kampen',
-  sinds='2022', stijl='Moombahton tot uptempo', vorm='Back-to-back',
+  sinds='2022', stijl='Moombahton tot hardhouse', vorm='Back-to-back',
   thema='2-sides', logo='<img src="/fotos/dj/2sides-logo.png" alt="2 SIDES" width="200" height="72">',
   gespeeld=['Heaven Presents, Kampen', 'Sail, Kampen', 'Kamper Uit, Kampen', 'De Leuke Hanzestad, Kampen', 'Majesteit, Kampen', 'Hanze 1898, Kampen', 'Abdij 1472, Kampen', 'Fatih, Kampen', 'Barbaars, Kampen', 'Tentfeest oud en nieuw, IJsselmuiden', 'Tentfeest, Kamperveen', 'Havenplein, Dronten', 'Cultin IIN, Dronten', 'De Rede van Dronten', 'Café de Zwetser, Steenwijk', 'Confetti, Apeldoorn', 'Swing, Gouda', 'Coyote, Breda', 'Bootfeest op het water', 'Bruiloft, Wageningen'],
   plaatsen=['Kampen', 'IJsselmuiden', 'Kamperveen', 'Dronten', 'Steenwijk', 'Apeldoorn', 'Wageningen'],
@@ -48,16 +48,16 @@ ACTS = [
            ('dj/2sides-majesteit-decks.jpg', 'Over de schouder van 2 SIDES naar de draaitafels en de dansvloer bij Majesteit', 'Majesteit, Kampen', 'w2 meer'),
            ('dj/2sides-oranje.jpg', '2 SIDES juichen achter de draaitafels in oranje licht bij Heaven Presents', 'Heaven Presents, Kampen', 'w2 meer')],
   opbouw_titel='Zo bouwen we een set op',
-  opbouw=[('Moombahton', 'We starten rustig, laag in bpm.'), ('Latin house', 'Het tempo gaat geleidelijk omhoog.'), ('Dance', 'Bekende dance, vaak in een remix.'), ('Nederlandstalig', 'Een paar Nederlandstalige favorieten.'), ('Uptempo', 'Tegen het einde sneller en steviger.')],
+  opbouw=[('Moombahton', 'We starten rustig, laag in bpm.'), ('Latin house', 'Het tempo gaat geleidelijk omhoog.'), ('Dance', 'Bekende dance, vaak in een remix.'), ('Hardhouse', 'Tegen het einde sneller en harder.')],
   leden=[('Remco', 'Begon op zijn 17e te draaien in kroegen en clubs. Is ook de technicus achter UNITE AV.', 'dj/2sides-remco.jpg'),
          ('Jarnick', 'Keek als kind al op naar de grote DJ\'s. Nu staat hij er zelf, samen met Remco.', 'dj/2sides-jarnick.jpg')],
-  genre=['Moombahton', 'Latin house', 'Dance'],
+  genre=['Moombahton', 'Latin house', 'Dance', 'Hard house'],
   ideal=['Clubavonden', 'Feesten en partys', 'Festivals', 'Verenigingsfeesten', 'Afterparty'],
   links=[('SoundCloud', 'Luister mixen', 'https://soundcloud.com/2-sides-912875557'),
          ('Instagram', '@2sidesdj', 'https://www.instagram.com/2sidesdj/'),
          ('Website', '2sidesdj.nl', 'https://2sidesdj.nl/')],
   faq=[('Kan 2 SIDES ook met eigen licht en geluid komen?', 'Ja. Via UNITE AV nemen we het complete licht en geluid mee: speakers, DJ-booth en licht, afgestemd op de zaal. Je hebt dan één aanspreekpunt.'),
-       ('Welke muziek draaien jullie?', 'We beginnen laag in bpm met moombahton en latin house, en bouwen op via dance en wat Nederlandstalig naar uptempo. We stemmen vooraf af wat bij het publiek en de avond past.'),
+       ('Welke muziek draaien jullie?', 'We beginnen laag in bpm met moombahton en latin house, en bouwen op via dance naar hardhouse. We stemmen vooraf af wat bij het publiek en de avond past.'),
        ('Hoe lang draaien jullie?', 'Dat spreken we per boeking af, van een set van een uur tot een hele avond.')]),
  dict(slug='partyrush', naam='PartyRush', kort='PartyRush',
   title='PartyRush boeken: DJ-duo met hits van de jaren 80 tot nu | UNITE AV',
@@ -235,7 +235,7 @@ def overview():
     cards = ''.join(f'''<a class="bcard" href="{k['href']}"><div class="bimg"><img src="/fotos/{k['img']}" alt="{esc(k['alt'])}" loading="lazy"><span class="bcat">{esc(k['cat'])}</span></div><div class="bbody"><strong>{esc(k['h'])}</strong><p>{esc(k['p'])}</p><span class="pill">{esc(k['pill'])} <i>{ic('arrow')}</i></span></div></a>''' for k in kaarten)
     out.append(f'<section class="sec"><div class="bgrid">{cards}</div></section>')
     kol = [x for x in ACTS if x['live']]
-    muziek = {'2-sides': 'Moombahton, latin house, dance, uptempo', 'partyrush': 'Remixen van de jaren 80 tot nu'}
+    muziek = {'2-sides': 'Moombahton, latin house, dance, hardhouse', 'partyrush': 'Remixen van de jaren 80 tot nu'}
     past = {'2-sides': 'Club, feest, festival, afterparty', 'partyrush': 'Feest, festival, bedrijf, bruiloft'}
     rijen = [['Muziek'] + [muziek[x['thema']] for x in kol] + ['Allround, op verzoek'],
              ['Past bij'] + [past[x['thema']] for x in kol] + ['Bruiloft, verjaardag, bedrijf'],
@@ -411,7 +411,7 @@ CSS = '''
 .act-logo { margin-bottom: 20px; }
 .wm-2s { display: inline-block; background: #E63228; color: #fff; font: 900 30px/1 "Arial Black", Arial, sans-serif; letter-spacing: .02em; padding: 10px 16px; outline: 6px solid #141515; box-shadow: 0 0 0 9px #fff; }
 .wm-pr { display: inline-block; color: #FFA200; font: 900 32px/1 "Arial Black", Arial, sans-serif; letter-spacing: .06em; border: 3px solid #FFA200; border-radius: 10px; padding: 8px 14px; }
-.act-flow { grid-template-columns: repeat(5, 1fr); }
+.act-flow { grid-template-columns: repeat(4, 1fr); }
 .act-flow li::before { background: var(--act) !important; color: var(--act-on) !important; }
 @media (max-width: 900px) { .act-hero { min-height: 560px; } .act-hero-txt { padding: 28px 22px; } .act-hero::before { background: linear-gradient(0deg, rgba(10,10,12,.95) 0%, rgba(10,10,12,.7) 60%, rgba(10,10,12,.3) 100%); } .dj-collage { columns: 2 150px; column-gap: 10px; } .dj-tegel { margin-bottom: 10px; } .dj-tegel figcaption { font-size: 11px; left: 8px; bottom: 8px; } .act-flow { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) { .dj-facts > div { padding: 16px 0; } .dj-facts > div + div { border-left: 0; border-top: 1px solid var(--line); } .dj-regio, .dj-duo, .dj-facts, .dj-links, .dj-leden { grid-template-columns: 1fr; } .dj-lid { grid-template-columns: 120px 1fr; } }
