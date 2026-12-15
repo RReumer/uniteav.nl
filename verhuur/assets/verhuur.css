@@ -556,7 +556,11 @@ footer { margin-top: clamp(56px, 7vw, 96px); background: #111418; color: rgba(25
 .dj-soorten .dj-label { margin: 0 0 8px; color: var(--act); }
 .dj-soorten h3 { font: 900 clamp(22px, 2.6vw, 30px)/1.15 "Arial Black", Arial, sans-serif; color: #fff; max-width: 760px; margin: 0; }
 .dj-soorten > p:not(.dj-label) { color: #C9CDD1; font-size: 17px; line-height: 1.6; max-width: 720px; margin: 12px 0 0; }
-.dj-soorten ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.dj-soorten ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.dj-soorten li.dj-soort-cta { padding: 0; background: var(--act); border-color: var(--act); }
+.dj-soort-cta a { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; height: 100%; color: var(--act-on); text-decoration: none; }
+.dj-soorten li.dj-soort-cta span { color: var(--act-on); opacity: .9; font-weight: bold; }
+.dj-soorten li.dj-soort-cta:hover { background: var(--act-deep); }
 .dj-soorten li { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-left: 4px solid var(--act); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; transition: background .3s, transform .3s; }
 .dj-soorten li:hover { background: rgba(255,255,255,.09); transform: translateY(-2px); }
 .dj-soorten li strong { font-size: 17px; }
