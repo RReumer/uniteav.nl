@@ -141,10 +141,8 @@ def act_page(a):
     out.append(f'<section class="sec"><h2>{esc(a["opbouw_titel"])}</h2><ol class="flow act-flow">{stappen}</ol></section>')
     if a['galerij']:
         n_meer = sum(1 for g in a['galerij'] if 'meer' in g[3])
-        tegels = ''.join(f'<button type="button" class="dj-tegel {c}" data-full="/fotos/{f}" data-cap="{esc(cap)}"><img src="/fotos/{f[:-4]}-900.jpg" alt="{esc(alt)}" loading="lazy" decoding="async"><span>{esc(cap)}</span></button>' for f, alt, cap, c in a['galerij'])
-        knop = f'<div class="dj-meer"><button type="button" class="btn ghost" aria-expanded="false" aria-controls="collage">Toon alle {len(a["galerij"])} foto\'s</button></div>' if n_meer else ''
-        out.append(f'<section class="sec"><h2>Op het podium</h2><p class="desc">Van clubs en cafés tot tentfeesten, festivals en feesten op het water. Klik op een foto om hem groot te bekijken.</p><div class="dj-collage" id="collage">{tegels}</div>{knop}</section>')
-        out.append('<dialog class="dj-lb" aria-label="Foto"><button type="button" class="dj-lb-x" aria-label="Sluiten">×</button><button type="button" class="dj-lb-n prev" aria-label="Vorige foto">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="dj-lb-n next" aria-label="Volgende foto">›</button></dialog>')
+        tegels = ''.join(f'<figure class="dj-tegel {c.replace("meer", "").strip()}"><img src="/fotos/{f[:-4]}-900.jpg" alt="{esc(alt)}" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure>' for f, alt, cap, c in a['galerij'])
+        out.append(f'<section class="sec"><h2>Op het podium</h2><p class="desc">Van clubs en cafés tot tentfeesten, festivals en feesten op het water. </p><div class="dj-collage" id="collage">{tegels}</div></section>')
     if a['gespeeld']:
         items = ''.join(f'<li>{esc(g)}</li>' for g in a['gespeeld'])
         out.append(f'<section class="dj-ticker" aria-label="Gedraaid bij onder andere"><div class="dj-ticker-in"><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div></section>')
@@ -174,7 +172,6 @@ def act_page(a):
     out.append(f'<section class="sec dj-ook"><p>Zoek je iets anders? Bekijk ook {ook}onze <a href="/drive-in-show/">drive-in show</a>, of <a href="/dj/">alle DJ\'s</a>.</p></section>')
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(t)}</p></details>' for q, t in a['faq'])
     out.append(f'<section class="sec"><h2>Veelgestelde vragen</h2><div class="d-faq">{faq}</div></section>')
-    out.append(LB_JS)
     out.append(offer(a['naam'], 'DJ-boeking', f'{a["naam"]} boeken', 'Laat weten wanneer en waar je feest is. Je krijgt snel een voorstel, los of met licht en geluid.'))
     tail(out)
     dest = SITE / 'dj' / a['slug']; dest.mkdir(parents=True, exist_ok=True)
@@ -289,12 +286,12 @@ CSS = '''
 .act-hero .btn.ghost { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.35); }
 .act-logo img { height: 72px; width: auto; display: block; }
 .dj-collage { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; grid-auto-flow: dense; gap: 12px; }
-.dj-tegel { position: relative; overflow: hidden; border-radius: 16px; border: 0; padding: 0; background: #111; cursor: zoom-in; display: block; text-decoration: none; }
+.dj-tegel { position: relative; overflow: hidden; border-radius: 16px; border: 0; padding: 0; background: #111; margin: 0; display: block; text-decoration: none; }
 .dj-tegel.w2 { grid-column: span 2; } .dj-tegel.h2 { grid-row: span 2; }
 .dj-tegel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-.dj-tegel:hover img, .dj-tegel:focus-visible img { transform: scale(1.05); }
-.dj-tegel span { position: absolute; left: 12px; bottom: 12px; background: rgba(10,10,12,.75); color: #fff; font-size: 13px; padding: 5px 12px 5px 22px; border-radius: 999px; }
-.dj-tegel span::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--act); }
+.dj-tegel:hover img { transform: scale(1.04); }
+.dj-tegel figcaption { position: absolute; left: 12px; bottom: 12px; background: rgba(10,10,12,.75); color: #fff; font-size: 13px; padding: 5px 12px 5px 22px; border-radius: 999px; }
+.dj-tegel figcaption::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--act); }
 .dj-tegel:focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
 .dj-cta { background: var(--act-bg); color: #fff; cursor: pointer; padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-left: 6px solid var(--act); }
 .dj-cta strong { font: 900 28px/1.1 "Arial Black", Arial, sans-serif; }
@@ -307,7 +304,7 @@ CSS = '''
 .dj-meer { text-align: center; margin-top: 22px; }
 .dj-tegel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,12,.55), rgba(10,10,12,0) 45%); opacity: .7; transition: opacity .3s; pointer-events: none; }
 .dj-tegel:hover::after { opacity: 1; }
-.dj-tegel span { z-index: 1; }
+.dj-tegel figcaption { z-index: 1; }
 .act-bg { animation: djKen 24s ease-in-out infinite alternate; transform-origin: 60% 50%; }
 @keyframes djKen { from { transform: scale(1); } to { transform: scale(1.08); } }
 .dj-ticker { margin: 56px 0 8px; overflow: hidden; background: var(--act-bg); border-radius: 18px; padding: 18px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
