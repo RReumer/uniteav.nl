@@ -168,7 +168,6 @@ def act_page(a):
   </div>
 </section>''')
     feiten = [('Samen sinds', a['sinds']), ('Muziek', a['stijl']), ('Opzet', a['vorm'])]
-    out.append('<section class="sec"><dl class="dj-facts">' + ''.join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in feiten) + '</dl></section>')
     stappen = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(x)}</span></li>' for t, x in a['opbouw'])
     out.append(f'<section class="sec"><h2>{esc(a["opbouw_titel"])}</h2><ol class="flow act-flow">{stappen}</ol></section>')
     if a['galerij']:
