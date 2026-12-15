@@ -354,7 +354,6 @@ if __name__ == '__main__':
     i = t.find('\n/* ---------- DJ-acts')
     if i >= 0: t = t[:i]
     css.write_text(t.rstrip() + '\n' + CSS)
-    (SITE / 'verhuur/assets/dj.js').write_text(DJ_JS, encoding='utf-8')
     urls = [overview()] + [act_page(a) for a in ACTS if a['live']]
     sm = SITE / 'sitemap.xml'; t = sm.read_text()
     for u in urls:
