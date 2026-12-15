@@ -32,6 +32,13 @@ FOTOS = [
  ('2sides-majesteit-duo', '6ebf2c0e-image.jpg', (.15, 0, .85, .85)),
  ('2sides-majesteit-zomer', '5f2d1a53-image.jpg', (.15, .1, .90, .95)),
  ('2sides-majesteit-decks', '74e32196-image.jpg', (0, .2, 1, 1)),
+    ('2sides-ijsselmuiden', 'ae3b70bf-image.jpg', (0, .04, 1, 1)),
+ ('2sides-boot-zon',  '603dde94-image.jpg', (0, .30, 1, .97)),
+ ('2sides-boot',      'eea9f190-image.jpg', (.14, .08, .92, .82)),
+ ('2sides-confetti-duo', 'a4037af1-image.jpg', (.12, .12, .86, 1)),
+ ('2sides-confetti-mix', '44bcb0b8-image.jpg', (0, 0, 1, 1)),
+ ('2sides-podium-kampen', 'e80e6fc3-image.jpg', (0, 0, 1, 1)),
+ ('2sides-kamperveen', '6658eac9-image.jpg', (0, 0, 1, 1)),
 ]
 for naam, bron, (l, t, r, b) in FOTOS:
     im = ImageOps.exif_transpose(Image.open(U / bron)).convert('RGB')

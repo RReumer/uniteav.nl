@@ -11,34 +11,42 @@ def esc(s): return html.escape(s, quote=True)
 
 ACTS = [
  dict(slug='2-sides', naam='2 SIDES', kort='2 SIDES',
-  title='2 SIDES boeken: DJ-duo voor club, feest en festival | UNITE AV',
-  desc='Boek 2 SIDES, het DJ-duo van Remco en Jarnick uit Kampen. Sets die opbouwen van moombahton en latin house naar dance en uptempo. Ook met licht en geluid.',
+  title='2 SIDES boeken: DJ-duo uit Kampen voor feest, club en festival | UNITE AV',
+  desc='Boek 2 SIDES, het DJ-duo van Remco en Jarnick uit Kampen. Van moombahton tot uptempo, op feesten in Kampen, Zwolle, Dronten en omgeving. Ook met licht en geluid.',
   live=True, duo_foto='dj/2sides-duo.jpg', kicker='DJ-duo · Kampen', h1='2 SIDES: DJ-duo voor club, feest en festival',
   lead='2 SIDES zijn Remco en Jarnick. Twee DJ\'s die elkaar als vrienden vonden en sinds 2022 samen draaien. We beginnen rustig en bouwen de avond stap voor stap op, van moombahton en latin house naar dance en uptempo.',
   hero='dj/2sides-sail.jpg', hero_alt='2 SIDES draaien in de verlichte muziektent tijdens Sail Kampen',
   sinds='2022', stijl='Van moombahton tot uptempo', vorm='Duo, back-to-back',
   thema='2-sides', logo='<img src="/fotos/dj/2sides-logo.png" alt="2 SIDES" width="200" height="72">',
-  gespeeld=["Heaven Presents · 't Ukien, Kampen", 'Sail Kampen', 'Kamper Uit · Kampen', 'De Leuke Hanzestad · Kampen', 'Majesteit · Kampen', 'Havenplein · Dronten', 'Bruiloften'],
-  galerij=[('dj/2sides-hero.jpg', "2 SIDES op het podium voor een volle zaal bij Heaven Presents", "Heaven Presents, 't Ukien", 'w2 h2'),
-           ('dj/2sides-podium.jpg', '2 SIDES achter de Pioneer-spelers onder een rij moving heads', 'Havenplein, Dronten', 'h2'),
-           ('dj/2sides-paars.jpg', 'Remco van 2 SIDES met koptelefoon in paars licht', 'Achter de draaitafels', ''),
-           ('dj/2sides-booth.jpg', 'Remco en Jarnick overleggen in de DJ-booth', 'In de booth', ''),
-           ('dj/2sides-kamperuit-mic.jpg', 'Jarnick met microfoon en Remco achter de draaitafels', 'Kamper Uit 2024', 'w2'),
-           ('dj/2sides-confetti.jpg', 'Confetti en een CO2-kanon boven het publiek', "Heaven Presents, 't Ukien", 'w2'),
-           ('dj/2sides-bruiloft.jpg', '2 SIDES in een witte DJ-booth op een bruiloft', 'Bruiloft, Wageningen', 'h2'),
-           ('dj/2sides-sail-oranje.jpg', '2 SIDES in de muziektent tijdens Sail Kampen', 'Sail Kampen', ''),
-           ('dj/2sides-signs.jpg', 'Remco en Jarnick lachend achter de draaitafels', "Heaven Presents, 't Ukien", ''),
-           ('dj/2sides-tent.jpg', '2 SIDES draaien onder een verlichte tent', 'Kamper Uit, Kampen', 'w2'),
-           ('dj/2sides-kamperuit-duo.jpg', 'Remco en Jarnick arm in arm achter de draaitafels', 'Kamper Uit 2024', 'h2'),
-           ('dj/2sides-sail-duo.jpg', 'Remco en Jarnick achter de draaitafels tijdens Sail Kampen', 'Sail Kampen', ''),
-           ('dj/2sides-wit.jpg', '2 SIDES met witte zonnebrillen op het podium', "Heaven Presents, 't Ukien", ''),
-           ('dj/2sides-havenplein.jpg', '2 SIDES op het podium op het Havenplein in Dronten', 'Havenplein, Dronten', 'w2'),
-           ('dj/2sides-hanzestad.jpg', '2 SIDES achter een verlichte DJ-booth tijdens oud en nieuw', 'De Leuke Hanzestad, Kampen', 'w2'),
-           ('dj/2sides-majesteit-co2.jpg', 'Remco met een CO2-kanon boven de dansvloer', 'Majesteit, Kampen', ''),
-           ('dj/2sides-majesteit-duo.jpg', 'Jarnick en Remco met Halloween-schmink in de booth', 'Majesteit, Kampen', ''),
-           ('dj/2sides-majesteit-zomer.jpg', 'Remco en Jarnick lachend achter de draaitafels op een zomerfeest', 'Majesteit, Kampen', 'w2'),
-           ('dj/2sides-majesteit-decks.jpg', 'Over de schouder van 2 SIDES naar de draaitafels en het publiek', 'Majesteit, Kampen', 'w2'),
-           ('dj/2sides-oranje.jpg', '2 SIDES juichen achter de draaitafels in oranje licht', "Heaven Presents, 't Ukien", 'w2')],
+  gespeeld=['Heaven Presents, Kampen', 'Sail, Kampen', 'Kamper Uit, Kampen', 'De Leuke Hanzestad, Kampen', 'Majesteit, Kampen', 'Tentfeest oud en nieuw, IJsselmuiden', 'Tentfeest, Kamperveen', 'Havenplein, Dronten', 'Cultin IIN, Dronten', 'Confetti, Apeldoorn', 'Café de Zwetser, Steenwijk', 'Bootfeest op het water', 'Bruiloft, Wageningen'],
+  plaatsen=['Kampen', 'IJsselmuiden', 'Kamperveen', 'Zwolle', 'Dronten', 'Steenwijk', 'Apeldoorn', 'Wageningen'],
+  galerij=[('dj/2sides-hero.jpg', '2 SIDES op het podium voor een volle zaal bij Heaven Presents in Kampen', 'Heaven Presents, Kampen', 'w2 h2'),
+           ('dj/2sides-podium.jpg', '2 SIDES achter de Pioneer-spelers onder een rij moving heads op het Havenplein in Dronten', 'Havenplein, Dronten', 'h2'),
+           ('dj/2sides-boot-zon.jpg', 'Remco en Jarnick bij de draaitafels op een zeilschip bij zonsondergang', 'Bootfeest op het water', 'h2'),
+           ('dj/2sides-sail-oranje.jpg', '2 SIDES in de verlichte muziektent tijdens Sail Kampen', 'Sail, Kampen', 'w2'),
+           ('dj/2sides-confetti-duo.jpg', '2 SIDES draaien op een feest van Confetti in Apeldoorn', 'Confetti, Apeldoorn', ''),
+           ('dj/2sides-paars.jpg', 'Remco van 2 SIDES met koptelefoon in paars licht op het Havenplein in Dronten', 'Havenplein, Dronten', ''),
+           ('dj/2sides-kamperuit-mic.jpg', 'Jarnick aan de microfoon en Remco achter de draaitafels op Kamper Uit', 'Kamper Uit, Kampen', 'w2'),
+           ('dj/2sides-boot.jpg', 'Remco en Jarnick met zonnebrillen achter de draaitafels op een zeilschip', 'Bootfeest op het water', 'w2'),
+           ('dj/2sides-bruiloft.jpg', '2 SIDES in een witte DJ-booth op een bruiloft in Wageningen', 'Bruiloft, Wageningen', 'h2'),
+           ('dj/2sides-ijsselmuiden.jpg', '2 SIDES op het podium van een tentfeest met oud en nieuw in IJsselmuiden', 'Tentfeest oud en nieuw, IJsselmuiden', 'w2 h2'),
+           ('dj/2sides-majesteit-co2.jpg', 'Remco met een CO2-kanon boven de dansvloer van Majesteit in Kampen', 'Majesteit, Kampen', ''),
+           ('dj/2sides-signs.jpg', 'Remco en Jarnick lachend achter de draaitafels bij Heaven Presents', 'Heaven Presents, Kampen', ''),
+           ('dj/2sides-confetti-mix.jpg', 'Remco en Jarnick samen aan de mixer bij Confetti in Apeldoorn', 'Confetti, Apeldoorn', 'w2 meer'),
+           ('dj/2sides-booth.jpg', 'Remco en Jarnick overleggen in de DJ-booth van Cultin IIN in Dronten', 'Cultin IIN, Dronten', 'meer'),
+           ('dj/2sides-sail-duo.jpg', 'Remco en Jarnick achter de draaitafels tijdens Sail Kampen', 'Sail, Kampen', 'meer'),
+           ('dj/2sides-tent.jpg', '2 SIDES draaien onder een verlichte tent op Kamper Uit', 'Kamper Uit, Kampen', 'w2 meer'),
+           ('dj/2sides-havenplein.jpg', '2 SIDES op het grote podium op het Havenplein in Dronten', 'Havenplein, Dronten', 'w2 meer'),
+           ('dj/2sides-kamperuit-duo.jpg', 'Remco en Jarnick arm in arm achter de draaitafels op Kamper Uit', 'Kamper Uit, Kampen', 'h2 meer'),
+           ('dj/2sides-podium-kampen.jpg', '2 SIDES op een theaterpodium in Kampen', 'Theaterpodium, Kampen', 'w2 meer'),
+           ('dj/2sides-wit.jpg', '2 SIDES met witte zonnebrillen op het podium bij Heaven Presents', 'Heaven Presents, Kampen', 'meer'),
+           ('dj/2sides-confetti.jpg', 'Confetti en een CO2-kanon boven het publiek bij Heaven Presents', 'Heaven Presents, Kampen', 'w2 meer'),
+           ('dj/2sides-hanzestad.jpg', '2 SIDES achter een verlichte DJ-booth tijdens oud en nieuw bij De Leuke Hanzestad', 'De Leuke Hanzestad, Kampen', 'meer'),
+           ('dj/2sides-majesteit-duo.jpg', 'Jarnick en Remco met Halloween-schmink in de booth van Majesteit', 'Majesteit, Kampen', 'meer'),
+           ('dj/2sides-kamperveen.jpg', 'Remco en Jarnick dansen achter de draaitafels op een tentfeest in Kamperveen', 'Tentfeest, Kamperveen', 'meer'),
+           ('dj/2sides-majesteit-zomer.jpg', 'Remco en Jarnick lachend achter de draaitafels op een zomerfeest bij Majesteit', 'Majesteit, Kampen', 'w2 meer'),
+           ('dj/2sides-majesteit-decks.jpg', 'Over de schouder van 2 SIDES naar de draaitafels en de dansvloer bij Majesteit', 'Majesteit, Kampen', 'w2 meer'),
+           ('dj/2sides-oranje.jpg', '2 SIDES juichen achter de draaitafels in oranje licht bij Heaven Presents', 'Heaven Presents, Kampen', 'w2 meer')],
   opbouw_titel='Zo bouwen we een set op',
   opbouw=[('Moombahton', 'We starten rustig, laag in bpm.'), ('Latin house', 'Het tempo gaat geleidelijk omhoog.'), ('Dance', 'Bekende dance, vaak in een remix.'), ('Nederlandstalig', 'Een paar Nederlandstalige favorieten.'), ('Uptempo', 'Tegen het einde sneller en steviger.')],
   leden=[('Remco', 'Begon op zijn 17e te draaien in kroegen en clubs. Is ook de technicus achter UNITE AV.', 'dj/2sides-remco.jpg'),
@@ -58,7 +66,7 @@ ACTS = [
   lead='PartyRush zijn Remco en Lars, een DJ-duo uit Kampen, samen sinds 2019. We draaien energieke remixen uit de jaren 80, 90, 00, 10 en 20, van alles door elkaar.',
   hero='dj-partyrush.jpg', hero_alt='DJ-duo PartyRush op het podium',
   sinds='2019', stijl='Remixen van de jaren 80 tot nu', vorm='Duo, ook live shows',
-  thema='partyrush', logo='<span class="wm-pr">PARTYRUSH</span>', gespeeld=[], galerij=[],
+  thema='partyrush', logo='<span class="wm-pr">PARTYRUSH</span>', gespeeld=[], galerij=[], plaatsen=[],
   opbouw_titel='Vijf decennia op één avond',
   opbouw=[('Jaren 80', 'Klassiekers, opnieuw geremixt.'), ('Jaren 90', 'Dance en pop uit de jaren 90.'), ('Jaren 00', 'Feesthits van rond 2000.'), ('Jaren 10', 'Grote hits uit de jaren 10.'), ('Jaren 20', 'De hits van nu.')],
   leden=[('Remco', 'Draait al sinds zijn 17e en zorgt bij UNITE AV ook voor licht en geluid.', 'dj-partyrush-remco.jpg'),
@@ -100,10 +108,12 @@ def act_page(a):
     url = f"{BASE}/dj/{a['slug']}/"
     img = f"/fotos/{a['hero']}"
     ld = [{'@context': 'https://schema.org', '@type': 'MusicGroup', 'name': a['naam'], 'url': url, 'description': a['desc'],
-           'image': BASE + img, 'genre': a['genre'], 'foundingDate': a['sinds'],
+           'image': [BASE + img] + [f'{BASE}/fotos/{g[0]}' for g in a['galerij'][:8]], 'genre': a['genre'], 'foundingDate': a['sinds'],
            'foundingLocation': {'@type': 'Place', 'name': 'Kampen'},
            'member': [{'@type': 'Person', 'name': n} for n, _, _ in a['leden']],
            'sameAs': [u for _, _, u in a['links']]},
+          {'@context': 'https://schema.org', '@type': 'Service', 'name': f"DJ-duo {a['naam']} boeken", 'serviceType': 'DJ', 'url': url, 'provider': BIZ,
+           'areaServed': [{'@type': 'City', 'name': x} for x in (a.get('plaatsen') or ['Kampen', 'Zwolle'])]},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'DJ boeken', 'item': BASE + '/dj/'},
@@ -130,12 +140,20 @@ def act_page(a):
     stappen = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(x)}</span></li>' for t, x in a['opbouw'])
     out.append(f'<section class="sec"><h2>{esc(a["opbouw_titel"])}</h2><ol class="flow act-flow">{stappen}</ol></section>')
     if a['galerij']:
-        tegels = ''.join(f'<button type="button" class="dj-tegel {c}" data-full="/fotos/{f}" data-cap="{esc(cap)}"><img src="/fotos/{f[:-4]}-900.jpg" alt="{esc(alt)}" loading="lazy"><span>{esc(cap)}</span></button>' for f, alt, cap, c in a['galerij'])
-        tegels += f'<a class="dj-tegel dj-cta w2" href="#offerte"><strong>Ook zo\'n avond?</strong><span>Boek {esc(a["naam"])}, los of met licht en geluid.</span><i class="btn">Boek {esc(a["naam"])}</i></a>'
-        out.append(f'<section class="sec"><h2>Op het podium</h2><div class="dj-collage">{tegels}</div></section>')
-        out.append('<dialog class="dj-lb" aria-label="Foto"><form method="dialog"><button class="dj-lb-x" aria-label="Sluiten">×</button></form><img alt=""><p></p></dialog>')
+        n_meer = sum(1 for g in a['galerij'] if 'meer' in g[3])
+        tegels = ''.join(f'<button type="button" class="dj-tegel {c}" data-full="/fotos/{f}" data-cap="{esc(cap)}"><img src="/fotos/{f[:-4]}-900.jpg" alt="{esc(alt)}" loading="lazy" decoding="async"><span>{esc(cap)}</span></button>' for f, alt, cap, c in a['galerij'])
+        knop = f'<div class="dj-meer"><button type="button" class="btn ghost" aria-expanded="false" aria-controls="collage">Toon alle {len(a["galerij"])} foto\'s</button></div>' if n_meer else ''
+        out.append(f'<section class="sec"><h2>Op het podium</h2><p class="desc">Van clubs en cafés tot tentfeesten, festivals en feesten op het water. Klik op een foto om hem groot te bekijken.</p><div class="dj-collage" id="collage">{tegels}</div>{knop}</section>')
+        out.append('<dialog class="dj-lb" aria-label="Foto"><button type="button" class="dj-lb-x" aria-label="Sluiten">×</button><button type="button" class="dj-lb-n prev" aria-label="Vorige foto">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="dj-lb-n next" aria-label="Volgende foto">›</button></dialog>')
     if a['gespeeld']:
-        out.append('<section class="sec"><h2>Gedraaid bij onder andere</h2><div class="ideal d-ideal dj-gespeeld">' + ''.join(f'<span>{esc(g)}</span>' for g in a['gespeeld']) + '</div></section>')
+        items = ''.join(f'<li>{esc(g)}</li>' for g in a['gespeeld'])
+        out.append(f'<section class="dj-ticker" aria-label="Gedraaid bij onder andere"><div class="dj-ticker-in"><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div></section>')
+    if a.get('plaatsen'):
+        pl = a['plaatsen']; lijst = ', '.join(pl[:-1]) + ' en ' + pl[-1]
+        out.append(f'''<section class="sec dj-regio"><div><h2>DJ-duo voor feesten in Kampen, Zwolle en omgeving</h2>
+<p>{esc(a['naam'])} komt uit Kampen en draait door heel Overijssel, Flevoland en Gelderland. Van clubavonden en cafés tot tentfeesten, schoolfeesten, bruiloften en feesten op het water. We stonden onder andere in {esc(lijst)}.</p>
+<p>Zoek je een DJ in de buurt van Kampen of Zwolle? Dan zijn we er snel, ook met eigen licht en geluid van UNITE AV.</p></div>
+<ul class="dj-plaatsen">{''.join(f'<li>{esc(x)}</li>' for x in pl)}</ul></section>''')
     if a.get('duo_foto'):
         namen = ' en '.join(n for n, _, _ in a['leden'])
         tekst = ''.join(f'<div class="dj-duo-lid"><strong>{esc(n)}</strong><span>{esc(t)}</span></div>' for n, t, _ in a['leden'])
@@ -202,11 +220,23 @@ def overview():
     (dest / 'index.html').write_text('\n'.join(out), encoding='utf-8')
     return url
 
-LB_JS = '''<script>
-(function(){var d=document.querySelector('.dj-lb');if(!d||!d.showModal)return;var i=d.querySelector('img'),p=d.querySelector('p');
-document.querySelectorAll('.dj-tegel[data-full]').forEach(function(b){b.addEventListener('click',function(){i.src=b.dataset.full;i.alt=b.querySelector('img').alt;p.textContent=b.dataset.cap;d.showModal();});});
-d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
-</script>'''
+DJ_JS = '''(function(){
+var c=document.getElementById('collage'),m=document.querySelector('.dj-meer button');
+if(m&&c){m.addEventListener('click',function(){var o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'Toon minder foto\\'s':m.dataset.t;if(!o)c.scrollIntoView({block:'start'});});m.dataset.t=m.textContent;}
+var d=document.querySelector('.dj-lb');if(!d||!d.showModal)return;
+var i=d.querySelector('img'),p=d.querySelector('figcaption'),t=[].slice.call(document.querySelectorAll('.dj-tegel[data-full]')),k=0;
+function toon(n){k=(n+t.length)%t.length;var b=t[k];i.src=b.dataset.full;i.alt=b.querySelector('img').alt;p.textContent=b.dataset.cap+'  ·  '+(k+1)+' / '+t.length;}
+t.forEach(function(b,n){b.addEventListener('click',function(){toon(n);d.showModal();});});
+d.querySelector('.prev').addEventListener('click',function(){toon(k-1);});
+d.querySelector('.next').addEventListener('click',function(){toon(k+1);});
+d.querySelector('.dj-lb-x').addEventListener('click',function(){d.close();});
+d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')toon(k-1);if(e.key==='ArrowRight')toon(k+1);});
+var x0=null;d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+d.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)toon(k+(dx<0?1:-1));x0=null;});
+d.addEventListener('click',function(e){if(e.target===d)d.close();});
+})();
+'''
+LB_JS = '<script src="/verhuur/assets/dj.js" defer></script>'
 
 CSS = '''
 /* ---------- DJ-acts ---------- */
@@ -271,10 +301,36 @@ CSS = '''
 .dj-cta span::before { display: none; }
 .dj-cta span { position: static; background: none; border: 0; padding: 0; color: #C9CDD1; font-size: 16px; }
 .dj-cta i { font-style: normal; align-self: flex-start; margin-top: 6px; background: var(--act) !important; color: var(--act-on) !important; }
-.dj-lb { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
+.dj-collage .meer { display: none; }
+.dj-collage.open .meer { display: block; animation: djIn .5s ease both; }
+@keyframes djIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.dj-meer { text-align: center; margin-top: 22px; }
+.dj-tegel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,12,.55), rgba(10,10,12,0) 45%); opacity: .7; transition: opacity .3s; pointer-events: none; }
+.dj-tegel:hover::after { opacity: 1; }
+.dj-tegel span { z-index: 1; }
+.act-bg { animation: djKen 24s ease-in-out infinite alternate; transform-origin: 60% 50%; }
+@keyframes djKen { from { transform: scale(1); } to { transform: scale(1.08); } }
+.dj-ticker { margin: 56px 0 8px; overflow: hidden; background: var(--act-bg); border-radius: 18px; padding: 18px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.dj-ticker-in { display: flex; width: max-content; animation: djTick 60s linear infinite; }
+.dj-ticker:hover .dj-ticker-in { animation-play-state: paused; }
+.dj-ticker ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.dj-ticker li { color: #fff; font: 900 22px/1 "Arial Black", Arial, sans-serif; white-space: nowrap; padding: 0 28px; display: flex; align-items: center; gap: 28px; }
+.dj-ticker li::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--act); }
+@keyframes djTick { to { transform: translateX(-50%); } }
+.dj-regio { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center; }
+.dj-regio p { color: var(--grey); font-size: 17px; line-height: 1.6; margin-top: 12px; }
+.dj-plaatsen { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.dj-plaatsen li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; }
+.dj-plaatsen li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--act); }
+@media (prefers-reduced-motion: reduce) { .act-bg, .dj-ticker-in, .dj-collage.open .meer { animation: none; } .dj-ticker-in { width: auto; } .dj-ticker-in ul[aria-hidden] { display: none; } .dj-ticker ul { flex-wrap: wrap; row-gap: 12px; } }
+.dj-lb { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
+.dj-lb figure { margin: 0; }
+.dj-lb figcaption { color: #fff; text-align: center; margin-top: 10px; font-size: 15px; }
+.dj-lb-n { position: fixed; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 34px; line-height: 1; cursor: pointer; }
+.dj-lb-n:hover { background: var(--act); }
+.dj-lb-n.prev { left: 16px; } .dj-lb-n.next { right: 16px; }
 .dj-lb::backdrop { background: rgba(5,5,7,.9); }
 .dj-lb img { max-width: 92vw; max-height: 84vh; display: block; border-radius: 12px; }
-.dj-lb p { color: #fff; text-align: center; margin-top: 10px; }
 .dj-lb-x { position: fixed; top: 16px; right: 20px; font-size: 36px; line-height: 1; color: #fff; background: none; border: 0; cursor: pointer; }
 .dj-duo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: stretch; }
 .dj-duo figure { margin: 0; border-radius: 18px; overflow: hidden; background: #111; }
@@ -292,7 +348,7 @@ CSS = '''
 .act-flow li::before { background: var(--act) !important; color: var(--act-on) !important; }
 .act .dj-link > .ic:first-child { color: var(--act); }
 @media (max-width: 900px) { .act-hero { min-height: 560px; } .act-hero-txt { padding: 28px 22px; } .act-hero::before { background: linear-gradient(0deg, rgba(10,10,12,.95) 0%, rgba(10,10,12,.7) 60%, rgba(10,10,12,.3) 100%); } .dj-collage { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; } .act-flow { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 900px) { .dj-duo, .dj-facts, .dj-links, .dj-leden { grid-template-columns: 1fr; } .dj-lid { grid-template-columns: 120px 1fr; } }
+@media (max-width: 900px) { .dj-regio, .dj-duo, .dj-facts, .dj-links, .dj-leden { grid-template-columns: 1fr; } .dj-lid { grid-template-columns: 120px 1fr; } }
 '''
 
 if __name__ == '__main__':
@@ -301,6 +357,7 @@ if __name__ == '__main__':
     i = t.find('\n/* ---------- DJ-acts')
     if i >= 0: t = t[:i]
     css.write_text(t.rstrip() + '\n' + CSS)
+    (SITE / 'verhuur/assets/dj.js').write_text(DJ_JS, encoding='utf-8')
     urls = [overview()] + [act_page(a) for a in ACTS if a['live']]
     sm = SITE / 'sitemap.xml'; t = sm.read_text()
     for u in urls:

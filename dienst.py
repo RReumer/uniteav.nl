@@ -14,7 +14,7 @@ D = [
  dict(slug='drive-in-show', nav='Drive-in show',
   title='DJ in Kampen huren: drive-in show met licht en geluid | UNITE AV',
   desc='DJ in Kampen nodig? Drive-in show met DJ, licht en geluid in één pakket voor je bruiloft, verjaardag of feest. Wij bouwen op, verzorgen de avond en bouwen af. ★ 5,0 op Google.',
-  kicker='Drive-in show en DJ', h1='DJ en drive-in show voor je feest in Kampen',
+  kicker='Drive-in show en DJ', h1='DJ en drive-in show voor je feest in Kampen, Zwolle en omgeving',
   lead='Een DJ in Kampen of omgeving nodig? Je krijgt DJ, licht en geluid in één pakket. Wij bouwen op, verzorgen de avond en bouwen weer af. Jij hoeft alleen te feesten.',
   hero='g-bruiloft.jpg', hero_alt='Drive-in show met witte DJ-booth en lichtzuilen in een feestzaal',
   form='Drive-in show met DJ',
