@@ -37,6 +37,8 @@ FOTOS = [
  ('2sides-confetti-mix', '44bcb0b8-image.jpg', (0, 0, 1, 1)),
  ('2sides-podium-kampen', 'e80e6fc3-image.jpg', (0, 0, 1, 1)),
  ('2sides-kamperveen', '6658eac9-image.jpg', (0, 0, 1, 1)),
+    ('2sides-anthem-duo', 'c0c53540-image.jpg', (0, 0, 1, 1)),
+ ('2sides-anthem',    '1bf9238e-image.jpg', (0, 0, 1, 1)),
 ]
 for naam, bron, (l, t, r, b) in FOTOS:
     im = ImageOps.exif_transpose(Image.open(U / bron)).convert('RGB')
