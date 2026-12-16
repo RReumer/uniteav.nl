@@ -73,7 +73,7 @@ ACTS = [
   boeken=[('Losse set', 'Een set op jouw feest of event', 'Een half uur, een uur, anderhalf of twee uur: alles kan. Een energieke set vol remixen van de jaren 80 tot de hits van nu.', ['30 minuten', '1 uur', '1,5 uur', '2 uur']),
           ('Hele avond', 'Van de eerste tot de laatste plaat', 'Voor allerlei feesten: privé, in cafés, kroegen en clubs. We lezen de zaal en draaien wat het publiek wil horen. Alles is mogelijk.', ['Jaren 80 en 90', 'Jaren 00 en 10', 'Hits van nu', 'Nederlandstalig', 'House', 'Hardstyle'])],
   thema='partyrush', logo='<img src="/fotos/dj/partyrush-logo.png" alt="PartyRush" width="130" height="144">',
-  gespeeld=['Hanzefestival, Kampen', 'Kamper Uit, Kampen', 'Barbaars, Kampen', 'Tentfeest oud en nieuw, IJsselmuiden', 'The Rits, Hengelo'],
+  gespeeld=['Hanzefestival, Kampen', 'Kamper Uit, Kampen', 'Barbaars, Kampen', 'Loods, Kampen', 'Tentfeest oud en nieuw, IJsselmuiden', 'The Rits, Hengelo'],
   galerij=[('dj/partyrush-kamperuit-duo.jpg', 'Remco en Lars van PartyRush arm in arm achter de draaitafels, met oranje pixel tubes', 'Kamper Uit, Kampen', ''),
           ('dj/partyrush-hanze-podium.jpg', 'PartyRush op het grote podium van het Hanzefestival', 'Hanzefestival, Kampen', ''),
           ('dj/partyrush-tent-publiek.jpg', 'PartyRush vanaf het podium met een volle feesttent voor zich', 'Tentfeest oud en nieuw, IJsselmuiden', ''),
