@@ -624,17 +624,22 @@ main :is(p, li, dd, td) a:not([class]):not(.crumbs a):not(nav a):is(:hover, :foc
 .dj-duo figure { margin: 0; border-radius: 18px; overflow: hidden; background: #111; position: relative; }
 .dj-spot, .dj-naam { position: absolute; pointer-events: none; opacity: 0; transition: opacity .5s ease, transform .5s ease; }
 .dj-spot { inset: 0; }
-.dj-spot.s1 { background: radial-gradient(ellipse 24% 62% at 33% 52%, rgba(249,65,68,0) 40%, rgba(249,65,68,.13) 72%, rgba(249,65,68,0) 100%), linear-gradient(90deg, rgba(10,10,12,0) 46%, rgba(10,10,12,.45) 64%); }
-.dj-spot.s2 { background: radial-gradient(ellipse 24% 62% at 72% 52%, rgba(249,65,68,0) 40%, rgba(249,65,68,.13) 72%, rgba(249,65,68,0) 100%), linear-gradient(270deg, rgba(10,10,12,0) 46%, rgba(10,10,12,.45) 64%); }
+.dj-spot.s1 { background: radial-gradient(ellipse 24% 62% at var(--p1) 52%, transparent 40%, color-mix(in srgb, var(--act) 13%, transparent) 72%, transparent 100%), linear-gradient(90deg, rgba(10,10,12,0) 46%, rgba(10,10,12,.45) 64%); }
+.dj-spot.s2 { background: radial-gradient(ellipse 24% 62% at var(--p2) 52%, transparent 40%, color-mix(in srgb, var(--act) 13%, transparent) 72%, transparent 100%), linear-gradient(270deg, rgba(10,10,12,0) 46%, rgba(10,10,12,.45) 64%); }
 .dj-hot { position: absolute; top: 0; bottom: 0; width: 48%; cursor: default; }
 .dj-hot.h1 { left: 4%; } .dj-hot.h2 { right: 4%; }
 .dj-naam { bottom: 16px; transform: translateY(8px); background: var(--act); color: var(--act-on); font: 900 15px/1 "Arial Black", Arial, sans-serif; padding: 8px 14px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
-.dj-naam.n1 { left: 24%; } .dj-naam.n2 { left: 62%; }
+.dj-naam.n1 { left: var(--n1); } .dj-naam.n2 { left: var(--n2); }
+.dj-duo { --p1: 33%; --p2: 72%; --n1: 24%; --n2: 62%; }
+.act-partyrush .dj-duo { --p2: 67%; --n2: 59%; }
+.act-partyrush .act-logo img { height: 140px; }
+.act-partyrush .act-bg { object-position: 80% 50%; }
+@media (max-width: 700px) { .act-partyrush .act-logo img { height: 100px; } }
 .dj-duo-lid { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; cursor: default; outline: none; }
 .dj-duo:has(.l1:hover, .l1:focus, .h1:hover) .s1, .dj-duo:has(.l1:hover, .l1:focus, .h1:hover) .n1,
 .dj-duo:has(.l2:hover, .l2:focus, .h2:hover) .s2, .dj-duo:has(.l2:hover, .l2:focus, .h2:hover) .n2 { opacity: 1; transform: none; }
 .dj-duo:has(.h1:hover) .l1, .dj-duo-lid.l1:hover, .dj-duo-lid.l1:focus,
-.dj-duo:has(.h2:hover) .l2, .dj-duo-lid.l2:hover, .dj-duo-lid.l2:focus { transform: translateY(-3px); border-color: var(--act); box-shadow: 0 0 0 1px var(--act), 0 14px 34px rgba(249,65,68,.22); }
+.dj-duo:has(.h2:hover) .l2, .dj-duo-lid.l2:hover, .dj-duo-lid.l2:focus { transform: translateY(-3px); border-color: var(--act); box-shadow: 0 0 0 1px var(--act), 0 14px 34px color-mix(in srgb, var(--act) 22%, transparent); }
 @media (prefers-reduced-motion: reduce) { .dj-spot, .dj-naam, .dj-duo-lid { transition: none; } }
 .dj-duo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dj-duo-txt { display: grid; gap: 16px; }
