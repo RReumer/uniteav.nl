@@ -312,7 +312,7 @@ CSS = '''
 /* Eigen kleuren per act, binnen de UNITE AV-pagina */
 .act-2-sides { --act: #F94144; --act-deep: #C02B0A; --act-bg: #141515; --act-on: #FFFFFF; }
 .act-partyrush { --act: #FFA200; --act-deep: #B86E00; --act-bg: #1C1408; --act-on: #1C1408; }
-.act main { --cyan: var(--act); --cyan-deep: var(--act-deep); }
+.act main { --cyan: var(--act); --cyan-deep: var(--act-deep); --link-on: var(--act-on); }
 .act main .btn:not(.ghost) { background: var(--act); color: var(--act-on); }
 .act-hero { position: relative; overflow: hidden; border-radius: 28px; background: var(--act-bg); color: #fff; min-height: 600px; display: flex; align-items: flex-end; margin-top: 8px; isolation: isolate; }
 .act-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
