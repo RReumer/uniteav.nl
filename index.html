@@ -641,6 +641,17 @@
 /* menu met DJ boeken: niet laten afbreken op middelgrote schermen */
 .nav ul a { white-space: nowrap; }
 @media (min-width: 901px) and (max-width: 1180px) { .nav ul { gap: 18px; } .nav ul a { font-size: 15px; } }
+/* ---------- Linkjes in lopende tekst (accentlijn) ---------- */
+main :is(p, li, dd, td) a:not([class]):not(.crumbs a):not(nav a) {
+  color: var(--ink); font-weight: bold; text-decoration: none;
+  background: linear-gradient(var(--cyan), var(--cyan)) 0 100% / 100% 2px no-repeat;
+  padding: 0 2px 2px; margin: 0 -2px; border-radius: 3px;
+  transition: background-size .25s ease, color .25s ease;
+}
+main :is(p, li, dd, td) a:not([class]):not(.crumbs a):not(nav a):is(:hover, :focus-visible) {
+  background-size: 100% 100%; color: var(--link-on, #08171A); outline: none;
+}
+@media (prefers-reduced-motion: reduce) { main :is(p, li, dd, td) a:not([class]) { transition: none; } }
 </style>
 </head>
 <body>

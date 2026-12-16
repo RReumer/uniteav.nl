@@ -483,6 +483,18 @@ footer { margin-top: clamp(56px, 7vw, 96px); background: #111418; color: rgba(25
 .p-review p { font-size: 19px; line-height: 1.5; margin: 0 0 10px; }
 .p-review cite { font-style: normal; color: var(--grey); font-size: 14px; }
 
+/* ---------- Linkjes in lopende tekst (accentlijn) ---------- */
+main :is(p, li, dd, td) a:not([class]):not(.crumbs a):not(nav a) {
+  color: var(--ink); font-weight: bold; text-decoration: none;
+  background: linear-gradient(var(--cyan), var(--cyan)) 0 100% / 100% 2px no-repeat;
+  padding: 0 2px 2px; margin: 0 -2px; border-radius: 3px;
+  transition: background-size .25s ease, color .25s ease;
+}
+main :is(p, li, dd, td) a:not([class]):not(.crumbs a):not(nav a):is(:hover, :focus-visible) {
+  background-size: 100% 100%; color: var(--link-on, #08171A); outline: none;
+}
+@media (prefers-reduced-motion: reduce) { main :is(p, li, dd, td) a:not([class]) { transition: none; } }
+
 /* ---------- DJ-acts ---------- */
 /* menu met DJ boeken: niet laten afbreken op middelgrote schermen */
 .nav ul a { white-space: nowrap; }
@@ -517,7 +529,7 @@ footer { margin-top: clamp(56px, 7vw, 96px); background: #111418; color: rgba(25
 /* Eigen kleuren per act, binnen de UNITE AV-pagina */
 .act-2-sides { --act: #F94144; --act-deep: #C02B0A; --act-bg: #141515; --act-on: #FFFFFF; }
 .act-partyrush { --act: #FFA200; --act-deep: #B86E00; --act-bg: #1C1408; --act-on: #1C1408; }
-.act main { --cyan: var(--act); --cyan-deep: var(--act-deep); }
+.act main { --cyan: var(--act); --cyan-deep: var(--act-deep); --link-on: var(--act-on); }
 .act main .btn:not(.ghost) { background: var(--act); color: var(--act-on); }
 .act-hero { position: relative; overflow: hidden; border-radius: 28px; background: var(--act-bg); color: #fff; min-height: 600px; display: flex; align-items: flex-end; margin-top: 8px; isolation: isolate; }
 .act-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
