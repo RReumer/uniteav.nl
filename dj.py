@@ -81,6 +81,7 @@ ACTS = [
           ('dj/partyrush-kamperuit-arm.jpg', 'Remco en Lars van PartyRush met de armen omhoog onder de tent', 'Kamper Uit, Kampen', ''),
           ('dj/partyrush-hanze-duo.jpg', 'Remco en Lars lachen naar de camera bij de DJ-booth op het Hanzefestival', 'Hanzefestival, Kampen', ''),
           ('dj/partyrush-loods-vlam.jpg', 'PartyRush achter de DJ-booth tussen twee vlammenwerpers', 'Loods, Kampen', ''),
+          ('dj/partyrush-tent-duo.jpg', 'Remco en Lars juichen achter de draaitafels in de feesttent, in blauw licht', 'Tentfeest oud en nieuw, IJsselmuiden', ''),
           ('dj/partyrush-tent-podium.jpg', 'Remco en Lars op het podium in de feesttent', 'Tentfeest oud en nieuw, IJsselmuiden', ''),
           ('dj/partyrush-hanze-mic.jpg', 'Lars met de microfoon op het podium, Remco achter de booth', 'Hanzefestival, Kampen', ''),
           ('dj/partyrush-kamperuit-wijs.jpg', 'Remco en Lars wijzen naar het publiek', 'Kamper Uit, Kampen', ''),

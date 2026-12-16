@@ -32,6 +32,10 @@ for naam, bron, (l, t, r, b), rot in FOTOS:
     W, H = im.size
     im = im.crop((round(l*W), round(t*H), round(r*W), round(b*H)))
     opslaan(im, naam); print(naam, im.size)
+# RAW-foto (Sony ARW)
+import rawpy
+raw = Image.fromarray(rawpy.imread(str(U / '_DSC3823.ARW')).postprocess(use_camera_wb=True))
+opslaan(raw, 'partyrush-tent-duo'); print('partyrush-tent-duo', raw.size)
 # logo: transparant, bijgesneden
 lg = Image.open(U / '22232880-image.png').convert('RGBA'); lg = lg.crop(lg.getbbox())
 lg.thumbnail((600, 600), Image.LANCZOS); lg.save(OUT / 'partyrush-logo.png', optimize=True); print('logo', lg.size)
