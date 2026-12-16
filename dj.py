@@ -66,14 +66,31 @@ ACTS = [
  dict(slug='partyrush', naam='PartyRush', kort='PartyRush',
   title='PartyRush boeken: DJ-duo met hits van de jaren 80 tot nu | UNITE AV',
   desc='Boek PartyRush, het DJ-duo van Remco en Lars uit Kampen. Energieke remixen van de jaren 80 tot nu, voor feesten, cafés, clubs en bruiloften door heel Nederland.',
-  live=True, duo_foto=None, kicker='DJ-duo uit Kampen', h1='PartyRush: van de jaren 80 tot de hits van nu',
+  live=True, duo_foto='dj/partyrush-duo.jpg', kicker='DJ-duo uit Kampen', h1='PartyRush: van de jaren 80 tot de hits van nu',
   lead='PartyRush zijn Remco en Lars, een DJ-duo uit Kampen, samen sinds 2019. We draaien energieke remixen uit de jaren 80, 90, 00, 10 en 20, van alles door elkaar. Een set of de hele avond: alles kan.',
-  hero='dj/partyrush-hero.jpg', hero_alt='Gouden lichtbundels boven een donkere dansvloer',
+  hero='dj/partyrush-hero.jpg', hero_alt='Remco en Lars van PartyRush achter de DJ-booth, met een vlammenwerper ernaast',
   sinds='2019', stijl='Remixen van de jaren 80 tot nu', vorm='Duo, ook live shows',
   boeken=[('Losse set', 'Een set op jouw feest of event', 'Een half uur, een uur, anderhalf of twee uur: alles kan. Een energieke set vol remixen van de jaren 80 tot de hits van nu.', ['30 minuten', '1 uur', '1,5 uur', '2 uur']),
           ('Hele avond', 'Van de eerste tot de laatste plaat', 'Voor allerlei feesten: privé, in cafés, kroegen en clubs. We lezen de zaal en draaien wat het publiek wil horen. Alles is mogelijk.', ['Jaren 80 en 90', 'Jaren 00 en 10', 'Hits van nu', 'Nederlandstalig', 'House', 'Hardstyle'])],
-  thema='partyrush', logo='<span class="wm-pr">PARTYRUSH</span>', gespeeld=[], galerij=[], plaatsen=['Kampen'],
-  regio_extra='Van een feest om de hoek tot een feest aan de andere kant van het land.',
+  thema='partyrush', logo='<img src="/fotos/dj/partyrush-logo.png" alt="PartyRush" width="130" height="144">',
+  gespeeld=['Hanzefestival, Kampen', 'Kamper Uit, Kampen', 'Barbaars, Kampen', 'Tentfeest oud en nieuw, IJsselmuiden', 'The Rits, Hengelo'],
+  galerij=[('dj/partyrush-kamperuit-duo.jpg', 'Remco en Lars van PartyRush arm in arm achter de draaitafels, met oranje pixel tubes', 'Kamper Uit, Kampen', ''),
+          ('dj/partyrush-hanze-podium.jpg', 'PartyRush op het grote podium van het Hanzefestival', 'Hanzefestival, Kampen', ''),
+          ('dj/partyrush-tent-publiek.jpg', 'PartyRush vanaf het podium met een volle feesttent voor zich', 'Tentfeest oud en nieuw, IJsselmuiden', ''),
+          ('dj/partyrush-rits-duo.jpg', 'Remco wijst naar het publiek vanuit de DJ-booth van The Rits', 'The Rits, Hengelo', ''),
+          ('dj/partyrush-kamperuit-arm.jpg', 'Remco en Lars van PartyRush met de armen omhoog onder de tent', 'Kamper Uit, Kampen', ''),
+          ('dj/partyrush-hanze-duo.jpg', 'Remco en Lars lachen naar de camera bij de DJ-booth op het Hanzefestival', 'Hanzefestival, Kampen', ''),
+          ('dj/partyrush-loods-vlam.jpg', 'PartyRush achter de DJ-booth tussen twee vlammenwerpers', 'Loods, Kampen', ''),
+          ('dj/partyrush-tent-podium.jpg', 'Remco en Lars op het podium in de feesttent', 'Tentfeest oud en nieuw, IJsselmuiden', ''),
+          ('dj/partyrush-hanze-mic.jpg', 'Lars met de microfoon op het podium, Remco achter de booth', 'Hanzefestival, Kampen', ''),
+          ('dj/partyrush-kamperuit-wijs.jpg', 'Remco en Lars wijzen naar het publiek', 'Kamper Uit, Kampen', ''),
+          ('dj/partyrush-rits-decks.jpg', 'Remco achter de draaitafels in The Rits', 'The Rits, Hengelo', ''),
+          ('dj/partyrush-barbaars.jpg', 'PartyRush in rood licht achter de draaitafels', 'Barbaars, Kampen', ''),
+          ('dj/partyrush-loods.jpg', 'Remco en Lars in actie achter de booth, met vlammen ernaast', 'Loods, Kampen', '')],
+  plaatsen=['Kampen', 'IJsselmuiden', 'Hengelo'],
+  podium_tekst='Van feestcafés en festivals tot tentfeesten en straatfeesten.', gespeeld_tekst='Van feestcafés en festivals tot tentfeesten',
+  regio_soorten='Van feestcafés en clubs tot tentfeesten, festivals, bruiloften en privéfeesten.',
+  regio_extra='Van een feesttent om de hoek tot een feestcafé in Hengelo: we stonden al op allerlei plekken.',
   opbouw_titel='Vijf decennia op één avond',
   opbouw=[('Jaren 80', 'Klassiekers, opnieuw geremixt.'), ('Jaren 90', 'Dance en pop uit de jaren 90.'), ('Jaren 00', 'Feesthits van rond 2000.'), ('Jaren 10', 'Grote hits uit de jaren 10.'), ('Jaren 20', 'De hits van nu.')],
   leden=[('Remco', 'Draait al sinds zijn 17e en zorgt bij UNITE AV ook voor licht en geluid.', ''),
@@ -183,20 +200,20 @@ def act_page(a):
     if a['galerij']:
         n_meer = sum(1 for g in a['galerij'] if 'meer' in g[3])
         tegels = ''.join(f'<figure class="dj-tegel"><img src="/fotos/{f[:-4]}-900.jpg" alt="{esc(alt)}" width="{maat(f)[0]}" height="{maat(f)[1]}" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure>' for f, alt, cap, c in a['galerij'])
-        out.append(f'<section class="sec"><h2>Op het podium</h2><p class="desc">Van clubs en cafés tot tentfeesten, festivals en feesten op het water. </p><div class="dj-collage" id="collage">{tegels}</div></section>')
+        out.append(f'<section class="sec"><h2>Op het podium</h2><p class="desc">{esc(a.get("podium_tekst", "Van clubs en cafés tot tentfeesten, festivals en feesten op het water."))}</p><div class="dj-collage" id="collage">{tegels}</div></section>')
     soorten = [('Bruiloften', 'Van de openingsdans tot de laatste plaat'), ('Privéfeesten', 'Thuis, in de tuin of in een zaal'),
                ('Clubavonden', 'Een volle dansvloer tot sluitingstijd'), ('Verjaardagen', 'Van een klein feest tot een groot jubileum'),
                ('Afterparty\'s', 'Na het diner, de show of de uitreiking'), ('Tentfeesten', 'Dorpsfeest, buurtfeest of oud en nieuw'), ('Schoolfeesten', 'Gala, eindfeest of schoolfeest')]
     kaartjes = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(x)}</span></li>' for t, x in soorten) + f'<li class="dj-soort-cta"><a class="dj-soort-link" href="#offerte"><strong>Jouw feest?</strong><span>Boek {esc(a["naam"])} →</span></a></li>'
     soortblok = f'<div class="dj-soorten"><p class="dj-label">{"En daarnaast" if a["gespeeld"] else "Voor elk feest"}</p><h3>Talloze bruiloften, privéfeesten, clubavonden, verjaardagen en afterparty\'s</h3><p>Elk feest is anders, en dat hoor je terug in onze set. We lezen de zaal, spelen in op het publiek en zorgen dat de dansvloer vol blijft.</p><ul>{kaartjes}</ul></div>'
     if a['gespeeld']:
-        out.append('<section class="sec"><h2>Gedraaid bij onder andere</h2><p class="desc">Van clubs en festivals tot feesten op het water: hier stonden we de afgelopen jaren achter de draaitafels.</p><ul class="dj-gespeeld">' + ''.join(f'<li>{esc(g)}</li>' for g in a['gespeeld']) + '</ul>' + soortblok + '</section>')
+        out.append('<section class="sec"><h2>Gedraaid bij onder andere</h2><p class="desc">' + esc(a.get('gespeeld_tekst', 'Van clubs en festivals tot feesten op het water')) + ': hier stonden we de afgelopen jaren achter de draaitafels.</p><ul class="dj-gespeeld">' + ''.join(f'<li>{esc(g)}</li>' for g in a['gespeeld']) + '</ul>' + soortblok + '</section>')
     else:
         out.append(f'<section class="sec">{soortblok}</section>')
     if a.get('plaatsen'):
         pl = a['plaatsen']; lijst = ', '.join(pl[:-1]) + ' en ' + pl[-1]
         out.append(f'''<section class="sec dj-regio"><div><h2>DJ-duo uit Kampen, te boeken door heel Nederland</h2>
-<p>{esc(a['naam'])} komt uit Kampen, maar draait door heel Nederland en ook over de grens. Van clubavonden en cafés tot tentfeesten, schoolfeesten, bruiloften en feesten op het water. {esc(a.get('regio_extra', 'Van een volle club in Kampen tot een feest aan de andere kant van het land: we stonden onder andere in Dronten, Steenwijk en Apeldoorn.'))}</p>
+<p>{esc(a['naam'])} komt uit Kampen, maar draait door heel Nederland en ook over de grens. {esc(a.get('regio_soorten', 'Van clubavonden en cafés tot tentfeesten, schoolfeesten, bruiloften en feesten op het water.'))} {esc(a.get('regio_extra', 'Van een volle club in Kampen tot een feest aan de andere kant van het land: we stonden onder andere in Dronten, Steenwijk en Apeldoorn.'))}</p>
 <p>Waar je feest ook is: we komen naar je toe, desgewenst met eigen licht en geluid van UNITE AV.</p></div>
 {nl_kaart()}</section>''')
     if a.get('duo_foto'):
@@ -412,17 +429,22 @@ CSS = '''
 .dj-duo figure { margin: 0; border-radius: 18px; overflow: hidden; background: #111; position: relative; }
 .dj-spot, .dj-naam { position: absolute; pointer-events: none; opacity: 0; transition: opacity .5s ease, transform .5s ease; }
 .dj-spot { inset: 0; }
-.dj-spot.s1 { background: radial-gradient(ellipse 24% 62% at 33% 52%, rgba(249,65,68,0) 40%, rgba(249,65,68,.13) 72%, rgba(249,65,68,0) 100%), linear-gradient(90deg, rgba(10,10,12,0) 46%, rgba(10,10,12,.45) 64%); }
-.dj-spot.s2 { background: radial-gradient(ellipse 24% 62% at 72% 52%, rgba(249,65,68,0) 40%, rgba(249,65,68,.13) 72%, rgba(249,65,68,0) 100%), linear-gradient(270deg, rgba(10,10,12,0) 46%, rgba(10,10,12,.45) 64%); }
+.dj-spot.s1 { background: radial-gradient(ellipse 24% 62% at var(--p1) 52%, transparent 40%, color-mix(in srgb, var(--act) 13%, transparent) 72%, transparent 100%), linear-gradient(90deg, rgba(10,10,12,0) 46%, rgba(10,10,12,.45) 64%); }
+.dj-spot.s2 { background: radial-gradient(ellipse 24% 62% at var(--p2) 52%, transparent 40%, color-mix(in srgb, var(--act) 13%, transparent) 72%, transparent 100%), linear-gradient(270deg, rgba(10,10,12,0) 46%, rgba(10,10,12,.45) 64%); }
 .dj-hot { position: absolute; top: 0; bottom: 0; width: 48%; cursor: default; }
 .dj-hot.h1 { left: 4%; } .dj-hot.h2 { right: 4%; }
 .dj-naam { bottom: 16px; transform: translateY(8px); background: var(--act); color: var(--act-on); font: 900 15px/1 "Arial Black", Arial, sans-serif; padding: 8px 14px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
-.dj-naam.n1 { left: 24%; } .dj-naam.n2 { left: 62%; }
+.dj-naam.n1 { left: var(--n1); } .dj-naam.n2 { left: var(--n2); }
+.dj-duo { --p1: 33%; --p2: 72%; --n1: 24%; --n2: 62%; }
+.act-partyrush .dj-duo { --p2: 67%; --n2: 59%; }
+.act-partyrush .act-logo img { height: 140px; }
+.act-partyrush .act-bg { object-position: 80% 50%; }
+@media (max-width: 700px) { .act-partyrush .act-logo img { height: 100px; } }
 .dj-duo-lid { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; cursor: default; outline: none; }
 .dj-duo:has(.l1:hover, .l1:focus, .h1:hover) .s1, .dj-duo:has(.l1:hover, .l1:focus, .h1:hover) .n1,
 .dj-duo:has(.l2:hover, .l2:focus, .h2:hover) .s2, .dj-duo:has(.l2:hover, .l2:focus, .h2:hover) .n2 { opacity: 1; transform: none; }
 .dj-duo:has(.h1:hover) .l1, .dj-duo-lid.l1:hover, .dj-duo-lid.l1:focus,
-.dj-duo:has(.h2:hover) .l2, .dj-duo-lid.l2:hover, .dj-duo-lid.l2:focus { transform: translateY(-3px); border-color: var(--act); box-shadow: 0 0 0 1px var(--act), 0 14px 34px rgba(249,65,68,.22); }
+.dj-duo:has(.h2:hover) .l2, .dj-duo-lid.l2:hover, .dj-duo-lid.l2:focus { transform: translateY(-3px); border-color: var(--act); box-shadow: 0 0 0 1px var(--act), 0 14px 34px color-mix(in srgb, var(--act) 22%, transparent); }
 @media (prefers-reduced-motion: reduce) { .dj-spot, .dj-naam, .dj-duo-lid { transition: none; } }
 .dj-duo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dj-duo-txt { display: grid; gap: 16px; }
