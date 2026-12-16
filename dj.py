@@ -472,6 +472,7 @@ if __name__ == '__main__':
     i = t.find('\n/* ---------- DJ-acts')
     if i >= 0: t = t[:i]
     css.write_text(t.rstrip() + '\n' + CSS)
+    CSSV = hashlib.md5(css.read_bytes()).hexdigest()[:8]  # hele bestand, zodat elke CSS-wijziging de cache breekt
     urls = [overview()] + [act_page(a) for a in ACTS if a['live']]
     sm = SITE / 'sitemap.xml'; t = sm.read_text()
     for u in urls:

@@ -179,7 +179,7 @@ def page(d):
         cards = ''.join(f'''<a class="card" href="/verhuur/{P[r]['slug']}/"><div class="v"><img src="/verhuur/img/{P[r]['slug']}-600.jpg" width="600" height="600" alt="{esc(P[r]['h1'])}" loading="lazy"></div><div class="b"><small>{esc(P[r]['kind'])}</small><strong>{esc(P[r]['h1'])}</strong></div></a>''' for r in d['rel'])
         out.append(f'<section class="sec"><div class="sec-head"><h2>Apparatuur die we gebruiken</h2><a class="more-link" href="/verhuur/">Bekijk alle verhuur {ic("arrow")}</a></div><div class="rel">{cards}</div></section>')
     chips = ''.join(f'<span>{p}</span>' for p in PLAATSEN)
-    out.append(f'''<section class="sec d-area"><div><h2>Vanuit Kampen, door heel Nederland</h2><p class="desc">Het meeste werk doen we in Overijssel, Flevoland en Gelderland. Maar voor een goed feest of een productie rijden we net zo makkelijk naar de Randstad, Limburg of Zeeland.</p></div><div class="places">{chips}<span class="more">en verder</span></div></section>''')
+    out.append(f'''<section class="sec d-area"><div><h2>Door heel Nederland</h2><p class="desc">Het meeste werk doen we in Overijssel, Flevoland en Gelderland. Maar voor een goed feest of een productie rijden we net zo makkelijk naar de Randstad, Limburg of Zeeland.</p></div><div class="places">{chips}<span class="more">en verder</span></div></section>''')
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in d['faq'])
     out.append(f'<section class="sec"><h2>Veelgestelde vragen</h2><div class="d-faq">{faq}</div></section>')
     offer = gen.offer_html(d['form'], '', d['kicker'], 'x')
