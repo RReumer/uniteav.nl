@@ -1,0 +1,159 @@
+{
+ "slug": "stroom-in-een-schuur-of-tent",
+ "status": "concept",
+ "datum": "2026-12-21",
+ "leestijd": 5,
+ "categorie": "Stroom",
+ "kort": "Stroom in een schuur of tent",
+ "title": "Stroom in een schuur of tent: waar let je op? | UNITE AV",
+ "desc": "Een feest in een schuur of tent? Zo zorg je dat de stroom het volhoudt: hoeveel groepen je nodig hebt, wat apparatuur verbruikt en hoe je veilig aansluit.",
+ "h1": "Stroom in een schuur of tent: waar let je op?",
+ "intro": "Het is tien uur, de dansvloer staat vol en dan wordt het ineens stil en donker. Iemand heeft de frituurpan aangezet op dezelfde groep als de speakers. In een schuur of tent is stroom vaak het zwakke punt. Met een beetje voorbereiding voorkom je dat.",
+ "foto": "g-manege.jpg",
+ "foto_alt": "Grote hal met licht in paars en wit",
+ "body": [
+  {
+   "t": "h2",
+   "x": "1. Weet wat er is"
+  },
+  {
+   "t": "p",
+   "x": "Begin bij de bron. Een schuur heeft vaak maar een paar stopcontacten, soms allemaal op één groep. Bij een tent op een veld is er soms helemaal niets. Loop daarom vooraf langs en zoek het uit:"
+  },
+  {
+   "t": "check",
+   "items": [
+    "Waar zit de meterkast of verdeelkast, en hoeveel groepen zijn er?",
+    "Welke stopcontacten horen bij welke groep? Zet om de beurt een groep uit en kijk wat er uitvalt.",
+    "Zit er een aardlekschakelaar op? Die hoort er te zijn, zeker als het vochtig is.",
+    "Hoe ver is het van de stroom naar de plek van de DJ, het licht en de bar?",
+    "Wie gebruikt er nog meer stroom: catering, kachels, verlichting van de schuur zelf?"
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "2. Hoeveel kan één groep aan?"
+  },
+  {
+   "t": "p",
+   "x": "Een gewone groep in Nederland is meestal 16 ampère. Dat is op papier ruim 3.600 watt. Houd in de praktijk zo’n 3.000 watt aan als bovengrens, want sommige apparaten trekken bij het aanzetten of bij een harde bas even meer. Twijfel je wat een groep aankan? Vraag het de eigenaar van de schuur of de verhuurder van de tent."
+  },
+  {
+   "t": "p",
+   "x": "Alles wat je via stekkerdozen of verdelers aan elkaar koppelt, zit op dezelfde groep. Dus ook die tweede haspel achter de bar."
+  },
+  {
+   "t": "h2",
+   "x": "3. Wat verbruikt wat?"
+  },
+  {
+   "t": "p",
+   "x": "Licht en geluid zijn vaak niet de grootste verbruikers. Moderne LED-verlichting is zuinig. Wat de stop eruit laat slaan, zijn meestal apparaten die warmte maken."
+  },
+  {
+   "t": "table",
+   "kop": ["Apparaat", "Verbruik"],
+   "rijen": [
+    ["[Flat par 7×18W](/verhuur/flat-par-7x18w-rgbwa-uv/)", "126 W"],
+    ["[Moving head wash](/verhuur/moving-head-wash-7x12w-rgbw/)", "84 W"],
+    ["[COB blinder](/verhuur/cob-blinder-2x100w/)", "200 W"],
+    ["[Accu par](/verhuur/accu-par-rgbwa-uv/)", "Geen stroom tijdens het feest, alleen laden vooraf"],
+    ["Terrasheater of elektrische kachel", "Vaak 2.000 W of meer"],
+    ["Koffieapparaat, waterkoker, frituur", "Vaak 2.000 W of meer per stuk"]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Je ziet het meteen: tien flat pars samen verbruiken minder dan één waterkoker. Het verbruik van speakers wisselt met het volume. Het vermogen dat op een speaker staat, is wat de versterker maximaal kan leveren, niet wat hij continu uit het stopcontact trekt. Toch wil je geluid nooit delen met een kachel of de keuken."
+  },
+  {
+   "t": "h2",
+   "x": "4. Verdeel slim over de groepen"
+  },
+  {
+   "t": "p",
+   "x": "De belangrijkste regel: geluid en licht op een eigen groep, catering en verwarming op een andere. Valt de keuken uit, dan gaat het feest gewoon door. Valt de muziek uit, dan staat iedereen stil."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Groep 1: geluid en de DJ-set.",
+    "Groep 2: licht. Bij weinig licht kan dit samen met geluid, zolang je ruim onder de grens blijft.",
+    "Groep 3 en verder: bar, koffie, keuken, kachels.",
+    "Is er maar één groep? Laat dan de kachels en frituur weg, of regel extra stroom."
+   ]
+  },
+  {
+   "t": "tip",
+   "kop": "Tip",
+   "x": "Plak een stukje tape met het groepnummer op elk stopcontact dat je gebruikt. Slaat er toch iets uit, dan weet je meteen welke schakelaar je zoekt."
+  },
+  {
+   "t": "h2",
+   "x": "5. Kabels: geen haspels op de rol"
+  },
+  {
+   "t": "p",
+   "x": "Een kabelhaspel die nog opgerold is, wordt warm als er veel stroom doorheen gaat. Rol hem altijd helemaal af. Nog beter: gebruik kabels in de lengte die je nodig hebt."
+  },
+  {
+   "t": "p",
+   "x": "Wij werken met [powerCON TRUE1-kabels](/verhuur/kabels-powercon-true1/) van 2,5 mm² in vaste lengtes. Ze vergrendelen, dus niemand trekt per ongeluk een stekker los. Met een [stroomverdeler](/verhuur/stroomverdeler-true1-4x-schuko/) heb je vier gewone stopcontacten op de plek waar je ze nodig hebt, en lus je door naar de volgende verdeler. Onthoud wel: alles wat je doorlust, zit nog steeds op één groep."
+  },
+  {
+   "t": "p",
+   "x": "Waar gasten lopen, leg je de kabels in een [kabelbrug](/verhuur/kabelbrug-2-kanalen/). Zo struikelt niemand en rijdt de cateraar er niet met een kar overheen."
+  },
+  {
+   "t": "h2",
+   "x": "6. Vocht, stof en een aggregaat"
+  },
+  {
+   "t": "p",
+   "x": "Een schuur is vaak stoffig, een tent ’s avonds vochtig door condens. Leg verdelers en stekkers daarom niet op de grond, maar op een krat, tafel of in de DJ-booth. Laat ze ook niet in het stro of onder een tentzijl liggen waar water langs loopt."
+  },
+  {
+   "t": "p",
+   "x": "Geen stroom op de locatie? Dan is een aggregaat een optie. Huur die bij een gespecialiseerd bedrijf, laat ze uitrekenen welk formaat je nodig hebt en zet hem op afstand van de gasten, vanwege geluid en uitlaatgassen. Voor een kleiner feest kun je ook kiezen voor accu. Bij het kerstevenement van [Hanze1898 in Kampen](/projecten/hanze1898-kampen/) stonden 16 [accu pars](/verhuur/accu-par-rgbwa-uv/) in en rond de tent, zonder één stroomkabel over het terras. Met een [accu speaker](/verhuur/electro-voice-everse-8/) heb je ook muziek zonder stopcontact."
+  },
+  {
+   "t": "h2",
+   "x": "Kort samengevat"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Zoek vooraf uit hoeveel groepen er zijn en welke stopcontacten erbij horen.",
+    "Reken met ongeveer 3.000 watt per groep.",
+    "Geluid en licht nooit op dezelfde groep als kachels, koffie of keuken.",
+    "Haspels helemaal afrollen, of beter: vaste kabels en verdelers.",
+    "Kabels over looproutes in een kabelbrug, stekkers van de grond."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Een feest in een schuur of tent? We kijken graag mee naar de stroom, de opstelling en wat je nodig hebt. Huur alleen de spullen, of laat ons alles opbouwen met een [technicus](/technicus-inhuren/) erbij. Vraag vrijblijvend een [offerte](/#contact) aan."
+  }
+ ],
+ "faq": [
+  [
+   "Hoeveel apparatuur kan ik op één groep aansluiten?",
+   "Een gewone groep is meestal 16 ampère. Houd ongeveer 3.000 watt aan als bovengrens en tel alles op wat op die groep zit, ook wat via stekkerdozen of verdelers is doorgelust."
+  ],
+  [
+   "Waarom slaat de stop eruit tijdens een feest?",
+   "Meestal omdat er te veel op één groep zit, vaak door apparaten die warmte maken zoals kachels, waterkokers of een frituur. Een aardlekschakelaar kan ook aanslaan door vocht of een beschadigde kabel."
+  ],
+  [
+   "Kan ik een feest in een tent geven zonder stroom?",
+   "Voor een kleiner feest wel, met accu speakers en accu verlichting. Voor een grotere installatie of catering heb je een stroomaansluiting of een aggregaat nodig."
+  ]
+ ],
+ "rel": [
+  "kabels",
+  "verdeler",
+  "kabelbrug",
+  "par"
+ ],
+ "cta_kop": "Een feest in een schuur of tent?"
+}
