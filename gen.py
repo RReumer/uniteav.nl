@@ -92,7 +92,8 @@ P = {
      rel=['mhwash', 'flatpar', 'par', 'rigging']),
  'truss': dict(datum='2026-12-09', slug='prolyte-x30d-driehoek-truss-2m', brand='Prolyte', model='X30D driehoek truss 2 m', h1='Prolyte X30D driehoek truss 2 m', kind='Driehoek truss', cat='rigging',
      foto='UAV-R-001 Truss X30D.jpg', foto_noot='Afbeelding fabrikant', pdf='Productblad - Prolyte X30D truss.pdf', stock='8 delen (16 m) beschikbaar',
-     seo_desc='Truss huren in Kampen en omgeving: Prolyte X30D driehoek truss, 2 m per deel, 8 delen. Voor een lichtbrug boven de dansvloer of op wind-up statieven. Offerte bij UNITE AV.',
+     seo_title='Driehoek truss huren: Prolyte X30D 2 m – Kampen e.o. | UNITE AV',
+     seo_desc='Driehoek truss huren in Kampen en omgeving: Prolyte X30D driehoek truss, 2 m per deel, 8 delen. Voor een lichtbrug boven de dansvloer of op wind-up statieven. Offerte bij UNITE AV.',
      rel=['windup', 'adapter', 'rigging', 'par']),
  'windup': dict(datum='2026-12-09', slug='duratruss-st-3800b-wind-up-statief', brand='DuraTruss', model='ST-3800B wind-up statief', h1='Wind-up statief 3,8 m', kind='Wind-up statief', cat='rigging',
      foto='UAV-T-002 Wind-up statief.jpg', foto_noot='Afbeelding fabrikant', pdf='Productblad - DuraTruss ST-3800B.pdf',
@@ -166,7 +167,7 @@ FOOT = '''<footer>
         <p>Licht, geluid en DJ voor bruiloften, feesten en bedrijfsevents. Drive-in shows, verhuur van licht en geluid en een technicus voor theater en producties. Vanuit Kampen, door heel Nederland.</p>
       </div>
       <div><h4>Verhuur</h4><ul><li><a href="/verhuur/#licht">Licht</a></li><li><a href="/verhuur/#geluid">Geluid</a></li><li><a href="/verhuur/#dj">DJ</a></li><li><a href="/verhuur/#rigging">Rigging</a></li><li><a href="/verhuur/#kabels">Kabels &amp; stroom</a></li><li><a href="/verhuur/#overig">Overig</a></li></ul></div>
-      <div><h4>Diensten</h4><ul><li><a href="/dj/">DJ boeken</a></li><li><a href="/drive-in-show/">DJ en drive-in show</a></li><li><a href="/bruiloft-dj/">DJ voor je bruiloft</a></li><li><a href="/bedrijfsevent/">Techniek voor events</a></li><li><a href="/technicus-inhuren/">Technicus inhuren</a></li><li><a href="/licht-en-geluid-huren-kampen/">Licht en geluid in Kampen</a></li><li><a href="/projecten/">Projecten</a></li><li><a href="/blog/">Tips en blog</a></li></ul></div>
+      <div><h4>Diensten</h4><ul><li><a href="/dj/">DJ boeken</a></li><li><a href="/dj/2-sides/">DJ-duo 2 SIDES</a></li><li><a href="/dj/partyrush/">DJ-duo PartyRush</a></li><li><a href="/drive-in-show/">DJ en drive-in show</a></li><li><a href="/bruiloft-dj/">DJ voor je bruiloft</a></li><li><a href="/bedrijfsevent/">Techniek voor events</a></li><li><a href="/technicus-inhuren/">Technicus inhuren</a></li><li><a href="/licht-en-geluid-huren-kampen/">Licht en geluid in Kampen</a></li><li><a href="/dj-licht-geluid-ijsselmuiden/">DJ, licht en geluid in IJsselmuiden</a></li><li><a href="/projecten/">Projecten</a></li><li><a href="/blog/">Tips en blog</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+31624418139">06 2441 8139</a></li><li><a href="mailto:info@uniteav.nl">info@uniteav.nl</a></li><li>Kampen, Overijssel</li><li>KvK 75213974</li></ul></div>
     </div>
     <div class="foot-bottom"><span>&copy; <span id="year">2026</span> UNITE AV</span><span>Specificaties onder voorbehoud</span></div>
@@ -265,7 +266,7 @@ def product_page(key):
     imgrel = f"/verhuur/img/{p['slug']}.jpg"; imgrel600 = f"/verhuur/img/{p['slug']}-600.jpg"
     make_images(p['slug'], p['foto'])
     pdf_kb = round(make_pdf(key) / 1024) if p.get('pdf') else 0
-    title = f"{p['h1']} huren – Kampen e.o. | UNITE AV"
+    title = p.get('seo_title') or f"{p['h1']} huren – Kampen e.o. | UNITE AV"
     desc = p['seo_desc']
     aantal = d.get('aantal')
     stock = p.get('stock') or (f"{aantal} {'stuk' if aantal == 1 else 'stuks'} beschikbaar" if aantal else '')

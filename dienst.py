@@ -32,7 +32,7 @@ D = [
        ('Kan ik zelf muziekwensen doorgeven?', 'Ja. We stemmen vooraf met je af wat je wel en niet wilt horen, en tijdens de avond spelen we in op de dansvloer.'),
        ('Kan er ook een microfoon bij voor speeches?', 'Ja. Een microfoon voor speeches of een ceremonie kan altijd mee in de opstelling.')]),
  dict(slug='bruiloft-dj', nav='Bruiloft',
-  title='Bruiloft DJ in Kampen: DJ, licht en geluid | UNITE AV',
+  title='Bruiloft DJ in Kampen: DJ, licht en geluid voor ceremonie en feest | UNITE AV',
   desc='DJ, licht en geluid voor je bruiloft: van ceremonie en speeches tot het feest. Eén aanspreekpunt, heldere offerte vooraf. Vanuit Kampen door heel Nederland.',
   kicker='Bruiloft', h1='DJ, licht en geluid voor je bruiloft',
   lead='Van de speeches tot de laatste plaat. We denken mee over de opzet, bereiden alles zorgvuldig voor en zijn op tijd, zodat jullie je nergens zorgen over hoeven te maken.',
@@ -45,6 +45,11 @@ D = [
   steps=[('Kennismaken', 'Vertel over jullie dag: locatie, tijden en wat jullie belangrijk vinden.'), ('Offerte vooraf', 'Je krijgt een duidelijke offerte, zonder verrassingen achteraf.'),
          ('Draaiboek', 'We stemmen muziek, momenten en opstelling af met jullie en de locatie.'), ('De dag zelf', 'Op tijd opgebouwd, de avond verzorgd en netjes afgebouwd.')],
   gallery=[('g-bruiloft.jpg', 'DJ-booth en lichtzuilen in een feestzaal'), ('case-1.jpg', 'Opbouw in een feestzaal'), ('klus-1.jpg', 'Klaar voor het feest')],
+  extra=('Geluid bij de ceremonie', 'Het jawoord moet iedereen goed kunnen verstaan, binnen in een zaal of buiten in de tuin. Daarom zorgen we voor geluid dat past bij jullie ceremonie.',
+         [('speaker', 'Microfoon voor het jawoord', 'Een bekabelde microfoon voor de trouwambtenaar en eentje voor speeches of een lied. Netjes weggewerkt, zodat het niet opvalt.'),
+          ('booth', 'Muziek op het juiste moment', 'Muziek bij binnenkomst, het jawoord en het tekenen. Jullie kiezen de nummers, wij zorgen dat ze goed klinken.'),
+          ('check', 'Binnen of buiten', 'Ook buiten, met speakers op accu als er geen stroom in de buurt is. Tijden en opstelling stemmen we vooraf af met jullie en de locatie.'),
+          ('speaker', 'Daarna de speeches', 'Dezelfde microfoons gebruiken we later voor de speeches tijdens het diner. Zo is alles in één keer geregeld.')]),
   ideal=['Ceremonie', 'Diner en speeches', 'Openingsdans', 'Feestavond', 'Afterparty'],
   rel=['booth', 'par', 'everse8', 'bhype12'],
   faq=[('Kunnen jullie ook de ceremonie verzorgen?', 'Ja. Geluid en een microfoon voor de ceremonie en de speeches kunnen we ook regelen, binnen of buiten. Voor buiten zijn er accu speakers, zonder stroomkabel.'),
@@ -170,6 +175,10 @@ def page(d):
 </section>''')
     feats = ''.join(f'<div class="feat">{ic(i)}<h3>{esc(t)}</h3><p>{esc(x)}</p></div>' for i, t, x in d['feats'])
     out.append(f'<section class="sec"><h2>Wat je krijgt</h2><div class="feats">{feats}</div></section>')
+    if d.get('extra'):
+        h, intro, blokken = d['extra']
+        ex = ''.join(f'<div class="feat">{ic(i)}<h3>{esc(t)}</h3><p>{esc(x)}</p></div>' for i, t, x in blokken)
+        out.append(f'<section class="sec"><h2>{esc(h)}</h2><p class="desc">{esc(intro)}</p><div class="feats">{ex}</div></section>')
     steps = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(x)}</span></li>' for t, x in d['steps'])
     out.append(f'<section class="sec"><h2>Zo werkt het</h2><ol class="flow">{steps}</ol></section>')
     gal = ''.join(f'<figure><img src="/fotos/{f}" alt="{esc(c)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f, c in d['gallery'])
