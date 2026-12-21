@@ -136,10 +136,13 @@
 /* Foto's nooit inzoomen: hele foto tonen. Galerij in rijen van 3, elke foto in zijn eigen verhouding, rijen even hoog. */
 (function () {
   document.querySelectorAll('.d-photo img').forEach(function (img) {
-    var bg = img.cloneNode(false);
-    bg.removeAttribute('fetchpriority');
-    bg.className = 'bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true');
-    img.parentNode.insertBefore(bg, img);
+    var fig = img.parentNode;
+    function zet() {
+      if (!img.naturalWidth) return;
+      fig.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+      if (img.naturalHeight > img.naturalWidth) fig.classList.add('staand');
+    }
+    if (img.complete) zet(); else img.addEventListener('load', zet);
   });
   document.querySelectorAll('.gal').forEach(function (gal) {
     var items = Array.prototype.slice.call(gal.children);
