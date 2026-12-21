@@ -7,7 +7,6 @@ U = Path('/mnt/user-data/uploads'); OUT = Path(sys.argv[1]) / 'fotos'
 FOTOS = [
  ('mallemok-zaal', '67561516-image.jpg', (0, 0, 1, 1)),
  ('mallemok-trap', 'c42d2759-image.jpg', (0, 0, 1, 1)),
- ('mallemok-trap-kleur', '2fbaa604-image.jpg', (0, 0, 1, 1)),
  ('oudkampen-booth', '6ee1743d-image.jpg', (0, 0, 1, 1)),
  ('oudkampen-gevel', 'c156024e-image.jpg', (0, 0, 1, 1)),
  ('oudkampen-plein', '283b5dbe-image.jpg', (0, 0, 1, 1)),

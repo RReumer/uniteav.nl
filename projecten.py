@@ -31,13 +31,11 @@ PR = [
   lead='Twee dagen Kerst in Oud Kampen. Voor Abdij 1472 in Kampen bouwden we een complete DJ-plek onder de tent, met geluid, een DJ-set en 8 pixel tubes. Daaromheen lichtten we met 16 accu pars het pand, de bomen en het plein aan in rood en groen.',
   hero='oudkampen-booth.jpg', hero_alt='DJ-booth onder een zwarte tent bij Abdij 1472 in Kampen, met pixel tubes, oude ski\'s en accu pars in rood en groen',
   feats=[('booth', 'DJ-plek onder de tent', 'Een complete DJ-set met booth onder de tent, aangekleed met oude ski\'s in winterstijl. Met pixel tubes rondom de booth en aan de tent.'),
-         ('led', 'Pand, bomen en plein aangelicht', '16 accu pars in rood en groen tegen de gevel van de Abdij, bij de kerstboom en onder de bomen op het plein. Zo kreeg de hele plek kerstsfeer.'),
-         ('speaker', 'Geluid bij de tent', 'Een HK Audio-speakerset onder de tent, voor muziek bij de tent en op het plein.'),
-         ('accu', 'Op accu, zonder kabels over straat', 'Alle 16 pars en 8 pixel tubes werken op accu. Geen stroomkabels over de stoep, en snel neergezet en weer opgeruimd.')],
+         ('led', 'Pand, bomen en plein aangelicht', '16 accu pars in rood en groen tegen de gevel van de Abdij, bij de kerstboom en onder de bomen op het plein. Alles op accu, dus geen stroomkabels over straat.'),
+         ('speaker', 'Geluid bij de tent', 'Een HK Audio-speakerset onder de tent, voor muziek bij de tent en op het plein.')],
   gallery=[('oudkampen-tent-blauw.jpg', 'DJ-plek onder de tent, met pixel tubes in blauw'), ('oudkampen-gevel.jpg', 'Gevel van de Abdij aangelicht in groen en rood'),
            ('oudkampen-plein.jpg', 'Bomen op het plein aangelicht met accu pars'), ('oudkampen-tent-roze.jpg', 'Dezelfde opstelling in roze en groen'),
            ('oudkampen-boom.jpg', 'Kerstboom met accu pars en pixel tubes'), ('oudkampen-tent-dag.jpg', 'De DJ-plek overdag')],
-  gal_kop='Overdag en \'s avonds',
   rel=['par', 'tube', 'lucasnano', 'booth'], offer='Ook je pand of evenement laten aanlichten?',
   review=None),
  dict(slug='bruiloft-de-mallemok-sloten', datum='2026-12-20', plaats='Sloten', klant='De Mallemok',
@@ -50,7 +48,7 @@ PR = [
   feats=[('booth', 'Drive-in show onder de vide', 'De witte DJ-booth met pixel tubes stond centraal onder de vide, met de speakers ernaast. Compact, zodat de zaal mooi bleef.'),
          ('led', 'Pixel tubes langs de trappen', 'Op beide trappen stonden pixel tubes op statief. Zo deden de trappen mee en kreeg de zaal van boven tot onder kleur.'),
          ('kleur', 'Licht voor de dansvloer', '8 accu pars zetten de zaal in paars en blauw, en een moving head op de balustrade voor beweging op de dansvloer.')],
-  gallery=[('mallemok-trap.jpg', 'Pixel tubes op de trap, in paars'), ('mallemok-trap-kleur.jpg', 'Dezelfde trap, met de tubes in wisselende kleuren')],
+  gallery=[('mallemok-trap.jpg', 'Pixel tubes langs de trap')],
   rel=['cdj2000nxs', 'djm750mk2', 'booth', 'tube'], offer='Ook een drive-in show op je bruiloft?',
   review=None),
 ]
@@ -81,9 +79,9 @@ def page(d):
   <figure class="d-photo"><img src="{img}" alt="{esc(d['hero_alt'])}" fetchpriority="high"></figure>
 </section>''')
     feats = ''.join(f'<div class="feat">{ic(i)}<h3>{esc(t)}</h3><p>{esc(x)}</p></div>' for i, t, x in d['feats'])
-    out.append(f'<section class="sec"><h2>Wat we gedaan hebben</h2><div class="feats{' f3' if len(d['feats']) == 3 else ''}">{feats}</div></section>')
+    out.append(f'<section class="sec"><h2>Wat we gedaan hebben</h2><div class="feats f3">{feats}</div></section>')
     gal = ''.join(f'<figure><img src="/fotos/{f}" alt="{esc(c)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f, c in d['gallery'])
-    out.append(f'<section class="sec"><h2>{esc(d.get('gal_kop', "Foto's van de avond"))}</h2><div class="gal">{gal}</div></section>')
+    out.append(f'<section class="sec"><h2>Foto\'s van het project</h2><div class="gal">{gal}</div></section>')
     if d.get('review'):
         out.append(f'<section class="sec"><blockquote class="p-review"><p>{esc(d["review"][0])}</p><cite>{esc(d["review"][1])}</cite></blockquote></section>')
     cards = ''.join(f'''<a class="card" href="/verhuur/{P[r]['slug']}/"><div class="v"><img src="/verhuur/img/{P[r]['slug']}-600.jpg" width="600" height="600" alt="{esc(P[r]['h1'])}" loading="lazy"></div><div class="b"><small>{esc(P[r]['kind'])}</small><strong>{esc(P[r]['h1'])}</strong></div></a>''' for r in d['rel'])
