@@ -23,7 +23,38 @@ PR = [
   gallery=[('hanze-tent-breed.jpg', 'De tent op het terras in kerstkleuren'), ('hanze-tent.jpg', 'Tentdoek van onderaf aangelicht'), ('hanze-spot.jpg', 'Accu spots tussen de beplanting bij de ingang')],
   rel=['par'],
   review=None),
+ dict(slug='kerst-in-oud-kampen-abdij', datum='2026-12-20', plaats='Kampen', klant='Abdij 1472',
+  kort='Kerst in Oud Kampen, Kampen',
+  title='Kerst in Oud Kampen: licht, geluid en DJ bij Abdij 1472 in Kampen | UNITE AV',
+  desc='Project in Kampen: twee dagen Kerst in Oud Kampen voor Abdij 1472. DJ-booth, geluid en 8 pixel tubes onder de tent, en 16 accu pars op het pand, de bomen en het plein. Bekijk de foto\'s.',
+  kicker='Project · Kampen', h1='Kerst in Oud Kampen: licht, geluid en DJ bij Abdij 1472',
+  lead='Twee dagen Kerst in Oud Kampen. Voor Abdij 1472 in Kampen bouwden we een complete DJ-plek onder de tent, met geluid, een DJ-set en 8 pixel tubes. Daaromheen lichtten we met 16 accu pars het pand, de bomen en het plein aan in rood en groen.',
+  hero='oudkampen-booth.jpg', hero_alt='DJ-booth onder een zwarte tent bij Abdij 1472 in Kampen, met pixel tubes, oude ski\'s en accu pars in rood en groen',
+  feats=[('booth', 'DJ-plek onder de tent', 'Een complete DJ-set met booth onder de tent, aangekleed met oude ski\'s in winterstijl. Met pixel tubes rondom de booth en aan de tent.'),
+         ('led', 'Pand, bomen en plein aangelicht', '16 accu pars in rood en groen tegen de gevel van de Abdij, bij de kerstboom en onder de bomen op het plein. Zo kreeg de hele plek kerstsfeer.'),
+         ('speaker', 'Geluid bij de tent', 'Speakers op statief onder de tent, voor muziek bij de tent en op het plein.'),
+         ('accu', 'Op accu, zonder kabels over straat', 'Alle 16 pars en 8 pixel tubes werken op accu. Geen stroomkabels over de stoep, en snel neergezet en weer opgeruimd.')],
+  gallery=[('oudkampen-tent-blauw.jpg', 'DJ-plek onder de tent, met pixel tubes in blauw'), ('oudkampen-gevel.jpg', 'Gevel van de Abdij aangelicht in groen en rood'),
+           ('oudkampen-plein.jpg', 'Bomen op het plein aangelicht met accu pars'), ('oudkampen-tent-roze.jpg', 'Dezelfde opstelling in roze en groen'),
+           ('oudkampen-boom.jpg', 'Kerstboom met accu pars en pixel tubes')],
+  rel=['par', 'tube', 'booth'], offer='Ook je pand of evenement laten aanlichten?',
+  review=None),
+ dict(slug='bruiloft-de-mallemok-sloten', datum='2026-12-20', plaats='Sloten', klant='De Mallemok',
+  kort='De Mallemok, Sloten',
+  title='Drive-in show op een bruiloft in De Mallemok, Sloten | UNITE AV',
+  desc='Project in Sloten: drive-in show met DJ, licht en geluid voor een bruiloft in De Mallemok, met 8 pixel tubes en 8 accu pars. Bekijk de foto\'s.',
+  kicker='Project · Sloten', h1='Bruiloft in De Mallemok in Sloten',
+  lead='Voor een bruiloft in De Mallemok in Sloten verzorgden we de drive-in show: DJ, licht en geluid in één pakket. De booth stond onder de vide, met 8 pixel tubes langs de trappen en 8 accu pars die de zaal in paars en blauw zetten.',
+  hero='mallemok-zaal.jpg', hero_alt='Witte DJ-booth met pixel tubes onder de vide van De Mallemok in Sloten, in paars en blauw licht',
+  feats=[('booth', 'Drive-in show onder de vide', 'De witte DJ-booth met pixel tubes stond centraal onder de vide, met de speakers ernaast. Compact, zodat de zaal mooi bleef.'),
+         ('led', 'Pixel tubes langs de trappen', 'Op beide trappen stonden pixel tubes op statief. Zo deden de trappen mee en kreeg de zaal van boven tot onder kleur.'),
+         ('kleur', 'Licht voor de dansvloer', '8 accu pars zetten de zaal in paars en blauw, en een moving head op de balustrade voor beweging op de dansvloer.')],
+  gallery=[('mallemok-trap.jpg', 'Pixel tubes op de trap, in paars'), ('mallemok-trap-kleur.jpg', 'Dezelfde trap, met de tubes in wisselende kleuren')],
+  rel=['booth', 'tube', 'par', 'mhwash'], offer='Ook een drive-in show op je bruiloft?',
+  review=None),
 ]
+
+PR = PR[1:] + PR[:1]  # nieuwste eerst op het overzicht
 
 def page(d):
     url = f"{BASE}/projecten/{d['slug']}/"
@@ -49,7 +80,7 @@ def page(d):
   <figure class="d-photo"><img src="{img}" alt="{esc(d['hero_alt'])}" fetchpriority="high"></figure>
 </section>''')
     feats = ''.join(f'<div class="feat">{ic(i)}<h3>{esc(t)}</h3><p>{esc(x)}</p></div>' for i, t, x in d['feats'])
-    out.append(f'<section class="sec"><h2>Wat we gedaan hebben</h2><div class="feats f3">{feats}</div></section>')
+    out.append(f'<section class="sec"><h2>Wat we gedaan hebben</h2><div class="feats{' f3' if len(d['feats']) == 3 else ''}">{feats}</div></section>')
     gal = ''.join(f'<figure><img src="/fotos/{f}" alt="{esc(c)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f, c in d['gallery'])
     out.append(f'<section class="sec"><h2>Foto\'s van de avond</h2><div class="gal">{gal}</div></section>')
     if d.get('review'):
@@ -60,7 +91,7 @@ def page(d):
     import re
     offer = re.sub(r'<div class="pick">.*?</div></div>', '', offer, flags=re.S)
     offer = offer.replace('{QTY}', '<input id="f-aantal" name="aantal" maxlength="60" placeholder="Bijv. 120 gasten">').replace('<label for="f-aantal">Aantal</label>', '<label for="f-aantal">Aantal gasten</label>')
-    offer = offer.replace('data-art=""', 'data-art="aanvraag via uniteav.nl"').replace('Huren voor je evenement?', 'Ook je tent of pand laten aanlichten?')
+    offer = offer.replace('data-art=""', 'data-art="aanvraag via uniteav.nl"').replace('Huren voor je evenement?', d.get('offer', 'Ook je tent of pand laten aanlichten?'))
     offer = offer.replace('Laat weten wanneer en waar, dan krijg je een offerte op maat. Los of als complete set, met of zonder techniek.', 'Laat weten wanneer en waar, dan krijg je een offerte op maat. Je hoort snel van ons.')
     out.append(offer)
     out.append('</div>\n</main>')
@@ -92,7 +123,7 @@ def overview():
     return url
 
 if __name__ == '__main__':
-    urls = [(overview(), '2026-12-11')] + [(page(d), d['datum']) for d in PR]
+    urls = [(overview(), '2026-12-21')] + [(page(d), d['datum']) for d in PR]
     sm = SITE / 'sitemap.xml'; t = sm.read_text()
     for u, dt in urls:
         if u not in t:
