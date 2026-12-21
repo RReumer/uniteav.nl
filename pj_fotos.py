@@ -13,6 +13,7 @@ FOTOS = [
  ('oudkampen-plein', '283b5dbe-image.jpg', (0, 0, 1, 1)),
  ('oudkampen-boom', '375de461-image.jpg', (0, 0, 1, 1)),
  ('oudkampen-tent-blauw', '818db205-image.jpg', (0, 0, 1, 1)),
+ ('oudkampen-tent-dag', '20391190-image.jpg', (0, 0, 1, 1)),
  ('oudkampen-tent-roze', '30cf0db3-image.jpg', (0, 0, 1, 1)),
 ]
 for naam, bron, (l, t, r, b) in FOTOS:
