@@ -132,3 +132,39 @@
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
+
+/* Foto's nooit inzoomen: hele foto tonen. Galerij in rijen van 3, elke foto in zijn eigen verhouding, rijen even hoog. */
+(function () {
+  document.querySelectorAll('.d-photo img').forEach(function (img) {
+    var bg = img.cloneNode(false);
+    bg.removeAttribute('fetchpriority');
+    bg.className = 'bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true');
+    img.parentNode.insertBefore(bg, img);
+  });
+  document.querySelectorAll('.gal').forEach(function (gal) {
+    var items = Array.prototype.slice.call(gal.children);
+    gal.classList.add('rij-gal');
+    for (var r = 0; r < items.length; r += 3) {
+      var rij = document.createElement('div');
+      rij.className = 'gal-rij';
+      gal.appendChild(rij);
+      items.slice(r, r + 3).forEach(function (el) { rij.appendChild(el); });
+      for (var k = items.slice(r, r + 3).length; k < 3; k++) {
+        var leeg = document.createElement('span');
+        leeg.className = 'gal-leeg';
+        rij.appendChild(leeg);
+      }
+    }
+    items.forEach(function (el) {
+      var img = el.querySelector('img'), fig = el.tagName === 'FIGURE' ? el : el.querySelector('figure');
+      function zet() {
+        if (!img.naturalWidth) return;
+        var v = img.naturalWidth / img.naturalHeight;
+        el.style.flexGrow = v;
+        fig.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+      }
+      img.loading = 'eager';
+      if (img.complete) zet(); else img.addEventListener('load', zet);
+    });
+  });
+})();
