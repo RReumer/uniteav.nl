@@ -684,6 +684,9 @@ main :is(p, li, dd, td) a:not([class]):not(.crumbs a):not(nav a):is(:hover, :foc
 @media (max-width: 900px) { .faq-2 { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .me-btns { grid-template-columns: 1fr; } }
 .area-grid h2 { font-size: clamp(32px, 3.6vw, 48px); }
+/* Linkjes in de hero: wit op de donkere achtergrond */
+.hero-inner > p a:not([class]) { color: #fff !important; }
+.hero-inner > p a:not([class]):is(:hover, :focus-visible) { color: var(--link-on, #08171A) !important; }
 </style>
 </head>
 <body>
