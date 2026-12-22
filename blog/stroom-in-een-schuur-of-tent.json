@@ -1,7 +1,7 @@
 {
  "slug": "stroom-in-een-schuur-of-tent",
- "status": "goedgekeurd",
- "datum": "2026-12-21",
+ "status": "live",
+ "datum": "2026-12-22",
  "leestijd": 5,
  "categorie": "Stroom",
  "kort": "Stroom in een schuur of tent",
@@ -52,14 +52,35 @@
   },
   {
    "t": "table",
-   "kop": ["Apparaat", "Verbruik"],
+   "kop": [
+    "Apparaat",
+    "Verbruik"
+   ],
    "rijen": [
-    ["[Flat par 7×18W](/verhuur/flat-par-7x18w-rgbwa-uv/)", "126 W"],
-    ["[Moving head wash](/verhuur/moving-head-wash-7x12w-rgbw/)", "84 W"],
-    ["[COB blinder](/verhuur/cob-blinder-2x100w/)", "200 W"],
-    ["[Accu par](/verhuur/accu-par-rgbwa-uv/)", "Geen stroom tijdens het feest, alleen laden vooraf"],
-    ["Terrasheater of elektrische kachel", "Vaak 2.000 W of meer"],
-    ["Koffieapparaat, waterkoker, frituur", "Vaak 2.000 W of meer per stuk"]
+    [
+     "[Flat par 7×18W](/verhuur/flat-par-7x18w-rgbwa-uv/)",
+     "126 W"
+    ],
+    [
+     "[Moving head wash](/verhuur/moving-head-wash-7x12w-rgbw/)",
+     "84 W"
+    ],
+    [
+     "[COB blinder](/verhuur/cob-blinder-2x100w/)",
+     "200 W"
+    ],
+    [
+     "[Accu par](/verhuur/accu-par-rgbwa-uv/)",
+     "Geen stroom tijdens het feest, alleen laden vooraf"
+    ],
+    [
+     "Terrasheater of elektrische kachel",
+     "Vaak 2.000 W of meer"
+    ],
+    [
+     "Koffieapparaat, waterkoker, frituur",
+     "Vaak 2.000 W of meer per stuk"
+    ]
    ]
   },
   {
