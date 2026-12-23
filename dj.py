@@ -246,8 +246,8 @@ def act_page(a):
 
 def overview():
     url = f"{BASE}/dj/"
-    title = 'DJ boeken in Kampen en Zwolle: DJ-duo\'s en drive-in show | UNITE AV'
-    desc = 'DJ boeken in Kampen, Zwolle en omgeving? Kies DJ-duo 2 SIDES, PartyRush of een complete drive-in show. Altijd met eigen licht en geluid mogelijk. ★ 5,0 op Google.'
+    title = 'DJ boeken: DJ-duo\'s en drive-in show, vanuit Kampen door heel Nederland | UNITE AV'
+    desc = 'DJ boeken voor je feest? Kies DJ-duo 2 SIDES, PartyRush of een complete drive-in show, met eigen licht en geluid. Vanuit Kampen door heel Nederland. ★ 5,0 op Google.'
     kaarten = [dict(href=f'/dj/{a["slug"]}/', img=a['hero'], alt=a['hero_alt'], cat=a['kicker'], h=a['naam'], p=a['stijl'] + '. ' + a['lead'].split('. ')[0] + '.', pill=f'Bekijk {a["naam"]}') for a in ACTS if a['live']]
     kaarten.append(dict(href='/drive-in-show/', img='g-bruiloft.jpg', alt='Drive-in show met witte DJ-booth en lichtzuilen', cat='Allround DJ', h='Drive-in show', p='Allround DJ met licht en geluid in één pakket. Ideaal voor bruiloften, verjaardagen en bedrijfsfeesten.', pill='Bekijk drive-in show'))
     ld = [{'@context': 'https://schema.org', '@type': 'Service', 'name': 'DJ boeken', 'serviceType': 'DJ', 'url': url, 'description': desc, 'provider': BIZ,
@@ -257,11 +257,11 @@ def overview():
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'DJ boeken', 'item': url}]}]
-    out = [gen.head(title, desc, url, 'DJ boeken in Kampen en Zwolle | UNITE AV', f'{BASE}/fotos/{ACTS[0]["hero"]}', ogtype='website', ld=ld)]
+    out = [gen.head(title, desc, url, 'DJ boeken | UNITE AV', f'{BASE}/fotos/{ACTS[0]["hero"]}', ogtype='website', ld=ld)]
     out.append('<body class="d-page">\n' + gen.NAV.replace('{cur}', ''))
     out.append('<main id="inhoud">\n<div class="wrap">')
     out.append('<nav class="crumbs" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li aria-current="page">DJ boeken</li></ol></nav>')
-    out.append(f'<section class="sec p-head"><span class="chip cat">DJ boeken</span><h1>DJ boeken in Kampen en Zwolle</h1><p class="desc">Op zoek naar een DJ voor je feest? Kies DJ-duo 2 SIDES, PartyRush of een complete drive-in show. Altijd mogelijk met eigen licht en geluid, dus je hebt één aanspreekpunt.</p><div class="cta"><a class="btn" href="#offerte">Vraag beschikbaarheid aan</a><a class="btn ghost" href="tel:+31624418139">{ic("phone")}06 2441 8139</a></div></section>')
+    out.append(f'<section class="sec p-head"><span class="chip cat">DJ boeken</span><h1>DJ boeken voor je feest</h1><p class="desc">Op zoek naar een DJ voor je feest? Kies DJ-duo 2 SIDES, PartyRush of een complete drive-in show. Altijd mogelijk met eigen licht en geluid, dus je hebt één aanspreekpunt. Vanuit Kampen door heel Nederland.</p><div class="cta"><a class="btn" href="#offerte">Vraag beschikbaarheid aan</a><a class="btn ghost" href="tel:+31624418139">{ic("phone")}06 2441 8139</a></div></section>')
     cards = ''.join(f'''<a class="bcard" href="{k['href']}"><div class="bimg"><img src="/fotos/{k['img']}" alt="{esc(k['alt'])}" loading="lazy"><span class="bcat">{esc(k['cat'])}</span></div><div class="bbody"><strong>{esc(k['h'])}</strong><p>{esc(k['p'])}</p><span class="pill">{esc(k['pill'])} <i>{ic('arrow')}</i></span></div></a>''' for k in kaarten)
     out.append(f'<section class="sec"><div class="bgrid">{cards}</div></section>')
     kol = [x for x in ACTS if x['live']]
