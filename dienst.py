@@ -3,6 +3,7 @@
 import json, html, re
 from pathlib import Path
 import gen
+from dienst_extra import EXTRA
 from gen import ic, BASE, P, FOOT
 
 SITE = Path('/home/claude/site')
@@ -157,7 +158,7 @@ def page(d):
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': d['nav'], 'item': url}]},
         {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
-            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in d['faq']]},
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in d['faq'] + EXTRA.get(d['slug'], {}).get('faq', [])]},
     ]
     out = [gen.head(d['title'], d['desc'], url, d['title'].split(' | ')[0] + ' | UNITE AV', BASE + img, ogtype='website', ld=ld)]
     out.append('<body class="d-page">\n' + gen.NAV.replace('{cur}', ''))
@@ -179,17 +180,34 @@ def page(d):
         h, intro, blokken = d['extra']
         ex = ''.join(f'<div class="feat">{ic(i)}<h3>{esc(t)}</h3><p>{esc(x)}</p></div>' for i, t, x in blokken)
         out.append(f'<section class="sec"><h2>{esc(h)}</h2><p class="desc">{esc(intro)}</p><div class="feats">{ex}</div></section>')
+    x = EXTRA.get(d['slug'], {})
+    if x.get('uitleg'):
+        h, alineas = x['uitleg']
+        out.append(f'<section class="sec d-uitleg"><h2>{esc(h)}</h2>' + ''.join(f'<p>{esc(t)}</p>' for t in alineas) + '</section>')
+    if x.get('opst'):
+        h, intro, kaarten = x['opst']
+        k = ''.join(f'<div class="feat opst"><h3>{esc(t)}</h3><p>{esc(v)}</p><ul>' + ''.join(f'<li>{esc(i)}</li>' for i in items) + '</ul></div>' for t, v, items in kaarten)
+        out.append(f'<section class="sec"><h2>{esc(h)}</h2><p class="desc">{esc(intro)}</p><div class="feats f3">{k}</div></section>')
     steps = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(x)}</span></li>' for t, x in d['steps'])
     out.append(f'<section class="sec"><h2>Zo werkt het</h2><ol class="flow">{steps}</ol></section>')
     gal = ''.join(f'<figure><img src="/fotos/{f}" alt="{esc(c)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f, c in d['gallery'])
     ideal = ''.join(f'<span>{esc(x)}</span>' for x in d['ideal'])
     out.append(f'<section class="sec"><h2>Uit eerdere klussen</h2><div class="gal">{gal}</div><div class="ideal d-ideal">{ideal}</div></section>')
+    if x.get('projecten'):
+        import projecten
+        pr = {p['slug']: p for p in projecten.PR}
+        kaarten = ''.join(f'<a href="/projecten/{q}/"><figure><img src="/fotos/{pr[q]["hero"]}" alt="{esc(pr[q]["hero_alt"])}" loading="lazy"><figcaption>{esc(pr[q]["kort"])}</figcaption></figure></a>' for q in x['projecten'])
+        out.append(f'<section class="sec"><div class="sec-head"><h2>Projecten</h2><a class="more-link" href="/projecten/">Alle projecten {ic("arrow")}</a></div><div class="gal">{kaarten}</div></section>')
     if d['rel']:
         cards = ''.join(f'''<a class="card" href="/verhuur/{P[r]['slug']}/"><div class="v"><img src="/verhuur/img/{P[r]['slug']}-600.jpg" width="600" height="600" alt="{esc(P[r]['h1'])}" loading="lazy"></div><div class="b"><small>{esc(P[r]['kind'])}</small><strong>{esc(P[r]['h1'])}</strong></div></a>''' for r in d['rel'])
         out.append(f'<section class="sec"><div class="sec-head"><h2>Apparatuur die we gebruiken</h2><a class="more-link" href="/verhuur/">Bekijk alle verhuur {ic("arrow")}</a></div><div class="rel">{cards}</div></section>')
     chips = ''.join(f'<span>{p}</span>' for p in PLAATSEN)
     out.append(f'''<section class="sec d-area"><div><h2>Door heel Nederland</h2><p class="desc">Het meeste werk doen we in Overijssel, Flevoland en Gelderland. Maar voor een goed feest of een productie rijden we net zo makkelijk naar de Randstad, Limburg of Zeeland.</p></div><div class="places">{chips}<span class="more">en verder</span></div></section>''')
-    faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in d['faq'])
+    if x.get('lees'):
+        li = ''.join(f'<li><a href="/blog/{u}/">{esc(t)}</a></li>' for u, t in x['lees'])
+        out.append(f'<section class="sec d-lees"><h2>Lees ook</h2><ul>{li}</ul></section>')
+    faqs = d['faq'] + x.get('faq', [])
+    faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faqs)
     out.append(f'<section class="sec"><h2>Veelgestelde vragen</h2><div class="d-faq">{faq}</div></section>')
     offer = gen.offer_html(d['form'], '', d['kicker'], 'x')
     offer = re.sub(r'<div class="pick">.*?</div></div>', '', offer, flags=re.S)
