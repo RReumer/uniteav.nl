@@ -509,6 +509,16 @@ main :is(p, li, dd, td) a:not([class]):not(.crumbs a):not(nav a):is(:hover, :foc
 .d-txt h1 { font-size: clamp(34px, 3.4vw, 46px); text-wrap: balance; }
 .act-hero h1, .p-head h1, .sec h2, .sec h3 { text-wrap: balance; }
 
+/* Dienstpagina's: uitleg, voorbeeldopstellingen, lees ook */
+.d-uitleg p { max-width: 46em; font-size: 18px; line-height: 1.65; color: var(--ink); margin-bottom: 16px; }
+.d-uitleg p:last-child { margin-bottom: 0; }
+.feat.opst p { font-size: 15px; margin-bottom: 12px; }
+.feat.opst ul { list-style: none; margin: 0; padding: 0; }
+.feat.opst li { position: relative; padding: 7px 0 7px 20px; border-top: 1px solid #EDF0F2; font-size: 16px; line-height: 1.4; }
+.feat.opst li::before { content: ""; position: absolute; left: 0; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+.d-lees ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.d-lees li { font-size: 18px; }
+
 /* ---------- DJ-acts ---------- */
 /* menu met DJ boeken: niet laten afbreken op middelgrote schermen */
 .nav ul a { white-space: nowrap; }
